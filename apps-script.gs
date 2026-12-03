@@ -1,9 +1,30 @@
 // 語音客服測試 v2：存結果 ＋ 統一語音（Gemini TTS，存到 Drive 快取）＋ AI 追問（Gemini）
-// 需要在「專案設定 → 指令碼屬性」新增 GEMINI_API_KEY（你的 key 只放在這裡，不要貼到網頁或聊天裡）
+// 需要在「專案設定 → 指令碼屬性」新增 GEMINI_API_KEY，可再加 GEMINI_API_KEY_2、GEMINI_API_KEY_3 當備用
+// （一組額度用完或出錯，會自動換下一組；key 只放在這裡，不要貼到網頁或聊天裡）
 // 可選屬性：TEXT_MODEL（預設 gemini-3.5-flash-lite）、TTS_MODEL（預設 gemini-3.8-flash-lite-tts）、VOICE（預設 Kore）
 
 var PROPS = PropertiesService.getScriptProperties();
 function prop_(k, d) { return PROPS.getProperty(k) || d; }
+function keys_() {
+  return ['GEMINI_API_KEY', 'GEMINI_API_KEY_2', 'GEMINI_API_KEY_3', 'GEMINI_API_KEY_4', 'GEMINI_API_KEY_5']
+    .map(function (k) { return (PROPS.getProperty(k) || '').trim(); }).filter(String);
+}
+// 依序用每一組 key 呼叫；遇到額度用完（429）、權限（403）或伺服器錯誤（5xx）就換下一組
+function gemini_(model, body) {
+  var ks = keys_();
+  if (!ks.length) throw new Error('GEMINI_API_KEY not set');
+  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
+  var last = null;
+  for (var i = 0; i < ks.length; i++) {
+    last = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': ks[i] },
+                                    payload: JSON.stringify(body), muteHttpExceptions: true });
+    var code = last.getResponseCode();
+    if (code === 200) return last;
+    console.log(model + ' key#' + (i + 1) + ' ' + code + ' ' + last.getContentText().slice(0, 200));
+    if (!(code === 429 || code === 403 || code >= 500)) return last;
+  }
+  return last;
+}
 
 function doPost(e) {
   var p = e.parameter || {};
@@ -78,12 +99,9 @@ function tts_(text, lang) {
   return { ok: true, cached: false, audio: Utilities.base64Encode(bytes) };
 }
 function callTts_(text, lang) {
-  var key = PROPS.getProperty('GEMINI_API_KEY');
-  if (!key) throw new Error('GEMINI_API_KEY not set');
   var model = prop_('TTS_MODEL', 'gemini-3.8-flash-lite-tts');
   var voice = prop_('VOICE', 'Kore');
   var style = lang === 'en' ? 'friendly, natural phone customer-service agent, moderate pace' : '親切自然的台灣電話客服人員，語速適中，用台灣華語';
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + model + ':generateContent';
   var bodies = [
     { contents: [{ role: 'user', parts: [{ text: text, speech_metadata: { style: style } }] }],
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { voice: voice } } } },
@@ -91,8 +109,7 @@ function callTts_(text, lang) {
       generationConfig: { responseModalities: ['AUDIO'], speechConfig: { voiceConfig: { prebuiltVoiceConfig: { voiceName: voice } } } } }
   ];
   for (var i = 0; i < bodies.length; i++) {
-    var res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key },
-                                       payload: JSON.stringify(bodies[i]), muteHttpExceptions: true });
+    var res = gemini_(model, bodies[i]);
     if (res.getResponseCode() === 200) {
       var j = JSON.parse(res.getContentText());
       var part = j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts && j.candidates[0].content.parts[0];
@@ -114,8 +131,7 @@ function wav_(pcm, rate) {
 
 /* ---------- AI 追問：只在問題處理完、客服問「還有其他問題嗎」之後才會呼叫 ---------- */
 function chat_(p) {
-  var key = PROPS.getProperty('GEMINI_API_KEY');
-  if (!key) return { ok: false, error: 'GEMINI_API_KEY not set' };
+  if (!keys_().length) return { ok: false, error: 'GEMINI_API_KEY not set' };
   var zh = p.lang !== 'en';
   var sys = zh ?
     '你是線上教學平台（類似 Moodle）的電話語音客服，正在和一位老師通話。\n' +
@@ -136,9 +152,8 @@ function chat_(p) {
   var contents = (p.history || []).map(function (h) { return { role: h[0] === 'U' ? 'user' : 'model', parts: [{ text: String(h[1]) }] }; });
   while (contents.length && contents[0].role !== 'user') contents.shift();
   if (!contents.length || contents[contents.length - 1].role !== 'user') contents.push({ role: 'user', parts: [{ text: String(p.question) }] });
-  var url = 'https://generativelanguage.googleapis.com/v1beta/models/' + prop_('TEXT_MODEL', 'gemini-3.5-flash-lite') + ':generateContent';
-  var res = UrlFetchApp.fetch(url, { method: 'post', contentType: 'application/json', headers: { 'x-goog-api-key': key }, muteHttpExceptions: true,
-    payload: JSON.stringify({ systemInstruction: { parts: [{ text: sys }] }, contents: contents, generationConfig: { temperature: 0.3, maxOutputTokens: 800 } }) });
+  var res = gemini_(prop_('TEXT_MODEL', 'gemini-3.5-flash-lite'),
+    { systemInstruction: { parts: [{ text: sys }] }, contents: contents, generationConfig: { temperature: 0.3, maxOutputTokens: 800 } });
   if (res.getResponseCode() !== 200) { console.log('CHAT ' + res.getResponseCode() + ' ' + res.getContentText().slice(0, 300)); return { ok: false, error: 'chat ' + res.getResponseCode() }; }
   var j = JSON.parse(res.getContentText());
   var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
@@ -151,6 +166,7 @@ function chat_(p) {
 
 /* ---------- 測試用：在編輯器上方選「testSetup」按「執行」，看 key 和模型是否正常 ---------- */
 function testSetup() {
+  console.log('找到 ' + keys_().length + ' 組 key');
   console.log(JSON.stringify(chat_({ lang: 'zh', card: '你想修改密碼', answer: '到偏好設定修改密碼', question: '修改後要重新登入嗎？', history: [] })));
   var t = tts_('您好，這裡是教學平台客服。', 'zh');
   console.log('TTS ok=' + t.ok + ' cached=' + t.cached + ' base64長度=' + (t.audio ? t.audio.length : 0) + (t.error ? ' ' + t.error : ''));
