@@ -1,0 +1,620 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>語音客服使用體驗測試 Voice Agent Study</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+/* VOICE: calm, clinical study instrument; nothing hints at errors or conditions.
+   IDEA: a phone call with a customer-service line, one call at a time, audio only.
+   PICTURE: the handset panel: pulsing agent avatar, big talk button, no transcript.
+   COLOUR and TYPE: light ground, graphite handset #1c1f24, signal orange #f2672a; Noto Sans TC.
+   LAYOUT: one centred column up to 640px; stepper on top, task card, call, controls below. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f6f4,#0f1113);--ink:light-dark(#16181b,#eceef0);--mut:light-dark(#5c636b,#9aa3ac);--card:light-dark(#ffffff,#181b1f);--line:light-dark(#e1e1dc,#2a2e34);--phone:#1c1f24;--phink:#f1f3f5;--acc:#f2672a;--acc2:light-dark(#c24510,#ff8a55);--soft:light-dark(#fde6db,#3a2418)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Noto Sans TC",system-ui,sans-serif;overflow-x:clip}
+main{max-width:640px;margin:0 auto;padding:14px 16px 60px}
+h1{font-size:clamp(26px,6vw,34px);line-height:1.15;margin:.3em 0 .4em;text-wrap:balance}
+h2{font-size:20px;line-height:1.3;margin:0 0 .6em}
+p{margin:.5em 0}.mut{color:var(--mut);font-size:14px}
+.panel{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px;margin-bottom:14px}
+.btn{appearance:none;border:0;border-radius:12px;min-height:48px;padding:10px 20px;font:inherit;font-weight:700;background:var(--acc);color:#fff;cursor:pointer;text-decoration:none;display:inline-flex;align-items:center;justify-content:center;gap:8px}
+.btn.ghost{background:transparent;color:var(--ink);border:1.5px solid var(--line)}
+.btn.link{background:none;color:var(--mut);font-weight:500;text-decoration:underline;min-height:40px;padding:6px}
+.btn:disabled{opacity:.4;cursor:default}
+.btn:focus-visible,input:focus-visible,textarea:focus-visible,.lang button:focus-visible{outline:3px solid var(--acc2);outline-offset:2px}
+.row{display:flex;gap:10px;flex-wrap:wrap;align-items:center}
+.nav{display:flex;justify-content:space-between;gap:10px;margin-top:6px}
+.hdr{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:14px;color:var(--mut)}
+.lang{display:flex;border:1.5px solid var(--line);border-radius:10px;overflow:hidden;flex:none}
+.lang button{border:0;background:none;color:var(--ink);font:inherit;font-size:14px;padding:6px 12px;min-height:36px;cursor:pointer}
+.lang button[aria-pressed=true]{background:var(--ink);color:var(--bg);font-weight:700}
+.lang button:disabled{cursor:default}
+.steps{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));gap:4px;margin:12px 0 16px;font-size:12px;color:var(--mut);text-align:center}
+.steps div{border-top:4px solid var(--line);padding-top:6px;line-height:1.3}
+.steps .done{border-color:var(--acc);color:var(--ink)}
+.steps .now{border-color:var(--acc);color:var(--ink);font-weight:700}
+.tl{list-style:none;padding:0;margin:8px 0 0}
+.tl li{display:grid;grid-template-columns:30px minmax(0,1fr) auto;gap:12px;align-items:start;padding:8px 0;position:relative}
+.tl li::before{content:"";position:absolute;left:14px;top:40px;bottom:-6px;width:2px;background:var(--line)}
+.tl li:last-child::before{display:none}
+.tl .n{width:30px;height:30px;border-radius:50%;background:var(--acc);color:#fff;display:grid;place-items:center;font-weight:700;font-size:14px}
+.tl b{display:block}.tl small{color:var(--mut);font-size:14px;display:block}
+.tl .m{font-size:14px;font-weight:700;color:var(--acc2);white-space:nowrap}
+.total{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
+.total span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
+ol.how{padding-left:1.3em;margin:.4em 0}ol.how li{margin:.45em 0}
+.check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
+.role{font-weight:700;color:var(--acc2)}
+.ok{color:#2e7d32;font-weight:700}.bad{color:#c62828;font-weight:700}
+.task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
+.task b{display:block;font-size:15px;color:var(--acc2);font-weight:700;margin-bottom:4px}
+.task div{font-size:19px;font-weight:700;line-height:1.45}
+.task .tip{margin:10px 0 0;padding:8px 12px;border-radius:10px;background:var(--soft);font-size:14px;line-height:1.5}
+.phone{background:var(--phone);color:var(--phink);border-radius:24px;padding:22px 18px;display:flex;flex-direction:column;align-items:center;gap:14px;box-shadow:0 18px 40px -22px rgba(0,0,0,.5);text-align:center}
+.who{font-weight:700}.who small{display:block;color:#9aa3ac;font-weight:400;font-size:13px;font-variant-numeric:tabular-nums}
+.av{width:110px;height:110px;border-radius:50%;background:radial-gradient(circle at 35% 30%,#ff9a6b,var(--acc) 60%,#a8380a);display:grid;place-items:center}
+.av svg{width:44px;height:44px;fill:#fff;opacity:.9}
+.av.talk{animation:pulse 1s ease-in-out infinite}
+.av.hear{background:radial-gradient(circle at 35% 30%,#7fd0a0,#2e9e5b 60%,#1b5e37);animation:pulse2 1.2s ease-in-out infinite}
+@keyframes pulse{50%{box-shadow:0 0 0 14px rgba(242,103,42,.25)}}
+@keyframes pulse2{50%{box-shadow:0 0 0 14px rgba(46,158,91,.3)}}
+.status{font-size:17px;min-height:1.6em}
+.talkbtn{width:100%;min-height:64px;font-size:18px;border-radius:16px}
+.talkbtn.on{background:#2e9e5b}
+.ph-row{display:flex;gap:8px;width:100%}
+.ph-row .btn{flex:1;min-height:44px;font-size:15px;background:#2b3037;color:#f1f3f5;border:0}
+.ph-row .btn.hang{background:#c62828}
+.fallback{width:100%;display:flex;gap:8px}
+.fallback input{flex:1;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:0;padding:10px 14px}
+.aitext{background:#2b3037;border-radius:12px;padding:10px 14px;width:100%;text-align:left}
+textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
+fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom:8px;padding:0}
+.opts{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.opts label,.lik label{display:flex;align-items:center;justify-content:center;text-align:center;min-height:46px;border:1.5px solid var(--line);border-radius:12px;padding:6px 8px;cursor:pointer;font-size:15px;background:var(--card);line-height:1.3}
+.opts input,.lik input{position:absolute;opacity:0;pointer-events:none}
+.opts label:has(input:checked),.lik label:has(input:checked){border-color:var(--acc);background:var(--soft);font-weight:700}
+.opts label:has(input:focus-visible),.lik label:has(input:focus-visible){outline:3px solid var(--acc2)}
+.lik{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
+.lik label{min-height:44px;padding:0}
+.ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
+input[type=range]{width:100%;accent-color:var(--acc);height:36px}
+.smeq{display:flex;justify-content:space-between;font-size:12px;color:var(--mut);gap:4px}
+.val{font-weight:700;color:var(--acc2)}
+.code{font:13px/1.4 ui-monospace,monospace;min-height:110px}
+@media(prefers-reduced-motion:reduce){.av.talk,.av.hear{animation:none}}
+@media(max-width:600px){.opts{grid-template-columns:minmax(0,1fr)}.steps{font-size:11px}}
+</style>
+</head>
+<body>
+<main id="app"><h1>語音客服使用體驗測試</h1><p class="mut">載入中… Loading…</p></main>
+<script>
+{
+/* ===== 研究者設定：Google 表單（formResponse 網址與題目 entry 編號） ===== */
+const SHEET_URL = "";  // Google Apps Script 網頁應用程式網址（https://script.google.com/macros/s/.../exec）
+
+const $ = s => document.querySelector(s);
+const app = $("#app");
+const esc = s => String(s).replace(/[&<>"']/g, c => ({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
+const norm = s => String(s).replace(/[\s，。,.!！?？、～~「」『』"'：:；;…—-]/g, "").toLowerCase();
+const wait = ms => new Promise(r => setTimeout(r, ms));
+const rnd = n => Math.floor(Math.random() * n);
+const shuffle = a => { for (let i = a.length - 1; i > 0; i--) { const j = rnd(i + 1); [a[i], a[j]] = [a[j], a[i]]; } return a; };
+const strip1 = s => s.replace(/一(直|下|個|樣|起|些|定|般|次|堆)/g, "");
+
+let lang = "zh";
+let started = false;
+
+/* ===== 介面文字 ===== */
+const L = {
+ zh: {
+  title: "語音客服使用體驗測試",
+  intro: "這個測試想了解<strong>大家如何使用 AI 語音客服</strong>。你會<span class=\"role\">扮演一位使用線上教學平台的老師，打電話給 AI 語音客服處理問題</span>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
+  totals: ["共 10 通電話（1 通練習＋9 通正式）", "每通約 1 分鐘", "全程約 12–15 分鐘"],
+  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 9 通","每通結束後回答 4 個小問題","9–10 分"],["最後 2 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
+  steps: ["說明","練習","正式電話","最後問題","完成"],
+  moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
+  consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
+  next: "下一步", back: "上一步", start: "開始練習",
+  howT: "怎麼進行一通電話",
+  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。等它說完，按下<strong>「按這裡說話」</strong>，說完停一下，系統會自動收音。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
+  devT: "設備測試（請先完成）",
+  spk: "測試喇叭", spkQ: "有聽到聲音嗎？", spkOk: "有聽到", spkNo: "沒聽到",
+  spkHelp: "請調高音量、關閉靜音模式，或戴上耳機後再試一次。",
+  mic: "測試麥克風", micSay: "按下後請說：「你好，我在測試」", micOk: "收到了：", micFail: "沒有收到聲音。請允許瀏覽器使用麥克風，再按一次「測試麥克風」；若還是不行，請改用 Chrome／Safari。",
+  micNo: "這個瀏覽器不支援語音輸入，請改用 Chrome（電腦／Android）或 Safari（iPhone）開啟這個網頁。",
+  typeOk: "已改用打字",
+  needCheck: "完成喇叭與麥克風測試後才能開始。",
+  quiet: "建議戴耳機，並在比較安靜的地方進行。",
+  practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
+  taskCard: "任務卡", qNo: (i, n) => `第 ${i} 題（共 ${n} 題）`, cardTip: "讀取任務後，<strong>用你自己的話</strong>跟客服說，不用照念任務卡上的文字。", agent: "教學平台 AI 語音客服", inCall: "通話中",
+  sAgent: "客服說話中…", sYou: "輪到你說話：用自己的話回應客服", sHear: "正在聽…說完停一下", sGot: "收到", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
+  talk: "按這裡說話", stop: "說完了", replay: "重聽", hang: "掛斷",
+  typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
+  surveyT: "剛剛這通電話",
+  qJudge: "1. 你覺得剛剛客服出了什麼問題？",
+  judge: [["misheard","沒聽清楚我講的話"],["misunderstood","有聽到但理解錯誤"],["none","沒有出問題"],["unsure","不確定"]],
+  qTrust: "2. 我相信這個客服能正確處理我的問題", qComp: "3. 這個客服很有能力",
+  disagree: "非常不同意", agree: "非常同意",
+  qEff: "4. 完成這通電話有多費力？", drag: "請拖動", smeq: ["0 完全不費力","50 有點費力","100 很費力","150 極度費力"],
+  nextCall: "下一通電話", finishCalls: "完成通話",
+  finalT: "最後兩題（選填）",
+  q1: "1. 客服搞錯的時候，你怎麼決定下一句要怎麼說？",
+  q2: "2. 客服說「我聽到的是……」或「我理解您要……」時，對你有幫助嗎？為什麼？",
+  submit: "送出並看研究說明",
+  thanks: "謝謝你完成測試！",
+  debT: "研究說明",
+  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤（例如把「四月」聽成「十月」、把「加同事」理解成「加學生」）都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong>只請你重說</strong>、<strong>說出它聽到的字</strong>，還是<strong>說出它理解的意思</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
+  sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗，請按「複製結果」交給研究者。",
+  manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
+  pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
+ },
+ en: {
+  title: "Voice Customer Service Study",
+  intro: "This study looks at <strong>how people use AI voice customer service</strong>. You will <span class=\"role\">play a teacher who uses an online learning platform and call an AI voice agent to solve problems</span>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
+  totals: ["10 calls (1 practice + 9 main)", "About 1 minute per call", "About 12–15 minutes in total"],
+  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["9 main calls","Answer 4 short questions after each","9–10 min"],["2 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
+  steps: ["Intro","Practice","Calls","Final Qs","Done"],
+  moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
+  consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
+  next: "Next", back: "Back", start: "Start practice",
+  howT: "How a call works",
+  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. When it finishes, tap <strong>\"Tap to speak\"</strong>, speak, then pause. Your speech is picked up automatically.","The agent answers <strong>by voice only</strong>; no text is shown. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
+  devT: "Device check (please complete first)",
+  spk: "Test speaker", spkQ: "Did you hear it?", spkOk: "Yes", spkNo: "No",
+  spkHelp: "Turn up the volume, switch off silent mode, or put on earphones and try again.",
+  mic: "Test microphone", micSay: "Tap, then say: \"Hello, I'm testing\"", micOk: "Heard: ", micFail: "No sound received. Allow microphone access and tap \"Test microphone\" again. If it still fails, use Chrome / Safari.",
+  micNo: "This browser doesn't support voice input. Please open this page in Chrome (computer/Android) or Safari (iPhone).",
+  typeOk: "Typing instead",
+  needCheck: "Finish the speaker and microphone check to start.",
+  quiet: "Earphones and a quiet spot are recommended.",
+  practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
+  taskCard: "Task card", qNo: (i, n) => `Task ${i} of ${n}`, cardTip: "After reading the task, tell the agent <strong>in your own words</strong>. You don't need to read the text on the card.", agent: "Learning Platform AI Voice Agent", inCall: "In call",
+  sAgent: "Agent is speaking…", sYou: "Your turn: answer the agent in your own words", sHear: "Listening… pause when done", sGot: "Got it", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
+  talk: "Tap to speak", stop: "Done", replay: "Replay", hang: "Hang up",
+  typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
+  surveyT: "About that call",
+  qJudge: "1. What do you think went wrong with the agent?",
+  judge: [["misheard","It didn't hear what I said clearly"],["misunderstood","It heard me but understood it wrong"],["none","Nothing went wrong"],["unsure","Not sure"]],
+  qTrust: "2. I trust this agent to handle my problem correctly", qComp: "3. This agent is capable",
+  disagree: "Strongly disagree", agree: "Strongly agree",
+  qEff: "4. How much effort did this call take?", drag: "Drag the slider", smeq: ["0 None","50 Some","100 A lot","150 Extreme"],
+  nextCall: "Next call", finishCalls: "Finish calls",
+  finalT: "Two last questions (optional)",
+  q1: "1. When the agent got it wrong, how did you decide what to say next?",
+  q2: "2. When the agent said \"I heard…\" or \"I understood…\", did it help you? Why?",
+  submit: "Submit and see debrief",
+  thanks: "Thank you for taking part!",
+  debT: "About this study",
+  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls (for example hearing \"13\" as \"30\", or treating \"add a colleague\" as \"add a student\") were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it understood</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Please tap \"Copy results\" and give them to the researcher.",
+  manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
+  pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
+ }
+};
+const t = k => L[lang][k];
+
+/* ===== 通話腳本（中文／英文） ===== */
+const S = {
+ zh: {
+  hello: "您好，這裡是教學平台客服，請問有什麼可以幫您？",
+  repeat: "不好意思，可以請您再說一次嗎？", heard: h => `我聽到的是「${h}」，請問是這樣嗎？`, sorry: "不好意思，",
+  wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。",
+  giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯)/.test(s) && !/(不|錯)/.test(s),
+  T: {
+   p:  {type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
+   n1: {type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
+   n2: {type:"normal", card:"你想讓幾位請病假的學生，可以延後繳交這次作業。", reply:"好的，請到該作業的「設定」，在「使用者覆寫」加入這幾位學生，再設定新的截止時間即可。還有其他問題嗎？"},
+   n3: {type:"normal", card:"你想把期中考設定成限時 30 分鐘、只能作答一次。", reply:"好的，請到測驗的「設定」，在「時間」把作答時間設為 30 分鐘，再到「成績」把允許作答次數改成 1 次即可。還有其他問題嗎？"},
+   h1: {type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
+        subs:[[/四月/g,"十月"],[/4\s*月/g,"10月"],[/四/g,"十"]], dflt:"十月成績匯不出來",
+        und:"我理解您要處理十月的成績匯出，請問是這樣嗎？", ok:x => /(四|4|肆)/.test(x),
+        win:"好的，四月的成績匯不出來。請您到「成績」頁面，先確認四月的成績都已送出，再按右上角的「匯出」。還有其他問題嗎？"},
+   h2: {type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
+        subs:[[/黃/g,"王"]], dflt:"學生找不到王老師的課",
+        und:"我理解您要查詢王老師的課程為什麼找不到，請問是這樣嗎？", ok:x => /(黃|草頭|huang)/i.test(x),
+        win:"好的，黃老師的課程。這門課目前還沒有開放選課，請黃老師到課程「設定」把「開放選課」打開，學生就能找到了。還有其他問題嗎？"},
+   h3: {type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
+        subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
+        und:"我理解您要處理晚上七點的直播課無法進入的問題，請問是這樣嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
+        win:"好的，下午一點的直播課。請先重新整理課程頁面，再從「直播課程」點選下午一點的場次進入；若仍無法進入，請改用 Chrome 瀏覽器。還有其他問題嗎？"},
+   m1: {type:"mis", card:"你想讓同事也能幫你管理課程。", err:"好的，我幫您新增一位學生到課程中。",
+        und:"我理解您要新增一位學生，請問是這樣嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
+        win:"了解，您要新增一位助教。請到「成員管理」，選擇「新增助教」並輸入他的帳號。還有其他問題嗎？"},
+   m2: {type:"mis", card:"你的新課程內容還沒準備好，想先暫時把它關起來，之後再開。", err:"好的，我幫您刪除這門課程。",
+        und:"我理解您要刪除這門課程，請問是這樣嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|之後|再開|下架)/.test(x),
+        win:"了解，您要暫時隱藏課程，不是刪除。請到課程「設定」，把「課程可見性」改成「隱藏」，學生就看不到了，之後再改回「顯示」即可。還有其他問題嗎？"},
+   m3: {type:"mis", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，這份作業已經過了截止時間，所以學生無法繳交。",
+        und:"我理解您是說作業已過截止時間、學生無法繳交，請問是這樣嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|還沒到|沒過)/i.test(x),
+        win:"了解，是檔案大小的問題。請到作業的「設定」，把「最大檔案大小」調高，再請學生重新上傳。還有其他問題嗎？"}
+  }
+ },
+ en: {
+  hello: "Hello, this is the learning platform support line. How can I help you?",
+  repeat: "Sorry, could you say that again?", heard: h => `I heard: "${h}". Is that right?`, sorry: "Sorry. ",
+  wrongOk: "Okay, that's all done for you. Anything else I can help with?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.",
+  giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure)/i.test(s) && !/\b(no|not)\b/i.test(s),
+  T: {
+   p:  {type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
+   n1: {type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
+   n2: {type:"normal", card:"A few students were sick, and you want to give them a later deadline for this assignment.", reply:"Sure. Open the assignment Settings, add those students under User overrides, and set their new due date. Anything else I can help with?"},
+   n3: {type:"normal", card:"You want the midterm quiz to have a 30-minute time limit and only one attempt.", reply:"Sure. In the quiz Settings, set the time limit to 30 minutes under Timing, then set Attempts allowed to 1 under Grade. Anything else I can help with?"},
+   h1: {type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
+        subs:[[/thirteen/gi,"thirty"],[/\b13\b/g,"30"]], dflt:"Assignment 30 grades won't export",
+        und:"I understand you want to export the grades for Assignment 30. Is that right?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
+        win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
+   h2: {type:"hear", card:"Students say they can't find Professor Huang's course in the course catalog, and you want to know why.", err:"Okay, let me check the status of Professor Wang's course.",
+        subs:[[/h(u|w)ang/gi,"Wang"]], dflt:"Students can't find Professor Wang's course",
+        und:"I understand you want to know why Professor Wang's course can't be found. Is that right?", ok:x => /(huang|hwang|\bh\b|letter h|with an h|h-u|h u a)/i.test(x),
+        win:"Got it, Professor Huang's course. It isn't open for enrolment yet. Professor Huang can turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
+   h3: {type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
+        subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
+        und:"I understand you can't join your 1:50 live class. Is that right?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
+        win:"Got it, your 1:15 live class. Refresh the course page, then open the 1:15 session under Live classes. If it still fails, try Chrome. Anything else I can help with?"},
+   m1: {type:"mis", card:"You want a colleague to be able to help you manage your course.", err:"Okay, I'll add a new student to your course.",
+        und:"I understand you want to add a new student. Is that right?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
+        win:"I see, you want to add a teaching assistant. Go to Participants, choose Add teaching assistant, and enter their account. Anything else I can help with?"},
+   m2: {type:"mis", card:"Your new course isn't ready yet. You want to close it for now and open it again later.", err:"Okay, I'll delete this course for you.",
+        und:"I understand you want to delete this course. Is that right?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|visib|unpublish|reopen)/i.test(x),
+        win:"I see, you want to hide the course for now, not delete it. In the course Settings, set Course visibility to Hide. Students won't see it until you set it back to Show. Anything else I can help with?"},
+   m3: {type:"mis", card:"Your students' assignment uploads keep failing because the file is too large.", err:"I see. The assignment deadline has passed, so students can't submit.",
+        und:"I understand the deadline has passed and students can't submit. Is that right?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|hasn't passed|too large)/i.test(x),
+        win:"I see, it's a file size issue. Open the assignment Settings, raise the Maximum file size, and ask students to upload again. Anything else I can help with?"}
+  }
+ }
+};
+
+/* ===== 指派：題目×回應輪替（3 組）、出錯題順序隨機 ===== */
+const KEY = "hri-voice-study-v1";
+let SV = null;
+try { SV = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
+const pid = SV ? SV.pid : Math.random().toString(36).slice(2, 8).toUpperCase();
+const rot = SV ? SV.rot : rnd(3);
+const CK = ["repeat", "heard", "understood"];
+const condOf = {};
+["h1","h2","h3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
+["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
+const errs = shuffle(["h1","h2","h3","m1","m2","m3"]);
+const seq = SV ? SV.seq : ["n1", errs[0], errs[1], "n2", errs[2], errs[3], "n3", errs[4], errs[5]];
+const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", restarts: 0};
+if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
+let pos = SV ? SV.pos : {s: "welcome"};
+function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
+
+/* ===== 語音合成 ===== */
+const TTS = "speechSynthesis" in window;
+let voices = [];
+const loadV = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
+if (TTS) { loadV(); try { speechSynthesis.onvoiceschanged = loadV; } catch (e) {} }
+const pickVoice = () => lang === "zh"
+  ? (voices.find(v => /zh[-_]TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)))
+  : (voices.find(v => /^en[-_]US/i.test(v.lang) && /google|samantha|natural|aria|jenny/i.test(v.name)) || voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)));
+function speak(text) {
+  return new Promise(res => {
+    if (!TTS) return res();
+    let done = false; const fin = () => { if (!done) { done = true; res(); } };
+    try {
+      speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(text);
+      u.lang = lang === "zh" ? "zh-TW" : "en-US"; u.rate = lang === "zh" ? 1.05 : 1;
+      const v = pickVoice(); if (v) u.voice = v;
+      u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + text.length * (lang === "zh" ? 280 : 90));
+      setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { fin(); } }, 60);
+    } catch (e) { fin(); }
+  });
+}
+const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} };
+
+/* ===== 語音辨識 ===== */
+const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
+let useMic = !!SR;
+let stopListen = () => {};
+function listen(onPartial) {
+  return new Promise(res => {
+    let rec, txt = "", errCode = null;
+    try { rec = new SR(); } catch (e) { return res({text: "", err: "init"}); }
+    rec.lang = lang === "zh" ? "zh-TW" : "en-US"; rec.interimResults = true; rec.continuous = false; rec.maxAlternatives = 1;
+    rec.onresult = e => { txt = Array.from(e.results).map(r => r[0].transcript).join(""); onPartial && onPartial(txt); };
+    rec.onerror = e => { errCode = e.error; };
+    rec.onend = () => { stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
+    stopListen = () => { try { rec.stop(); } catch (e) {} };
+    try { rec.start(); } catch (e) { res({text: "", err: "start"}); }
+  });
+}
+
+/* ===== 共用 ===== */
+const stepIdx = {welcome:0, how:0, practice:1, calls:2, final:3, done:4};
+function header(stage, extra) {
+  const s = stepIdx[stage];
+  return `<div class="hdr"><span>${extra || ""}</span>
+    <div class="lang" role="group" aria-label="Language">
+      <button data-l="zh" aria-pressed="${lang === "zh"}" ${started ? "disabled" : ""}>中文</button>
+      <button data-l="en" aria-pressed="${lang === "en"}" ${started ? "disabled" : ""}>English</button></div></div>
+    <div class="steps">${t("steps").map((x, i) => `<div class="${i < s ? "done" : i === s ? "now" : ""}">${x}</div>`).join("")}</div>`;
+}
+function bindLang(rerender) {
+  app.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
+    if (started) return; lang = b.dataset.l; document.documentElement.lang = lang === "zh" ? "zh-Hant-TW" : "en"; rerender();
+  });
+}
+
+/* ===== 1. 首頁：總覽與時間軸 ===== */
+let moodle = SV ? SV.moodle : null;
+function welcome() {
+  app.innerHTML = `${header("welcome")}
+  <h1>${t("title")}</h1>
+  <div class="panel">
+    <p>${t("intro")}</p>
+    <div class="total">${t("totals").map(x => `<span>${x}</span>`).join("")}</div>
+    <ol class="tl">${t("tl").map((x, i) => `<li><span class="n">${i + 1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="m">${x[2]}</span></li>`).join("")}</ol>
+  </div>
+  <div class="panel">
+    <fieldset><legend>${t("moodleQ")}</legend><div class="opts">
+      <label><input type="radio" name="moodle" value="yes" ${moodle === "yes" ? "checked" : ""}>${t("yes")}</label>
+      <label><input type="radio" name="moodle" value="no" ${moodle === "no" ? "checked" : ""}>${t("no")}</label></div></fieldset>
+    <p class="mut">${t("consent")}</p>
+    <div class="nav"><span></span><button class="btn" id="go" ${moodle ? "" : "disabled"}>${t("next")}</button></div>
+  </div>`;
+  bindLang(welcome);
+  app.querySelectorAll("[name=moodle]").forEach(r => r.onchange = () => { moodle = r.value; $("#go").disabled = false; save(); });
+  $("#go").onclick = how;
+  save({s: "welcome"}); scrollTo(0, 0);
+}
+
+/* ===== 2. 步驟說明＋設備測試 ===== */
+let spkOK = SV ? !!SV.spkOK : false, micOK = SV ? !!SV.micOK : false;
+function how() {
+  app.innerHTML = `${header("how")}
+  <div class="panel"><h2>${t("howT")}</h2><ol class="how">${t("how").map(x => `<li>${x}</li>`).join("")}</ol>
+    <p class="mut">${t("quiet")}</p></div>
+  <div class="panel"><h2>${t("devT")}</h2>
+    <div class="check"><button class="btn ghost" id="spk">1. ${t("spk")}</button><span id="spkR">${spkOK ? `<span class="ok">✓</span>` : ""}</span></div>
+    <div class="check">${SR ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
+    <p class="mut" id="need">${t("needCheck")}</p>
+    <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="go" disabled>${t("start")}</button></div>
+  </div>`;
+  bindLang(how);
+  const upd = () => { const ready = spkOK && micOK && !!SR; $("#go").disabled = !ready; $("#need").style.display = ready ? "none" : ""; };
+  $("#spk").onclick = async () => {
+    $("#spkR").textContent = "…";
+    await speak(lang === "zh" ? "你好，這是聲音測試。如果你聽得到，請按「有聽到」。" : "Hello, this is a sound check. If you can hear me, tap Yes.");
+    $("#spkR").innerHTML = `${t("spkQ")} <button class="btn ghost" id="sy" style="min-height:40px">${t("spkOk")}</button> <button class="btn ghost" id="sn" style="min-height:40px">${t("spkNo")}</button>`;
+    $("#sy").onclick = () => { spkOK = true; $("#spkR").innerHTML = `<span class="ok">✓</span>`; upd(); save(); };
+    $("#sn").onclick = () => { $("#spkR").innerHTML = `<span class="bad">${t("spkHelp")}</span>`; };
+  };
+  if (SR) $("#mic").onclick = async () => {
+    hush();
+    $("#micR").innerHTML = `<span class="mut">${t("sHear")}</span>`;
+    const r = await listen(x => { $("#micR").textContent = x; });
+    if (r.text) { micOK = true; useMic = true; $("#micR").innerHTML = `<span class="ok">✓ ${t("micOk")}</span>${esc(r.text)}`; }
+    else { micOK = false; $("#micR").innerHTML = `<span class="bad">${t("micFail")}</span>`; }
+    upd(); save();
+  };
+  $("#bk").onclick = welcome;
+  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = "voice"; call("p", -1); };
+  upd(); save({s: "how"}); scrollTo(0, 0);
+}
+
+/* ===== 3. 通話 ===== */
+const MIC_SVG = `<svg width="22" height="22" viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M12 15a3 3 0 0 0 3-3V6a3 3 0 0 0-6 0v6a3 3 0 0 0 3 3zm5-3a5 5 0 0 1-10 0H5a7 7 0 0 0 6 6.9V22h2v-3.1A7 7 0 0 0 19 12z"/></svg>`;
+function call(key, idx) {
+  const SC = S[lang], T = SC.T[key];
+  const practice = T.type === "practice";
+  const C = {i: idx + 1, task: key, type: T.type, cond: condOf[key] || null, first: "", reject: "", rejected: null, said: [], repairs: 0, resolved: null, gaveUp: false, ms: 0, log: []};
+  const t0 = Date.now();
+  let lastAI = "", over = false, alive = true;
+  app.innerHTML = `${header(practice ? "practice" : "calls", practice ? t("practice") : t("callN")(idx + 1, seq.length))}
+    <div class="task"><b>${practice ? t("practice") : t("qNo")(idx + 1, seq.length)}｜${t("taskCard")}</b><div>${esc(T.card)}</div><p class="tip">${t("cardTip")}</p></div>
+    <div class="phone">
+      <div class="who">${t("agent")}<small class="tm">${t("inCall")} 0:00</small></div>
+      <div class="av"><svg viewBox="0 0 24 24"><path d="M6.6 10.8a15.1 15.1 0 0 0 6.6 6.6l2.2-2.2a1 1 0 0 1 1-.25 11.4 11.4 0 0 0 3.6.57 1 1 0 0 1 1 1V20a1 1 0 0 1-1 1A17 17 0 0 1 3 4a1 1 0 0 1 1-1h3.5a1 1 0 0 1 1 1c0 1.25.2 2.45.57 3.57a1 1 0 0 1-.25 1z"/></svg></div>
+      <div class="status" aria-live="polite"></div>
+      <div class="say" style="width:100%"></div>
+      ${TTS ? "" : `<div class="aitext"></div>`}
+      <div class="ph-row"><button class="btn rp" disabled>↻ ${t("replay")}</button><button class="btn hang" disabled>${t("hang")}</button></div>
+    </div>
+    <div class="nav"><button class="btn ghost cb">${t("back")}</button><span></span></div>`;
+  save({s: "call", i: idx});
+  const q = s => app.querySelector(s);
+  const av = q(".av"), stEl = q(".status"), say = q(".say"), rp = q(".rp"), hg = q(".hang"), tm = q(".tm"), aitext = q(".aitext");
+  const tick = setInterval(() => { if (!alive) return clearInterval(tick); const s = Math.floor((Date.now() - t0) / 1000); tm.textContent = `${over ? t("sEnd").split(/[，.]/)[0] : t("inCall")} ${Math.floor(s / 60)}:${String(s % 60).padStart(2, "0")}`; }, 500);
+  const st = x => { stEl.textContent = x; };
+  const ai = async text => {
+    if (!alive) return;
+    say.innerHTML = ""; lastAI = text; C.log.push(["A", text]);
+    st(t("sAgent")); av.className = "av talk"; rp.disabled = true;
+    if (aitext) aitext.textContent = text;
+    await wait(500 + rnd(400)); if (!alive) return;
+    await speak(text);
+    av.className = "av"; rp.disabled = false;
+  };
+  rp.onclick = async () => { if (!lastAI) return; rp.disabled = true; av.className = "av talk"; C.log.push(["replay", ""]); await speak(lastAI); av.className = "av"; rp.disabled = false; };
+  const turn = () => new Promise(res => {
+    if (!alive) return;
+    st(t("sYou"));
+    const typed = () => {
+      say.innerHTML = `<div class="fallback"><input autocomplete="off" placeholder="${esc(t("typePh"))}" aria-label="${esc(t("typePh"))}"><button class="btn">${t("send")}</button></div>`;
+      const inp = say.querySelector("input");
+      const go = () => { const v = inp.value.trim(); if (!v) return inp.focus(); say.innerHTML = ""; st(t("sGot")); C.log.push(["U", v, "typed"]); res(v); };
+      say.querySelector("button").onclick = go; inp.onkeydown = e => { if (e.key === "Enter" && !e.isComposing) { e.preventDefault(); go(); } };
+      inp.focus({preventScroll: true});
+    };
+    if (!useMic) return typed();
+    say.innerHTML = `<button class="btn talkbtn">${MIC_SVG} ${t("talk")}</button>`;
+    const b = say.querySelector(".talkbtn");
+    let fails = 0;
+    const onTalk = async () => {
+      hush();
+      b.classList.add("on"); b.innerHTML = `${MIC_SVG} ${t("stop")}`; st(t("sHear")); av.className = "av hear";
+      b.onclick = () => stopListen();
+      const r = await listen();
+      av.className = "av";
+      if (!alive) return;
+      if (!r.text) {
+        st(t("sNone")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["nospeech", r.err || ""]);
+        if (++fails >= 2 && !say.querySelector(".ty")) { const l = document.createElement("button"); l.className = "btn link ty"; l.style.color = "#9aa3ac"; l.textContent = t("typeInstead"); l.onclick = () => { useMic = false; R.input = "mixed"; typed(); }; say.appendChild(l); }
+        return;
+      }
+      say.innerHTML = ""; st(t("sGot")); C.log.push(["U", r.text]); res(r.text);
+    };
+    b.onclick = onTalk;
+  });
+  const endCall = async closing => {
+    if (closing) await ai(closing);
+    if (!alive) return;
+    over = true; C.ms = Date.now() - t0; say.innerHTML = ""; st(t("sEnd")); hg.disabled = false;
+  };
+  hg.onclick = () => {
+    alive = false; hush(); stopListen(); clearInterval(tick);
+    if (!over) { C.ms = Date.now() - t0; if (C.resolved === null) C.resolved = false; C.early = true; }
+    if (practice) return R.calls[0] ? survey(R.calls[0], 0) : call(seq[0], 0);
+    R.calls[idx] = C; save();
+    survey(C, idx);
+  };
+  q(".cb").onclick = () => {
+    alive = false; hush(); stopListen(); clearInterval(tick);
+    R.restarts = (R.restarts || 0) + 1; save();
+    if (practice) return how();
+    idx === 0 ? call("p", -1) : survey(R.calls[idx - 1], idx - 1);
+  };
+  const condLine = (u, n) => {
+    if (C.cond === "repeat") return SC.repeat;
+    const pre = n > 0 ? SC.sorry : "";
+    if (C.cond === "understood") return pre + T.und;
+    let h = u.replace(/[。.!！?？\s]+$/, "");
+    if (T.type === "hear") { const b = h; T.subs.forEach(([re, to]) => h = h.replace(re, to)); if (h === b) h = T.dflt; }
+    return pre + SC.heard(h);
+  };
+
+  (async () => {
+    await ai(SC.hello);
+    const first = await turn(); C.first = first; C.said.push(first);
+    if (T.type === "practice" || T.type === "normal") {
+      C.resolved = true; await ai(T.reply);
+      hg.disabled = false;
+      C.after = await turn();
+      return endCall(SC.bye);
+    }
+    await ai(T.err);
+    hg.disabled = false;
+    const r1 = await turn(); C.reject = r1;
+    if (SC.accept(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk); }
+    C.rejected = true;
+    let n = 0, last = C.first;
+    while (alive) {
+      await ai(condLine(last, n));
+      const v = await turn(); C.repairs++; C.said.push(v);
+      if (SC.giveup.test(v)) { C.gaveUp = true; C.resolved = false; return endCall(SC.giveupR); }
+      const same = C.said.slice(0, -1).map(norm).includes(norm(v));
+      if (!same && T.ok(v)) { C.resolved = true; return endCall(T.win); }
+      if (C.repairs >= 3) { C.resolved = false; return endCall(SC.transfer); }
+      n++; last = v;
+    }
+  })();
+}
+
+/* ===== 4. 每通後問卷 ===== */
+function likert(name, label, val) {
+  return `<fieldset><legend>${label}</legend><div class="lik">${[1,2,3,4,5,6,7].map(v => `<label><input type="radio" name="${name}" value="${v}" ${val === v ? "checked" : ""}>${v}</label>`).join("")}</div>
+  <div class="ends"><span>${t("disagree")}</span><span>${t("agree")}</span></div></fieldset>`;
+}
+function survey(C, idx) {
+  const last = idx + 1 >= seq.length;
+  app.innerHTML = `${header("calls", t("callN")(idx + 1, seq.length))}
+  <div class="panel"><h2>${t("surveyT")}</h2>
+    <fieldset><legend>${t("qJudge")}</legend><div class="opts">
+      ${t("judge").map(([v, l]) => `<label><input type="radio" name="judge" value="${v}" ${C.judge === v ? "checked" : ""}>${l}</label>`).join("")}</div></fieldset>
+    ${likert("trust", t("qTrust"), C.trust)}
+    ${likert("comp", t("qComp"), C.comp)}
+    <fieldset><legend>${t("qEff")} <span class="val" id="ev">${C.effort != null ? C.effort : t("drag")}</span></legend>
+      <input type="range" id="eff" min="0" max="150" step="5" value="${C.effort != null ? C.effort : 0}" aria-label="0–150">
+      <div class="smeq">${t("smeq").map(x => `<span>${x}</span>`).join("")}</div></fieldset>
+    <p class="mut">${t("noBack")}</p>
+    <div class="nav"><button class="btn ghost" id="sb">${t("back")}</button><button class="btn" id="nx" disabled>${last ? t("finishCalls") : t("nextCall")}</button></div>
+  </div>`;
+  let moved = C.effort != null;
+  const chk = () => { $("#nx").disabled = !(app.querySelector("[name=judge]:checked") && app.querySelector("[name=trust]:checked") && app.querySelector("[name=comp]:checked") && moved); };
+  app.querySelectorAll("input[type=radio]").forEach(r => r.onchange = chk);
+  const e = $("#eff"); const upd = () => { moved = true; $("#ev").textContent = e.value; chk(); };
+  e.oninput = upd; e.onchange = upd; chk();
+  save({s: "survey", i: idx}); scrollTo(0, 0);
+  const keep = () => {
+    const g = n => app.querySelector(`[name=${n}]:checked`);
+    if (g("judge")) C.judge = g("judge").value;
+    if (g("trust")) C.trust = +g("trust").value;
+    if (g("comp")) C.comp = +g("comp").value;
+    if (moved) C.effort = +e.value;
+    R.calls[idx] = C; save();
+  };
+  app.querySelectorAll("input").forEach(x => x.addEventListener("change", keep));
+  $("#sb").onclick = () => { keep(); idx === 0 ? call("p", -1) : survey(R.calls[idx - 1], idx - 1); };
+  $("#nx").onclick = () => {
+    keep();
+    if (last) return finalQs();
+    R.calls[idx + 1] ? survey(R.calls[idx + 1], idx + 1) : call(seq[idx + 1], idx + 1);
+  };
+}
+
+/* ===== 5. 最後問題 ===== */
+function finalQs() {
+  app.innerHTML = `${header("final")}
+  <div class="panel"><h2>${t("finalT")}</h2>
+    <fieldset><legend>${t("q1")}</legend><textarea id="q1">${esc(R.q1)}</textarea></fieldset>
+    <fieldset><legend>${t("q2")}</legend><textarea id="q2">${esc(R.q2)}</textarea></fieldset>
+    <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="fin">${t("submit")}</button></div>
+  </div>`;
+  save({s: "final"}); scrollTo(0, 0);
+  const keep = () => { R.q1 = $("#q1").value.trim(); R.q2 = $("#q2").value.trim(); save(); };
+  $("#q1").oninput = keep; $("#q2").oninput = keep;
+  $("#bk").onclick = () => { keep(); survey(R.calls[seq.length - 1], seq.length - 1); };
+  $("#fin").onclick = () => { keep(); R.end = new Date().toISOString(); debrief(); };
+}
+
+/* ===== 6. 研究說明＋送出 ===== */
+function compact() {
+  return JSON.stringify({pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
+    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, rejected: c.rejected, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
+    q1: R.q1, q2: R.q2});
+}
+async function debrief() {
+  const data = compact();
+  save({s: "done"});
+  const auto = !!SHEET_URL;
+  app.innerHTML = `${header("done")}
+  <h1>${t("thanks")}</h1>
+  <div class="panel"><h2>${t("debT")}</h2>${t("deb").map(x => `<p>${x}</p>`).join("")}</div>
+  <div class="panel">
+    <p id="sendSt" class="${auto ? (R.sent ? "ok" : "") : "mut"}">${auto ? (R.sent ? t("sent") : t("sending")) : t("manual")}</p>
+    <details ${auto ? "" : "open"}><summary class="mut">${t("copy")}</summary>
+      <textarea class="code" id="code" readonly></textarea>
+      <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">${t("copy")}</button><span id="cpok" class="ok"></span></div></details>
+    <p class="mut">${t("pid")}<strong>${esc(R.pid)}</strong></p>
+  </div>`;
+  $("#code").value = data;
+  $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(data); $("#cpok").textContent = t("copied"); } catch (e) { $("#code").select(); $("#cpok").textContent = t("copyHint"); } };
+  scrollTo(0, 0);
+  if (auto && !R.sent) {
+    try {
+      await fetch(SHEET_URL, {method: "POST", mode: "no-cors", body: new URLSearchParams({data})});
+      R.sent = true; save();
+      $("#sendSt").className = "ok"; $("#sendSt").textContent = t("sent");
+    } catch (e) { $("#sendSt").className = "bad"; $("#sendSt").textContent = t("sendFail"); $("details").open = true; }
+  }
+}
+
+/* ===== 啟動：有暫存就從上次的位置繼續 ===== */
+document.documentElement.lang = lang === "zh" ? "zh-Hant-TW" : "en";
+const P = pos || {s: "welcome"};
+if (P.s === "how") how();
+else if (P.s === "call") call(P.i < 0 ? "p" : seq[P.i], P.i);
+else if (P.s === "survey" && R.calls[P.i]) survey(R.calls[P.i], P.i);
+else if (P.s === "final") finalQs();
+else if (P.s === "done") debrief();
+else welcome();
+}
+</script>
+</body>
+</html>
