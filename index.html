@@ -78,6 +78,7 @@ fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom
 .opts input,.lik input{position:absolute;opacity:0;pointer-events:none}
 .opts label:has(input:checked),.lik label:has(input:checked){border-color:var(--acc);background:var(--soft);font-weight:700}
 .opts label:has(input:focus-visible),.lik label:has(input:focus-visible){outline:3px solid var(--acc2)}
+.opts label.jd{justify-content:flex-start;text-align:left;padding:10px 14px}.jd b{display:block}.jd small{display:block;font-size:13px;color:var(--mut);font-weight:400}
 .lik{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:6px}
 .lik label{min-height:44px;padding:0}
 .ends{display:flex;justify-content:space-between;font-size:13px;color:var(--mut);margin-top:4px}
@@ -120,7 +121,7 @@ const L = {
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", start: "開始練習",
   howT: "怎麼進行一通電話",
-  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。等它說完，按下<strong>「按這裡說話」</strong>，說完停一下，系統會自動收音。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
+  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。等它說完，按下<strong>「按這裡說話」</strong>，說完停一下，系統會自動收音。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
   devT: "設備測試（請先完成）",
   spk: "測試喇叭", spkQ: "有聽到聲音嗎？", spkOk: "有聽到", spkNo: "沒聽到",
   spkHelp: "請調高音量、關閉靜音模式，或戴上耳機後再試一次。",
@@ -136,7 +137,7 @@ const L = {
   typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
   surveyT: "剛剛這通電話",
   qJudge: "1. 你覺得剛剛客服出了什麼問題？",
-  judge: [["misheard","沒聽清楚我講的話"],["misunderstood","有聽到但理解錯誤"],["none","沒有出問題"],["unsure","不確定"]],
+  judge: [["misheard","沒聽清楚我講的話","客服把我說的字聽錯了（例如數字、人名、時間變成別的）"],["misunderstood","有聽到但理解錯誤","字都聽對了，但客服誤會我要做的事"],["none","沒有出問題","客服一次就正確處理"],["unsure","不確定","我分不出來"]],
   qTrust: "2. 我相信這個客服能正確處理我的問題", qComp: "3. 這個客服很有能力",
   disagree: "非常不同意", agree: "非常同意",
   qEff: "4. 完成這通電話有多費力？", drag: "請拖動", smeq: ["0 完全不費力","50 有點費力","100 很費力","150 極度費力"],
@@ -162,7 +163,7 @@ const L = {
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", start: "Start practice",
   howT: "How a call works",
-  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. When it finishes, tap <strong>\"Tap to speak\"</strong>, speak, then pause. Your speech is picked up automatically.","The agent answers <strong>by voice only</strong>; no text is shown. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
+  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. When it finishes, tap <strong>\"Tap to speak\"</strong>, speak, then pause. Your speech is picked up automatically.","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
   devT: "Device check (please complete first)",
   spk: "Test speaker", spkQ: "Did you hear it?", spkOk: "Yes", spkNo: "No",
   spkHelp: "Turn up the volume, switch off silent mode, or put on earphones and try again.",
@@ -178,7 +179,7 @@ const L = {
   typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
   surveyT: "About that call",
   qJudge: "1. What do you think went wrong with the agent?",
-  judge: [["misheard","It didn't hear what I said clearly"],["misunderstood","It heard me but understood it wrong"],["none","Nothing went wrong"],["unsure","Not sure"]],
+  judge: [["misheard","It didn't hear what I said clearly","It got some of my words wrong (e.g. a number, name or time became something else)"],["misunderstood","It heard me but understood it wrong","It got my words right but misunderstood what I wanted to do"],["none","Nothing went wrong","It handled it correctly the first time"],["unsure","Not sure","I can't tell"]],
   qTrust: "2. I trust this agent to handle my problem correctly", qComp: "3. This agent is capable",
   disagree: "Strongly disagree", agree: "Strongly agree",
   qEff: "4. How much effort did this call take?", drag: "Drag the slider", smeq: ["0 None","50 Some","100 A lot","150 Extreme"],
@@ -189,7 +190,7 @@ const L = {
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls (for example hearing \"13\" as \"30\", or treating \"add a colleague\" as \"add a student\") were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it understood</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls (for example hearing \"13\" as \"30\" or \"B12\" as \"D12\", or treating \"add a colleague\" as \"add a student\") were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it understood</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
   sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Please tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
@@ -202,7 +203,7 @@ const S = {
  zh: {
   hello: "您好，這裡是教學平台客服，請問有什麼可以幫您？",
   repeat: "不好意思，可以請您再說一次嗎？", heard: h => `我聽到的是「${h}」，請問是這樣嗎？`, sorry: "不好意思，",
-  wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。",
+  wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。", offscript: "不好意思，這通電話只能協助處理剛剛的問題，其他問題請另外來電。感謝您的來電，再見。", done: s => /(沒有|沒了|不用|謝謝|感謝|好的|ok|掰|再見|就這樣)/i.test(s),
   giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯)/.test(s) && !/(不|錯)/.test(s),
   T: {
    p:  {type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
@@ -235,7 +236,7 @@ const S = {
  en: {
   hello: "Hello, this is the learning platform support line. How can I help you?",
   repeat: "Sorry, could you say that again?", heard: h => `I heard: "${h}". Is that right?`, sorry: "Sorry. ",
-  wrongOk: "Okay, that's all done for you. Anything else I can help with?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.",
+  wrongOk: "Okay, that's all done for you. Anything else I can help with?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.", offscript: "Sorry, on this call I can only help with the issue we just handled. Please call again for anything else. Thank you for calling. Goodbye.", done: s => /(\bno\b|nope|that's all|that's it|thank|thanks|nothing|bye|i'm good|all good|ok|okay)/i.test(s),
   giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure)/i.test(s) && !/\b(no|not)\b/i.test(s),
   T: {
    p:  {type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
@@ -246,10 +247,10 @@ const S = {
         subs:[[/thirteen/gi,"thirty"],[/\b13\b/g,"30"]], dflt:"Assignment 30 grades won't export",
         und:"I understand you want to export the grades for Assignment 30. Is that right?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
         win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
-   h2: {type:"hear", card:"Students say they can't find Professor Huang's course in the course catalog, and you want to know why.", err:"Okay, let me check the status of Professor Wang's course.",
-        subs:[[/h(u|w)ang/gi,"Wang"]], dflt:"Students can't find Professor Wang's course",
-        und:"I understand you want to know why Professor Wang's course can't be found. Is that right?", ok:x => /(huang|hwang|\bh\b|letter h|with an h|h-u|h u a)/i.test(x),
-        win:"Got it, Professor Huang's course. It isn't open for enrolment yet. Professor Huang can turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
+   h2: {type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
+        subs:[[/\bb\s*-?\s*12\b/gi,"D12"],[/\bbee\b/gi,"dee"]], dflt:"Students can't find course D12",
+        und:"I understand you want to know why course D12 can't be found. Is that right?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b)/i.test(x),
+        win:"Got it, course B12. It isn't open for enrolment yet. Turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
    h3: {type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
         und:"I understand you can't join your 1:50 live class. Is that right?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
@@ -289,9 +290,20 @@ const TTS = "speechSynthesis" in window;
 let voices = [];
 const loadV = () => { try { voices = speechSynthesis.getVoices(); } catch (e) {} };
 if (TTS) { loadV(); try { speechSynthesis.onvoiceschanged = loadV; } catch (e) {} }
-const pickVoice = () => lang === "zh"
-  ? (voices.find(v => /zh[-_]TW/i.test(v.lang)) || voices.find(v => /^zh/i.test(v.lang)))
-  : (voices.find(v => /^en[-_]US/i.test(v.lang) && /google|samantha|natural|aria|jenny/i.test(v.name)) || voices.find(v => /^en[-_]US/i.test(v.lang)) || voices.find(v => /^en/i.test(v.lang)));
+const ODD = /(eddy|flo|grandma|grandpa|reed|rocko|sandy|shelley|albert|bad news|bahh|bells|boing|bubbles|cellos|good news|jester|organ|superstar|trinoids|whisper|wobble|zarvox|junior|ralph|kathy|fred)/i;
+const voiceRank = v => (/premium|enhanced|增強|優化|natural|neural|online/i.test(v.name) ? 0 : 1) + (v.localService === false ? 0 : 0.5);
+const pickVoice = () => {
+  const ok = voices.filter(v => !ODD.test(v.name));
+  const sorted = a => a.slice().sort((x, y) => voiceRank(x) - voiceRank(y));
+  if (lang === "zh") {
+    const pref = /(mei-?jia|美佳|google 國語|hanhan|yating|zhiwei|hsiaochen|hsiaoyu|yunjhe|微軟|microsoft)/i;
+    const tw = ok.filter(v => /zh[-_]TW/i.test(v.lang));
+    return sorted(tw.filter(v => pref.test(v.name)))[0] || sorted(tw)[0] || ok.find(v => /^zh/i.test(v.lang));
+  }
+  const pref = /(samantha|google us english|aria|jenny|guy|ava|allison|susan|zira|natural)/i;
+  const us = ok.filter(v => /^en[-_]US/i.test(v.lang));
+  return sorted(us.filter(v => pref.test(v.name)))[0] || sorted(us)[0] || ok.find(v => /^en/i.test(v.lang));
+};
 function speak(text) {
   return new Promise(res => {
     if (!TTS) return res();
@@ -299,7 +311,7 @@ function speak(text) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "zh" ? "zh-TW" : "en-US"; u.rate = lang === "zh" ? 1.05 : 1;
+      u.lang = lang === "zh" ? "zh-TW" : "en-US"; u.rate = 1; u.pitch = 1;
       const v = pickVoice(); if (v) u.voice = v;
       u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + text.length * (lang === "zh" ? 280 : 90));
       setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { fin(); } }, 60);
@@ -462,9 +474,15 @@ function call(key, idx) {
     };
     b.onclick = onTalk;
   });
-  const endCall = async closing => {
+  const endCall = async (closing, ask) => {
     if (closing) await ai(closing);
     if (!alive) return;
+    if (ask) {
+      hg.disabled = false;
+      const more = await turn(); C.after = more;
+      await ai(SC.done(more) ? SC.bye : SC.offscript);
+      if (!alive) return;
+    }
     over = true; C.ms = Date.now() - t0; say.innerHTML = ""; st(t("sEnd")); hg.disabled = false;
   };
   hg.onclick = () => {
@@ -493,15 +511,13 @@ function call(key, idx) {
     await ai(SC.hello);
     const first = await turn(); C.first = first; C.said.push(first);
     if (T.type === "practice" || T.type === "normal") {
-      C.resolved = true; await ai(T.reply);
-      hg.disabled = false;
-      C.after = await turn();
-      return endCall(SC.bye);
+      C.resolved = true;
+      return endCall(T.reply, true);
     }
     await ai(T.err);
     hg.disabled = false;
     const r1 = await turn(); C.reject = r1;
-    if (SC.accept(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk); }
+    if (SC.accept(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk, true); }
     C.rejected = true;
     let n = 0, last = C.first;
     while (alive) {
@@ -509,7 +525,7 @@ function call(key, idx) {
       const v = await turn(); C.repairs++; C.said.push(v);
       if (SC.giveup.test(v)) { C.gaveUp = true; C.resolved = false; return endCall(SC.giveupR); }
       const same = C.said.slice(0, -1).map(norm).includes(norm(v));
-      if (!same && T.ok(v)) { C.resolved = true; return endCall(T.win); }
+      if (!same && T.ok(v)) { C.resolved = true; return endCall(T.win, true); }
       if (C.repairs >= 3) { C.resolved = false; return endCall(SC.transfer); }
       n++; last = v;
     }
@@ -526,7 +542,7 @@ function survey(C, idx) {
   app.innerHTML = `${header("calls", t("callN")(idx + 1, seq.length))}
   <div class="panel"><h2>${t("surveyT")}</h2>
     <fieldset><legend>${t("qJudge")}</legend><div class="opts">
-      ${t("judge").map(([v, l]) => `<label><input type="radio" name="judge" value="${v}" ${C.judge === v ? "checked" : ""}>${l}</label>`).join("")}</div></fieldset>
+      ${t("judge").map(([v, l, d]) => `<label class="jd"><input type="radio" name="judge" value="${v}" ${C.judge === v ? "checked" : ""}><span><b>${l}</b><small>${d}</small></span></label>`).join("")}</div></fieldset>
     ${likert("trust", t("qTrust"), C.trust)}
     ${likert("comp", t("qComp"), C.comp)}
     <fieldset><legend>${t("qEff")} <span class="val" id="ev">${C.effort != null ? C.effort : t("drag")}</span></legend>
@@ -576,7 +592,7 @@ function finalQs() {
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
   return JSON.stringify({pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
-    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, rejected: c.rejected, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
+    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, after: c.after || "", rejected: c.rejected, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2});
 }
 async function debrief() {
