@@ -50,8 +50,9 @@ function saveResult_(raw) {
     var d = JSON.parse(raw);
     var now = new Date();
     var rawSh = ss.getSheetByName('原始資料') || ss.insertSheet('原始資料');
-    if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json']);
-    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw]);
+    if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json', 'q3 建議']);
+    if (rawSh.getRange(1, 11).getValue() === '') rawSh.getRange(1, 11).setValue('q3 建議');
+    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '']);
     var sh = ss.getSheetByName('逐通資料') || ss.insertSheet('逐通資料');
     var head = ['收到時間', 'pid', 'rot', 'lang', 'input', 'moodle', '第幾通', 'task', '錯誤類型', 'AI回應條件',
                 '第一句', '出錯後回應', '有否認錯誤', '所有說的話', '修正次數', '是否解決', '轉真人', '中途掛斷',

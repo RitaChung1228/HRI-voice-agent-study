@@ -142,9 +142,10 @@ const L = {
   disagree: "非常不同意", agree: "非常同意",
   qEff: "4. 完成這通電話有多費力？", drag: "請拖動", smeq: ["0 完全不費力","50 有點費力","100 很費力","150 極度費力"],
   nextCall: "下一通電話", finishCalls: "完成通話",
-  finalT: "最後兩題（選填）",
+  finalT: "最後三題（選填）",
   q1: "1. 客服搞錯的時候，你怎麼決定下一句要怎麼說？",
   q2: "2. 客服說「我聽到的是……」或「我理解您要……」時，對你有幫助嗎？為什麼？",
+  q3: "3. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
@@ -184,9 +185,10 @@ const L = {
   disagree: "Strongly disagree", agree: "Strongly agree",
   qEff: "4. How much effort did this call take?", drag: "Drag the slider", smeq: ["0 None","50 Some","100 A lot","150 Extreme"],
   nextCall: "Next call", finishCalls: "Finish calls",
-  finalT: "Two last questions (optional)",
+  finalT: "Three last questions (optional)",
   q1: "1. When the agent got it wrong, how did you decide what to say next?",
   q2: "2. When the agent said \"I heard…\" or \"I understood…\", did it help you? Why?",
+  q3: "3. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
@@ -280,7 +282,7 @@ const condOf = {};
 ["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
 const errs = shuffle(["h1","h2","h3","m1","m2","m3"]);
 const seq = SV ? SV.seq : ["n1", errs[0], errs[1], "n2", errs[2], errs[3], "n3", errs[4], errs[5]];
-const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", restarts: 0};
+const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
 if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
 let pos = SV ? SV.pos : {s: "welcome"};
 function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
@@ -653,11 +655,12 @@ function finalQs() {
   <div class="panel"><h2>${t("finalT")}</h2>
     <fieldset><legend>${t("q1")}</legend><textarea id="q1">${esc(R.q1)}</textarea></fieldset>
     <fieldset><legend>${t("q2")}</legend><textarea id="q2">${esc(R.q2)}</textarea></fieldset>
+    <fieldset><legend>${t("q3")}</legend><textarea id="q3">${esc(R.q3 || "")}</textarea></fieldset>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="fin">${t("submit")}</button></div>
   </div>`;
   save({s: "final"}); scrollTo(0, 0);
-  const keep = () => { R.q1 = $("#q1").value.trim(); R.q2 = $("#q2").value.trim(); save(); };
-  $("#q1").oninput = keep; $("#q2").oninput = keep;
+  const keep = () => { R.q1 = $("#q1").value.trim(); R.q2 = $("#q2").value.trim(); R.q3 = $("#q3").value.trim(); save(); };
+  $("#q1").oninput = keep; $("#q2").oninput = keep; $("#q3").oninput = keep;
   $("#bk").onclick = () => { keep(); survey(R.calls[seq.length - 1], seq.length - 1); };
   $("#fin").onclick = () => { keep(); R.end = new Date().toISOString(); debrief(); };
 }
@@ -666,7 +669,7 @@ function finalQs() {
 function compact() {
   return JSON.stringify({pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
     restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
-    q1: R.q1, q2: R.q2});
+    q1: R.q1, q2: R.q2, q3: R.q3 || ""});
 }
 async function debrief() {
   const data = compact();
