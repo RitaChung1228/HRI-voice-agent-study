@@ -121,7 +121,7 @@ const L = {
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", start: "開始練習",
   howT: "怎麼進行一通電話",
-  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
+  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。<strong>問題解決後如果想追問，請先按「按這裡說話」再說。</strong>","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
   devT: "設備測試（請先完成）",
   spk: "測試喇叭", spkQ: "有聽到聲音嗎？", spkOk: "有聽到", spkNo: "沒聽到",
   spkHelp: "請調高音量、關閉靜音模式，或戴上耳機後再試一次。",
@@ -132,7 +132,7 @@ const L = {
   quiet: "建議戴耳機，並在比較安靜的地方進行。",
   practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
   taskCard: "任務卡", qNo: (i, n) => `第 ${i} 題（共 ${n} 題）`, cardTip: "讀取任務後，<strong>用你自己的話</strong>跟客服說，不用照念任務卡上的文字。", agent: "教學平台 AI 語音客服", inCall: "通話中",
-  sAgent: "客服說話中…", sYou: "輪到你說話：用自己的話回應客服", sHear: "正在聽…說完停一下", sGot: "收到", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
+  sAgent: "客服說話中…", sYou: "輪到你說話：用自己的話回應客服", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
   talk: "按這裡說話", stop: "說完了", replay: "重聽", hang: "掛斷",
   typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
   surveyT: "剛剛這通電話",
@@ -163,7 +163,7 @@ const L = {
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", start: "Start practice",
   howT: "How a call works",
-  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\".","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
+  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\". <strong>For follow-up questions after the problem is solved, tap \"Tap to speak\" first.</strong>","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
   devT: "Device check (please complete first)",
   spk: "Test speaker", spkQ: "Did you hear it?", spkOk: "Yes", spkNo: "No",
   spkHelp: "Turn up the volume, switch off silent mode, or put on earphones and try again.",
@@ -174,7 +174,7 @@ const L = {
   quiet: "Earphones and a quiet spot are recommended.",
   practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
   taskCard: "Task card", qNo: (i, n) => `Task ${i} of ${n}`, cardTip: "After reading the task, tell the agent <strong>in your own words</strong>. You don't need to read the text on the card.", agent: "Learning Platform AI Voice Agent", inCall: "In call",
-  sAgent: "Agent is speaking…", sYou: "Your turn: answer the agent in your own words", sHear: "Listening… pause when done", sGot: "Got it", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
+  sAgent: "Agent is speaking…", sYou: "Your turn: answer the agent in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
   talk: "Tap to speak", stop: "Done", replay: "Replay", hang: "Hang up",
   typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
   surveyT: "About that call",
@@ -498,7 +498,7 @@ function call(key, idx) {
     av.className = "av"; rp.disabled = false;
   };
   rp.onclick = async () => { if (!lastAI) return; rp.disabled = true; av.className = "av talk"; C.log.push(["replay", ""]); await say2(lastAI); av.className = "av"; rp.disabled = false; };
-  const turn = () => new Promise(res => {
+  const turn = (manual) => new Promise(res => {
     if (!alive) return;
     st(t("sYou"));
     const typed = () => {
@@ -521,6 +521,7 @@ function call(key, idx) {
       av.className = "av";
       if (!alive) return;
       if (auto === true && /not-allowed|service-not-allowed|start/.test(r.err || "")) { autoListen = false; st(t("sYou")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; return; }
+      if (!r.text && auto === true) { st(t("sTap")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["autoquiet", r.err || ""]); return; }
       if (!r.text) {
         st(t("sNone")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["nospeech", r.err || ""]);
         if (++fails >= 2 && !say.querySelector(".ty")) { const l = document.createElement("button"); l.className = "btn link ty"; l.style.color = "#9aa3ac"; l.textContent = t("typeInstead"); l.onclick = () => { useMic = false; R.input = "mixed"; typed(); }; say.appendChild(l); }
@@ -529,7 +530,7 @@ function call(key, idx) {
       say.innerHTML = ""; st(t("sGot")); C.log.push(["U", r.text]); res(r.text);
     };
     b.onclick = onTalk;
-    if (autoListen) setTimeout(() => { if (alive && b.isConnected && !b.classList.contains("on")) onTalk(true); }, 350);
+    if (autoListen && !manual) setTimeout(() => { if (alive && b.isConnected && !b.classList.contains("on")) onTalk(true); }, 350);
   });
   const endCall = async (closing, ask) => {
     if (closing) await ai(closing);
@@ -538,7 +539,7 @@ function call(key, idx) {
       hg.disabled = false;
       const h0 = C.log.length - 1;
       for (let k = 0; ; k++) {
-        const more = await turn(); if (!alive) return;
+        const more = await turn(true); if (!alive) return;
         if (SC.done(more) && norm(more).length <= (lang === "zh" ? 8 : 24)) { C.follow.push([more, ""]); await ai(SC.bye); break; }
         if (k >= 2 || !SHEET_URL) { C.follow.push([more, ""]); await ai(SC.offscript); break; }
         const hist = C.log.slice(h0).filter(x => x[0] === "A" || x[0] === "U").map(x => [x[0], x[1]]);
