@@ -119,7 +119,7 @@ const L = {
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
-  next: "下一步", back: "上一步", start: "開始練習",
+  next: "下一步", back: "上一步", reset: "重新開始", resetHint: "這台裝置已經做過部分測試，所以語言無法切換。要換語言或重做，請按", start: "開始練習",
   howT: "怎麼進行一通電話",
   how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。<strong>問題解決後如果想追問，請先按「按這裡說話」再說。</strong>","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
   devT: "設備測試（請先完成）",
@@ -161,7 +161,7 @@ const L = {
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
-  next: "Next", back: "Back", start: "Start practice",
+  next: "Next", back: "Back", reset: "Start over", resetHint: "This device already has saved progress, so the language is locked. To change language or redo the test, tap", start: "Start practice",
   howT: "How a call works",
   how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\". <strong>For follow-up questions after the problem is solved, tap \"Tap to speak\" first.</strong>","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
   devT: "Device check (please complete first)",
@@ -402,7 +402,9 @@ function bindLang(rerender) {
 
 /* ===== 1. 首頁：總覽與時間軸 ===== */
 let moodle = SV ? SV.moodle : null;
+function resetAll() { try { localStorage.removeItem(KEY); } catch (e) {} location.hash = ""; location.reload(); }
 function welcome() {
+  started = R.calls.some(Boolean);
   app.innerHTML = `${header("welcome")}
   <h1>${t("title")}</h1>
   <div class="panel">
@@ -416,8 +418,10 @@ function welcome() {
       <label><input type="radio" name="moodle" value="no" ${moodle === "no" ? "checked" : ""}>${t("no")}</label></div></fieldset>
     <p class="mut">${t("consent")}</p>
     <div class="nav"><span></span><button class="btn" id="go" ${moodle ? "" : "disabled"}>${t("next")}</button></div>
-  </div>`;
+  </div>
+  ${started ? `<p class="mut">${t("resetHint")} <button class="btn link" id="rs">${t("reset")}</button></p>` : ""}`;
   bindLang(welcome);
+  if ($("#rs")) $("#rs").onclick = resetAll;
   app.querySelectorAll("[name=moodle]").forEach(r => r.onchange = () => { moodle = r.value; $("#go").disabled = false; save(); });
   $("#go").onclick = how;
   save({s: "welcome"}); scrollTo(0, 0);
@@ -426,6 +430,7 @@ function welcome() {
 /* ===== 2. 步驟說明＋設備測試 ===== */
 let spkOK = SV ? !!SV.spkOK : false, micOK = SV ? !!SV.micOK : false;
 function how() {
+  started = R.calls.some(Boolean);
   app.innerHTML = `${header("how")}
   <div class="panel"><h2>${t("howT")}</h2><ol class="how">${t("how").map(x => `<li>${x}</li>`).join("")}</ol>
     <p class="mut">${t("quiet")}</p></div>
@@ -714,7 +719,8 @@ async function warmup() {
 /* ===== 啟動：有暫存就從上次的位置繼續 ===== */
 document.documentElement.lang = lang === "zh" ? "zh-Hant-TW" : "en";
 const P = pos || {s: "welcome"};
-if (location.hash === "#warmup") warmup();
+if (location.hash === "#reset") resetAll();
+else if (location.hash === "#warmup") warmup();
 else if (P.s === "how") how();
 else if (P.s === "call") call(P.i < 0 ? "p" : seq[P.i], P.i);
 else if (P.s === "survey" && R.calls[P.i]) survey(R.calls[P.i], P.i);
