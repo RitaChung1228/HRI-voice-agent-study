@@ -310,7 +310,9 @@ function pickErrs() {
   do { t = [0, 1, 2].map(() => rnd(2)); } while (t[0] === t[1] && t[1] === t[2]);
   return CK.map((c, j) => Object.keys(condOf).filter(k => condOf[k] === c)[t[j]]);
 }
-const seq = SV ? SV.seq : ["n1"].concat(shuffle(["n2", "n3"].concat(pickErrs())));
+// 第 2–6 通隨機排，但不讓 3 通出錯題連在一起（例如一般題全在前面、出錯題全在後面），避免看起來太整齊
+function mixOrder() { const e = pickErrs(); let o; do { o = shuffle(["n2", "n3"].concat(e)); } while (/eee/.test(o.map(k => k[0] === "n" ? "n" : "e").join(""))); return ["n1"].concat(o); }
+const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
 const VER = seq.length === 9 ? "v1-9calls" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
 const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
