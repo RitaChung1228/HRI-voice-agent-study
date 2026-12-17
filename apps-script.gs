@@ -50,20 +50,23 @@ function saveResult_(raw) {
     var d = JSON.parse(raw);
     var now = new Date();
     var rawSh = ss.getSheetByName('原始資料') || ss.insertSheet('原始資料');
-    if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json', 'q3 建議']);
+    // 舊資料沒有「版本」欄：空白＝v1（9 通版）。新欄一律加在最右邊，舊欄位不移動
+    var ver = d.ver || (d.calls && d.calls.length > 6 ? 'v1-9calls' : '');
+    if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json', 'q3 建議', '版本']);
     if (rawSh.getRange(1, 11).getValue() === '') rawSh.getRange(1, 11).setValue('q3 建議');
-    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '']);
+    if (rawSh.getRange(1, 12).getValue() === '') rawSh.getRange(1, 12).setValue('版本');
+    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '', ver]);
     var sh = ss.getSheetByName('逐通資料') || ss.insertSheet('逐通資料');
     var head = ['收到時間', 'pid', 'rot', 'lang', 'input', 'moodle', '第幾通', 'task', '錯誤類型', 'AI回應條件',
                 '第一句', '出錯後回應', '有否認錯誤', '所有說的話', '修正次數', '是否解決', '轉真人', '中途掛斷',
-                '重聽次數', '沒收到聲音次數', '通話毫秒', '判斷', '信任', '能力', '費力SMEQ', '追問內容'];
+                '重聽次數', '沒收到聲音次數', '通話毫秒', '判斷', '信任', '能力', '費力SMEQ', '追問內容', '版本', '寬鬆通過'];
     if (sh.getLastRow() === 0) sh.appendRow(head);
     else if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]);
     var rows = (d.calls || []).map(function (c) {
       return [now, d.pid, d.rot, d.lang, d.input, d.moodle, c.i, c.task, c.type, c.cond,
               c.first, c.reject, c.rejected, (c.said || []).join(' | '), c.repairs, c.resolved, c.gaveUp, c.early,
               c.replays, c.nospeech, c.ms, c.judge, c.trust, c.comp, c.effort,
-              (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || ')];
+              (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || '), ver, c.soft ? 'Y' : ''];
     });
     if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
     return ContentService.createTextOutput('ok');

@@ -47,6 +47,7 @@ p{margin:.5em 0}.mut{color:var(--mut);font-size:14px}
 .total{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}
 .total span{background:var(--soft);border-radius:999px;padding:4px 12px;font-size:14px;font-weight:700}
 ol.how{padding-left:1.3em;margin:.4em 0}ol.how li{margin:.45em 0}
+.prog{display:flex;gap:4px;margin:6px 0 2px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}.prog i.d{background:var(--acc)}.prog i.c{background:var(--acc2);box-shadow:0 0 0 2px var(--soft)}.progt{font-size:13px;color:var(--mut)}
 .check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .role{font-weight:700;color:var(--acc2)}
 .ok{color:#2e7d32;font-weight:700}.bad{color:#c62828;font-weight:700}
@@ -114,20 +115,29 @@ const L = {
  zh: {
   title: "語音客服使用體驗測試",
   intro: "這個測試想了解<strong>大家如何使用 AI 語音客服</strong>。你會<span class=\"role\">扮演一位使用線上教學平台的老師，打電話給 AI 語音客服處理問題</span>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
-  totals: ["共 10 通電話（1 通練習＋9 通正式）", "每通約 1 分鐘", "全程約 12–15 分鐘"],
-  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 9 通","每通結束後回答 4 個小問題","9–10 分"],["最後 2 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
+  totals: ["共 7 通電話（1 通練習＋6 通正式）", "每通約 1 分鐘", "全程約 10–12 分鐘"],
+  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 3 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", reset: "重新開始", resetHint: "這台裝置已經做過部分測試，所以語言無法切換。要換語言或重做，請按", start: "開始練習",
   howT: "怎麼進行一通電話",
-  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。<strong>問題解決後如果想追問，請先按「按這裡說話」再說。</strong>","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決，或客服幫你轉接專人。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
+  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。<strong>問題解決後如果想追問，請先按「按這裡說話」再說。</strong>","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決為止。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
   devT: "設備測試（請先完成）",
   spk: "測試喇叭", spkQ: "有聽到聲音嗎？", spkOk: "有聽到", spkNo: "沒聽到",
   spkHelp: "請調高音量、關閉靜音模式，或戴上耳機後再試一次。",
   mic: "測試麥克風", micSay: "按下後請說：「你好，我在測試」", micOk: "收到了：", micFail: "沒有收到聲音。請允許瀏覽器使用麥克風，再按一次「測試麥克風」；若還是不行，請改用 Chrome／Safari。",
   micNo: "這個瀏覽器不支援語音輸入，請改用 Chrome（電腦／Android）或 Safari（iPhone）開啟這個網頁。",
   typeOk: "已改用打字",
+  micErr: {"not-allowed": "瀏覽器不允許使用麥克風。請到瀏覽器設定允許這個網站使用麥克風，再按一次「測試麥克風」。", "service-not-allowed": "這個瀏覽器不能用語音輸入。請改用 Chrome（Android）或 Safari（iPhone）開啟。", "audio-capture": "找不到麥克風，或麥克風正被其他 App 使用。請關掉其他 App 再試。", "network": "語音辨識需要網路，請確認連線後再試。"},
+  micAgain: "沒有收到聲音。請靠近手機，按下按鈕後馬上說話，再試一次。",
+  inApp: "你好像是在 LINE、Facebook 或 Instagram 裡開啟這個網頁，這裡常常不能用麥克風。請按右上角選單，選「用瀏覽器開啟」（Chrome 或 Safari）。",
+  progT: (i, n) => `進度：第 ${i} 題／共 ${n} 題`,
+  nextUser: "給下一位使用", nextUserSure: "結果還沒送出，確定要清除嗎？再按一次", retry: "再送一次",
+  debMine: "你剛剛遇到的電話",
+  debNormal: ns => `第 ${ns.join("、")} 通：客服沒有出錯，一次就正確處理。`,
+  debErr: (i, card, type, err, cond, rej) => `第 ${i} 通「${card}」：客服故意${type === "hear" ? "<strong>把你說的字聽錯</strong>" : "<strong>誤會你要做的事</strong>"}，說成「${err}」。` + (rej === false ? "你當時接受了這個回答，沒有發現錯誤，這很常見。" : `你說「不是」之後，客服用的是<strong>${cond}</strong>。`),
+  condName: {repeat: "只請你再說一次", heard: "說出它聽到的字", understood: "說出它理解的意思"},
   needCheck: "完成喇叭與麥克風測試後才能開始。",
   quiet: "建議戴耳機，並在比較安靜的地方進行。",
   practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
@@ -149,28 +159,37 @@ const L = {
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
-  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤（例如把「四月」聽成「十月」、把「加同事」理解成「加學生」）都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong>只請你重說</strong>、<strong>說出它聽到的字</strong>，還是<strong>說出它理解的意思</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
-  sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗，請按「複製結果」交給研究者。",
+  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong>只請你重說</strong>、<strong>說出它聽到的字</strong>，還是<strong>說出它理解的意思</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
+  sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗。請按「再送一次」；還是不行，請按「複製結果」交給研究者。",
   manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
   pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
  },
  en: {
   title: "Voice Customer Service Study",
   intro: "This study looks at <strong>how people use AI voice customer service</strong>. You will <span class=\"role\">play a teacher who uses an online learning platform and call an AI voice agent to solve problems</span>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
-  totals: ["10 calls (1 practice + 9 main)", "About 1 minute per call", "About 12–15 minutes in total"],
-  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["9 main calls","Answer 4 short questions after each","9–10 min"],["2 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
+  totals: ["7 calls (1 practice + 6 main)", "About 1 minute per call", "About 10–12 minutes in total"],
+  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["3 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", reset: "Start over", resetHint: "This device already has saved progress, so the language is locked. To change language or redo the test, tap", start: "Start practice",
   howT: "How a call works",
-  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\". <strong>For follow-up questions after the problem is solved, tap \"Tap to speak\" first.</strong>","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved or the agent transfers you to a human. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
+  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\". <strong>For follow-up questions after the problem is solved, tap \"Tap to speak\" first.</strong>","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
   devT: "Device check (please complete first)",
   spk: "Test speaker", spkQ: "Did you hear it?", spkOk: "Yes", spkNo: "No",
   spkHelp: "Turn up the volume, switch off silent mode, or put on earphones and try again.",
   mic: "Test microphone", micSay: "Tap, then say: \"Hello, I'm testing\"", micOk: "Heard: ", micFail: "No sound received. Allow microphone access and tap \"Test microphone\" again. If it still fails, use Chrome / Safari.",
   micNo: "This browser doesn't support voice input. Please open this page in Chrome (computer/Android) or Safari (iPhone).",
   typeOk: "Typing instead",
+  micErr: {"not-allowed": "The browser blocked the microphone. Allow this site to use the microphone in your browser settings, then tap \"Test microphone\" again.", "service-not-allowed": "This browser can't do voice input. Please open the page in Chrome (Android) or Safari (iPhone).", "audio-capture": "No microphone found, or another app is using it. Close other apps and try again.", "network": "Voice input needs internet. Check your connection and try again."},
+  micAgain: "No sound received. Hold the phone closer, start speaking right after tapping, and try again.",
+  inApp: "It looks like you opened this page inside LINE, Facebook or Instagram, where the microphone often doesn't work. Use the menu to open it in Chrome or Safari.",
+  progT: (i, n) => `Progress: call ${i} of ${n}`,
+  nextUser: "Reset for next person", nextUserSure: "Results not sent yet. Tap again to clear anyway", retry: "Send again",
+  debMine: "The calls you just made",
+  debNormal: ns => `Call${ns.length > 1 ? "s" : ""} ${ns.join(", ")}: the agent made no mistake and handled it right away.`,
+  debErr: (i, card, type, err, cond, rej) => `Call ${i} ("${card}"): the agent deliberately ${type === "hear" ? "<strong>misheard your words</strong>" : "<strong>misunderstood what you wanted</strong>"} and said "${err}". ` + (rej === false ? "You accepted that answer without noticing the mistake, which is very common." : `After you said "No", the agent <strong>${cond}</strong>.`),
+  condName: {repeat: "just asked you to say it again", heard: "said back the words it heard", understood: "said back what it understood"},
   needCheck: "Finish the speaker and microphone check to start.",
   quiet: "Earphones and a quiet spot are recommended.",
   practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
@@ -192,8 +211,8 @@ const L = {
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls (for example hearing \"13\" as \"30\" or \"B12\" as \"D12\", or treating \"add a colleague\" as \"add a student\") were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it understood</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
-  sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Please tap \"Copy results\" and give them to the researcher.",
+  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it understood</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Tap \"Send again\"; if it still fails, tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
  }
@@ -218,7 +237,7 @@ const S = {
         win:"好的，四月的成績匯不出來。請您到「成績」頁面，先確認四月的成績都已送出，再按右上角的「匯出」。還有其他問題嗎？"},
    h2: {type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
         subs:[[/黃/g,"王"]], dflt:"學生找不到王老師的課",
-        und:"我理解您要查詢王老師的課程為什麼找不到，請問是這樣嗎？", ok:x => /(黃|草頭|huang)/i.test(x),
+        und:"我理解您要查詢王老師的課程為什麼找不到，請問是這樣嗎？", ok:x => /(黃|草頭|huang|yellow|顏色|皇|不是王)/i.test(x), soft:4,
         win:"好的，黃老師的課程。這門課目前還沒有開放選課，請黃老師到課程「設定」把「開放選課」打開，學生就能找到了。還有其他問題嗎？"},
    h3: {type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
         subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
@@ -251,7 +270,7 @@ const S = {
         win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
    h2: {type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
         subs:[[/\bb\s*-?\s*12\b/gi,"D12"],[/\bbee\b/gi,"dee"]], dflt:"Students can't find course D12",
-        und:"I understand you want to know why course D12 can't be found. Is that right?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b)/i.test(x),
+        und:"I understand you want to know why course D12 can't be found. Is that right?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b|boy|bob)/i.test(x), soft:4,
         win:"Got it, course B12. It isn't open for enrolment yet. Turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
    h3: {type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
@@ -281,7 +300,16 @@ const condOf = {};
 ["h1","h2","h3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
 ["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
 const errs = shuffle(["h1","h2","h3","m1","m2","m3"]);
-const seq = SV ? SV.seq : ["n1", errs[0], errs[1], "n2", errs[2], errs[3], "n3", errs[4], errs[5]];
+// v3：6 通正式電話＝3 通一般題＋3 通出錯題。三種回應方式每人各 1 通；
+// 每種回應方式隨機配聽錯或理解錯（排除三通同類型），第 1 通固定是一般題，其餘順序隨機
+function pickErrs() {
+  let t;
+  do { t = [0, 1, 2].map(() => rnd(2)); } while (t[0] === t[1] && t[1] === t[2]);
+  return CK.map((c, j) => Object.keys(condOf).filter(k => condOf[k] === c)[t[j]]);
+}
+const seq = SV ? SV.seq : ["n1"].concat(shuffle(["n2", "n3"].concat(pickErrs())));
+// 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
+const VER = seq.length === 9 ? "v1-9calls" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
 const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
 if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
 let pos = SV ? SV.pos : {s: "welcome"};
@@ -323,6 +351,7 @@ function speak(text) {
 /* ===== 統一語音：由 Apps Script 產生（Gemini TTS，Drive 快取）；失敗時改用裝置語音 ===== */
 const AUD = new Audio(); AUD.preload = "auto";
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
+function unlockMic() {}
 function unlockAudio() {
   try { AUD.src = SILENT; const p = AUD.play(); if (p) p.catch(() => {}); } catch (e) {}
   try { if (TTS && !unlockAudio.tts) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } } catch (e) {}
@@ -363,13 +392,16 @@ const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} try { AUD.pa
 /* ===== 語音辨識 ===== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
 let useMic = !!SR;
+const UA = navigator.userAgent || "";
+const MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
+const INAPP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(UA);
 let autoListen = true;   // 客服說完自動開始聽；瀏覽器不允許時改回按鈕
 let stopListen = () => {};
 function listen(onPartial) {
   return new Promise(res => {
     let rec, txt = "", errCode = null;
     try { rec = new SR(); } catch (e) { return res({text: "", err: "init"}); }
-    rec.lang = lang === "zh" ? "zh-TW" : "en-US"; rec.interimResults = true; rec.continuous = true; rec.maxAlternatives = 1;
+    rec.lang = lang === "zh" ? "zh-TW" : "en-US"; rec.interimResults = true; rec.continuous = !MOBILE;   // 手機的連續辨識常常一開始就結束、收不到字，手機改用單句模式 rec.maxAlternatives = 1;
     let silence = null, ended = false;
     const stop = () => { try { rec.stop(); } catch (e) {} };
     const quiet = setTimeout(stop, 9000);                       // 9 秒都沒說話就結束
@@ -379,7 +411,7 @@ function listen(onPartial) {
       clearTimeout(quiet); clearTimeout(silence);
       silence = setTimeout(stop, 1600);                         // 說完停 1.6 秒就送出
     };
-    rec.onerror = e => { errCode = e.error; };
+    rec.onerror = e => { if (e.error !== "aborted") errCode = e.error; };
     rec.onend = () => { if (ended) return; ended = true; clearTimeout(quiet); clearTimeout(silence); stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
     stopListen = stop;
     try { rec.start(); } catch (e) { ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
@@ -388,13 +420,14 @@ function listen(onPartial) {
 
 /* ===== 共用 ===== */
 const stepIdx = {welcome:0, how:0, practice:1, calls:2, final:3, done:4};
-function header(stage, extra) {
+function header(stage, extra, cur) {
   const s = stepIdx[stage];
+  const bar = cur == null ? "" : `<div class="prog" aria-hidden="true">${seq.map((_, i) => `<i class="${i < cur ? "d" : i === cur ? "c" : ""}"></i>`).join("")}</div><div class="progt">${t("progT")(cur + 1, seq.length)}</div>`;
   return `<div class="hdr"><span>${extra || ""}</span>
     <div class="lang" role="group" aria-label="Language">
       <button data-l="zh" aria-pressed="${lang === "zh"}" ${started ? "disabled" : ""}>中文</button>
       <button data-l="en" aria-pressed="${lang === "en"}" ${started ? "disabled" : ""}>English</button></div></div>
-    <div class="steps">${t("steps").map((x, i) => `<div class="${i < s ? "done" : i === s ? "now" : ""}">${x}</div>`).join("")}</div>`;
+    <div class="steps">${t("steps").map((x, i) => `<div class="${i < s ? "done" : i === s ? "now" : ""}">${x}</div>`).join("")}</div>${bar}`;
 }
 function bindLang(rerender) {
   app.querySelectorAll(".lang button").forEach(b => b.onclick = () => {
@@ -439,7 +472,7 @@ function how() {
   <div class="panel"><h2>${t("devT")}</h2>
     <div class="check"><button class="btn ghost" id="spk">1. ${t("spk")}</button><span id="spkR">${spkOK ? `<span class="ok">✓</span>` : ""}</span></div>
     <div class="check">${SR ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
-    <p class="mut" id="need">${t("needCheck")}</p>
+    ${INAPP ? `<p class="bad">${t("inApp")}</p>` : ""}<p class="mut" id="need">${t("needCheck")}</p>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="go" disabled>${t("start")}</button></div>
   </div>`;
   bindLang(how);
@@ -452,16 +485,29 @@ function how() {
     $("#sy").onclick = () => { spkOK = true; $("#spkR").innerHTML = `<span class="ok">✓</span>`; upd(); save(); };
     $("#sn").onclick = () => { $("#spkR").innerHTML = `<span class="bad">${t("spkHelp")}</span>`; };
   };
+  let micFails = 0;
   if (SR) $("#mic").onclick = async () => {
-    hush();
+    hush(); releaseAudio();   // 先放掉播放中的聲音，手機上才拿得到麥克風
+    $("#micR").innerHTML = `<span class="mut">${t("sHear")}</span>`;
+    // 先用 getUserMedia 跳出麥克風權限，避免第一次辨識在權限視窗期間就結束
+    if (!unlockMic.done && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
+      try { const ms = await navigator.mediaDevices.getUserMedia({audio: true}); ms.getTracks().forEach(x => x.stop()); unlockMic.done = true; await wait(300); }
+      catch (e) { micFails++; $("#micR").innerHTML = `<span class="bad">${t("micErr")[/NotFound|NotReadable/.test(e.name) ? "audio-capture" : "not-allowed"]}</span>`; typeLink(); return; }
+    }
     $("#micR").innerHTML = `<span class="mut">${t("sHear")}</span>`;
     const r = await listen(x => { $("#micR").textContent = x; });
     if (r.text) { micOK = true; useMic = true; $("#micR").innerHTML = `<span class="ok">✓ ${t("micOk")}</span>${esc(r.text)}`; }
-    else { micOK = false; $("#micR").innerHTML = `<span class="bad">${t("micFail")}</span>`; }
+    else { micOK = false; micFails++; $("#micR").innerHTML = `<span class="bad">${(t("micErr")[r.err] || t("micAgain"))}</span>` + (r.err && !t("micErr")[r.err] ? ` <small class="mut">(${esc(r.err)})</small>` : ""); typeLink(); }
     upd(); save();
   };
+  function typeLink() {
+    if (micFails < 2 || $("#micType")) return;
+    const b = document.createElement("button"); b.className = "btn link"; b.id = "micType"; b.textContent = t("typeInstead");
+    b.onclick = () => { useMic = false; micOK = true; $("#micR").innerHTML = `<span class="ok">✓ ${t("typeOk")}</span>`; upd(); save(); };
+    $("#micR").appendChild(document.createElement("br")); $("#micR").appendChild(b);
+  }
   $("#bk").onclick = welcome;
-  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = "voice"; call("p", -1); };
+  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = useMic ? "voice" : "typed"; call("p", -1); };
   upd(); save({s: "how"}); scrollTo(0, 0);
 }
 
@@ -478,7 +524,7 @@ function call(key, idx) {
   const C = {i: idx + 1, task: key, type: T.type, cond: condOf[key] || null, first: "", reject: "", rejected: null, said: [], repairs: 0, resolved: null, gaveUp: false, ms: 0, log: [], follow: []};
   const t0 = Date.now();
   let lastAI = "", over = false, alive = true;
-  app.innerHTML = `${header(practice ? "practice" : "calls", practice ? t("practice") : t("callN")(idx + 1, seq.length))}
+  app.innerHTML = `${header(practice ? "practice" : "calls", practice ? t("practice") : t("callN")(idx + 1, seq.length), practice ? null : idx)}
     <div class="task"><b>${practice ? t("practice") : t("qNo")(idx + 1, seq.length)}｜${t("taskCard")}</b><div>${esc(T.card)}</div><p class="tip">${t("cardTip")}</p></div>
     <div class="phone">
       <div class="who">${t("agent")}<small class="tm">${t("inCall")} 0:00</small></div>
@@ -601,7 +647,9 @@ function call(key, idx) {
       if (SC.giveup.test(v)) { C.gaveUp = true; C.resolved = false; return endCall(SC.giveupR); }
       const same = C.said.slice(0, -1).map(norm).includes(norm(v));
       if (!same && T.ok(v)) { C.resolved = true; return endCall(T.win, true); }
-      if (C.repairs >= 3) { C.resolved = false; return endCall(SC.transfer); }
+      // 容易被瀏覽器聽錯的題目（黃/王、B/D）：修正 soft 次後直接當作修好，避免卡住（記為 soft）
+      if (T.soft && C.repairs >= T.soft) { C.resolved = true; C.soft = true; return endCall(T.win, true); }
+      // 不設上限、客服不會自動轉接：一直到說對為止（學生仍可自己按掛斷，會記為中途掛斷）
       n++; last = v;
     }
   })();
@@ -614,7 +662,7 @@ function likert(name, label, val) {
 }
 function survey(C, idx) {
   const last = idx + 1 >= seq.length;
-  app.innerHTML = `${header("calls", t("callN")(idx + 1, seq.length))}
+  app.innerHTML = `${header("calls", t("callN")(idx + 1, seq.length), idx)}
   <div class="panel"><h2>${t("surveyT")}</h2>
     <fieldset><legend>${t("qJudge")}</legend><div class="opts">
       ${t("judge").map(([v, l, d]) => `<label class="jd"><input type="radio" name="judge" value="${v}" ${C.judge === v ? "checked" : ""}><span><b>${l}</b><small>${d}</small></span></label>`).join("")}</div></fieldset>
@@ -667,9 +715,27 @@ function finalQs() {
 
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
-  return JSON.stringify({pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
-    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
+  return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
+    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2, q3: R.q3 || ""});
+}
+function myCalls() {
+  const SC = S[R.lang || lang], cs = R.calls.filter(Boolean);
+  const ns = cs.filter(c => c.type === "normal").map(c => c.i);
+  const items = cs.filter(c => c.type === "hear" || c.type === "mis").map(c => {
+    const T = SC.T[c.task] || {};
+    return `<li>${t("debErr")(c.i, esc(T.card || ""), c.type, esc((T.err || "").replace(/[。.]$/, "")), t("condName")[c.cond] || "", c.rejected)}</li>`;
+  });
+  if (ns.length) items.push(`<li>${t("debNormal")(ns)}</li>`);
+  items.sort((x, y) => (+(x.match(/\d+/) || [0])[0]) - (+(y.match(/\d+/) || [0])[0]));
+  return `<h2>${t("debMine")}</h2><ul class="how">${items.join("")}</ul>`;
+}
+async function sendResult(data) {
+  const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
+  try {
+    const r = await fetch(SHEET_URL, {method: "POST", body: new URLSearchParams({data}), signal: ctl.signal});
+    return (await r.text()).trim() === "ok";   // Apps Script 存好才會回 ok
+  } catch (e) { return false; } finally { clearTimeout(tm); }
 }
 async function debrief() {
   const data = compact();
@@ -677,24 +743,28 @@ async function debrief() {
   const auto = !!SHEET_URL;
   app.innerHTML = `${header("done")}
   <h1>${t("thanks")}</h1>
-  <div class="panel"><h2>${t("debT")}</h2>${t("deb").map(x => `<p>${x}</p>`).join("")}</div>
+  <div class="panel"><h2>${t("debT")}</h2>${t("deb").map(x => `<p>${x}</p>`).join("")}${myCalls()}</div>
   <div class="panel">
     <p id="sendSt" class="${auto ? (R.sent ? "ok" : "") : "mut"}">${auto ? (R.sent ? t("sent") : t("sending")) : t("manual")}</p>
+    <p><button class="btn ghost" id="retry" style="display:none">${t("retry")}</button></p>
     <details ${auto ? "" : "open"}><summary class="mut">${t("copy")}</summary>
       <textarea class="code" id="code" readonly></textarea>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">${t("copy")}</button><span id="cpok" class="ok"></span></div></details>
     <p class="mut">${t("pid")}<strong>${esc(R.pid)}</strong></p>
+    <p><button class="btn link" id="nextU">${t("nextUser")}</button></p>
   </div>`;
   $("#code").value = data;
   $("#cp").onclick = async () => { try { await navigator.clipboard.writeText(data); $("#cpok").textContent = t("copied"); } catch (e) { $("#code").select(); $("#cpok").textContent = t("copyHint"); } };
+  let sure = false;
+  $("#nextU").onclick = () => { if (R.sent || !auto || sure) return resetAll(); sure = true; $("#nextU").textContent = t("nextUserSure"); };
   scrollTo(0, 0);
-  if (auto && !R.sent) {
-    try {
-      await fetch(SHEET_URL, {method: "POST", mode: "no-cors", body: new URLSearchParams({data})});
-      R.sent = true; save();
-      $("#sendSt").className = "ok"; $("#sendSt").textContent = t("sent");
-    } catch (e) { $("#sendSt").className = "bad"; $("#sendSt").textContent = t("sendFail"); $("details").open = true; }
-  }
+  const trySend = async () => {
+    $("#retry").style.display = "none"; $("#sendSt").className = ""; $("#sendSt").textContent = t("sending");
+    if (await sendResult(data)) { R.sent = true; save(); $("#sendSt").className = "ok"; $("#sendSt").textContent = t("sent"); }
+    else { $("#sendSt").className = "bad"; $("#sendSt").textContent = t("sendFail"); $("details").open = true; $("#retry").style.display = ""; }
+  };
+  $("#retry").onclick = trySend;
+  if (auto && !R.sent) trySend();
 }
 
 /* ===== 研究者用：預先產生所有固定台詞的語音（網址加 #warmup） ===== */
