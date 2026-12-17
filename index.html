@@ -114,7 +114,7 @@ let started = false;
 const L = {
  zh: {
   title: "語音客服使用體驗測試",
-  intro: "這個測試想了解<strong>大家如何使用 AI 語音客服</strong>。你會<span class=\"role\">扮演一位使用線上教學平台的老師，打電話給 AI 語音客服處理問題</span>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
+  intro: "這個測試想了解<strong>大家如何使用 AI 語音客服</strong>。你會<span class=\"role\">扮演一位使用線上教學平台（例如 Moodle）的老師</span>。你在使用平台時遇到一些問題，所以<strong>打電話給平台的 AI 語音客服，請它幫你處理使用教學平台遇到的問題</strong>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
   totals: ["共 7 通電話（1 通練習＋6 通正式）", "每通約 1 分鐘", "全程約 10–12 分鐘"],
   tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 3 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
@@ -122,7 +122,7 @@ const L = {
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", reset: "重新開始", resetHint: "這台裝置已經做過部分測試，所以語言無法切換。要換語言或重做，請按", start: "開始練習",
   howT: "怎麼進行一通電話",
-  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後會自動開始聽</strong>，直接說話就好；說完停一下，系統會自動送出。如果沒有自動開始，就按「按這裡說話」。<strong>問題解決後如果想追問，請先按「按這裡說話」再說。</strong>","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決為止。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
+  how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後，請先按「按這裡說話」再開始說</strong>；說完停一下，系統會自動送出。每次輪到你說話都要先按一次。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決為止。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
   devT: "設備測試（請先完成）",
   spk: "測試喇叭", spkQ: "有聽到聲音嗎？", spkOk: "有聽到", spkNo: "沒聽到",
   spkHelp: "請調高音量、關閉靜音模式，或戴上耳機後再試一次。",
@@ -142,7 +142,7 @@ const L = {
   quiet: "建議戴耳機，並在比較安靜的地方進行。",
   practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
   taskCard: "任務卡", qNo: (i, n) => `第 ${i} 題（共 ${n} 題）`, cardTip: "讀取任務後，<strong>用你自己的話</strong>跟客服說，不用照念任務卡上的文字。", agent: "教學平台 AI 語音客服", inCall: "通話中",
-  sAgent: "客服說話中…", sYou: "輪到你說話：用自己的話回應客服", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
+  sAgent: "客服說話中…", sYou: "輪到你說話：請先按下方「按這裡說話」再開始說", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
   talk: "按這裡說話", stop: "說完了", replay: "重聽", hang: "掛斷",
   typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
   surveyT: "剛剛這通電話",
@@ -166,7 +166,7 @@ const L = {
  },
  en: {
   title: "Voice Customer Service Study",
-  intro: "This study looks at <strong>how people use AI voice customer service</strong>. You will <span class=\"role\">play a teacher who uses an online learning platform and call an AI voice agent to solve problems</span>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
+  intro: "This study looks at <strong>how people use AI voice customer service</strong>. You will <span class=\"role\">play a teacher who uses an online learning platform (such as Moodle)</span>. You have run into some problems while using the platform, so you <strong>call the platform's AI voice agent to help you fix the problems you ran into</strong>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
   totals: ["7 calls (1 practice + 6 main)", "About 1 minute per call", "About 10–12 minutes in total"],
   tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["3 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
@@ -174,7 +174,7 @@ const L = {
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", reset: "Start over", resetHint: "This device already has saved progress, so the language is locked. To change language or redo the test, tap", start: "Start practice",
   howT: "How a call works",
-  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, it starts listening automatically</strong>, so just speak, then pause and it will be sent. If it doesn't start listening, tap \"Tap to speak\". <strong>For follow-up questions after the problem is solved, tap \"Tap to speak\" first.</strong>","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
+  how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, tap \"Tap to speak\" before you start talking</strong>, then pause when done and it will be sent. Tap it each time it is your turn.","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
   devT: "Device check (please complete first)",
   spk: "Test speaker", spkQ: "Did you hear it?", spkOk: "Yes", spkNo: "No",
   spkHelp: "Turn up the volume, switch off silent mode, or put on earphones and try again.",
@@ -194,7 +194,7 @@ const L = {
   quiet: "Earphones and a quiet spot are recommended.",
   practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
   taskCard: "Task card", qNo: (i, n) => `Task ${i} of ${n}`, cardTip: "After reading the task, tell the agent <strong>in your own words</strong>. You don't need to read the text on the card.", agent: "Learning Platform AI Voice Agent", inCall: "In call",
-  sAgent: "Agent is speaking…", sYou: "Your turn: answer the agent in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
+  sAgent: "Agent is speaking…", sYou: "Your turn: tap \"Tap to speak\" below, then answer in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
   talk: "Tap to speak", stop: "Done", replay: "Replay", hang: "Hang up",
   typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
   surveyT: "About that call",
@@ -395,7 +395,7 @@ let useMic = !!SR;
 const UA = navigator.userAgent || "";
 const MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
 const INAPP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(UA);
-let autoListen = true;   // 客服說完自動開始聽；瀏覽器不允許時改回按鈕
+let autoListen = false;  // 一律由使用者按「按這裡說話」才開始聽（手機需要點擊才拿得到麥克風）
 let stopListen = () => {};
 function listen(onPartial) {
   return new Promise(res => {
@@ -570,13 +570,14 @@ function call(key, idx) {
       if (auto !== true && TTS && !unlockAudio.tts) { try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } catch (e) {} }
       b.classList.add("on"); b.innerHTML = `${MIC_SVG} ${t("stop")}`; st(t("sHear")); av.className = "av hear";
       b.onclick = () => stopListen();
+      if (MOBILE) { await wait(450); if (!alive) return; }   // 手機要等播放聲音完全放掉，辨識才收得到聲音
       const r = await listen();
       av.className = "av";
       if (!alive) return;
       if (auto === true && /not-allowed|service-not-allowed|start/.test(r.err || "")) { autoListen = false; st(t("sYou")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; return; }
       if (!r.text && auto === true) { st(t("sTap")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["autoquiet", r.err || ""]); return; }
       if (!r.text) {
-        st(t("sNone")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["nospeech", r.err || ""]);
+        st(t("micErr")[r.err] || t("sNone")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; C.log.push(["nospeech", r.err || ""]);
         if (++fails >= 2 && !say.querySelector(".ty")) { const l = document.createElement("button"); l.className = "btn link ty"; l.style.color = "#9aa3ac"; l.textContent = t("typeInstead"); l.onclick = () => { useMic = false; R.input = "mixed"; typed(); }; say.appendChild(l); }
         return;
       }
