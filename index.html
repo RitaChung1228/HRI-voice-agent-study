@@ -152,6 +152,7 @@ const L = {
   disagree: "非常不同意", agree: "非常同意",
   qEff: "4. 完成這通電話有多費力？", drag: "請拖動", smeq: ["0 完全不費力","50 有點費力","100 很費力","150 極度費力"],
   nextCall: "下一通電話", finishCalls: "完成通話",
+  readyT: "練習結束，準備開始正式電話", readyB: (n) => [`接下來是 <strong>${n} 通正式電話</strong>，每通處理任務卡上的一件事。`, "客服說完後，請先按「按這裡說話」再開始說。", "每通掛斷後回答 4 個小問題，再進入下一通。"], readyGo: "開始第 1 通",
   finalT: "最後三題（選填）",
   q1: "1. 客服搞錯的時候，你怎麼決定下一句要怎麼說？",
   q2: "2. 客服說「我聽到的是……」或「我理解您要……」時，對你有幫助嗎？為什麼？",
@@ -204,6 +205,7 @@ const L = {
   disagree: "Strongly disagree", agree: "Strongly agree",
   qEff: "4. How much effort did this call take?", drag: "Drag the slider", smeq: ["0 None","50 Some","100 A lot","150 Extreme"],
   nextCall: "Next call", finishCalls: "Finish calls",
+  readyT: "Practice done. Get ready for the main calls", readyB: (n) => [`Next come <strong>${n} main calls</strong>. Each one handles the one thing on the task card.`, "When the agent finishes, tap \"Tap to speak\" before you start talking.", "After each call, hang up and answer 4 short questions before the next one."], readyGo: "Start call 1",
   finalT: "Three last questions (optional)",
   q1: "1. When the agent got it wrong, how did you decide what to say next?",
   q2: "2. When the agent said \"I heard…\" or \"I understood…\", did it help you? Why?",
@@ -341,7 +343,7 @@ function speak(text) {
     try {
       speechSynthesis.cancel();
       const u = new SpeechSynthesisUtterance(text);
-      u.lang = lang === "zh" ? "zh-TW" : "en-US"; u.rate = 1; u.pitch = 1;
+      audioMode("playback"); u.lang = lang === "zh" ? "zh-TW" : "en-US"; u.rate = 1; u.pitch = 1; u.volume = 1;
       const v = pickVoice(); if (v) u.voice = v;
       u.onend = fin; u.onerror = fin; setTimeout(fin, 1500 + text.length * (lang === "zh" ? 280 : 90));
       setTimeout(() => { try { speechSynthesis.speak(u); } catch (e) { fin(); } }, 60);
@@ -352,6 +354,8 @@ function speak(text) {
 const AUD = new Audio(); AUD.preload = "auto";
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function unlockMic() {}
+// iPhone：用過麥克風後系統會切到「通話」模式，聲音變小。播放前切回 playback，收音時才用 play-and-record
+function audioMode(m) { try { if (navigator.audioSession) navigator.audioSession.type = m; } catch (e) {} }
 function unlockAudio() {
   try { AUD.src = SILENT; const p = AUD.play(); if (p) p.catch(() => {}); } catch (e) {}
   try { if (TTS && !unlockAudio.tts) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } } catch (e) {}
@@ -376,7 +380,7 @@ function playUrl(u) {
   return new Promise(res => {
     let done = false; const fin = ok => { if (!done) { done = true; AUD.onended = AUD.onerror = null; res(ok); } };
     AUD.onended = () => fin(true); AUD.onerror = () => fin(false);
-    AUD.src = u; const p = AUD.play(); if (p) p.catch(() => fin(false));
+    audioMode("playback"); AUD.volume = 1; AUD.src = u; const p = AUD.play(); if (p) p.catch(() => fin(false));
     setTimeout(() => fin(true), 30000);
   });
 }
@@ -412,9 +416,10 @@ function listen(onPartial) {
       silence = setTimeout(stop, 1600);                         // 說完停 1.6 秒就送出
     };
     rec.onerror = e => { if (e.error !== "aborted") errCode = e.error; };
-    rec.onend = () => { if (ended) return; ended = true; clearTimeout(quiet); clearTimeout(silence); stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
+    rec.onend = () => { if (ended) return; ended = true; audioMode("playback"); clearTimeout(quiet); clearTimeout(silence); stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
     stopListen = stop;
-    try { rec.start(); } catch (e) { ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
+    audioMode("play-and-record");
+    try { rec.start(); } catch (e) { audioMode("playback"); ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
   });
 }
 
@@ -613,7 +618,7 @@ function call(key, idx) {
   hg.onclick = () => {
     alive = false; hush(); stopListen(); clearInterval(tick);
     if (!over) { C.ms = Date.now() - t0; if (C.resolved === null) C.resolved = false; C.early = true; }
-    if (practice) return R.calls[0] ? survey(R.calls[0], 0) : call(seq[0], 0);
+    if (practice) return R.calls[0] ? survey(R.calls[0], 0) : ready();
     R.calls[idx] = C; save();
     survey(C, idx);
   };
@@ -660,6 +665,17 @@ function call(key, idx) {
 function likert(name, label, val) {
   return `<fieldset><legend>${label}</legend><div class="lik">${[1,2,3,4,5,6,7].map(v => `<label><input type="radio" name="${name}" value="${v}" ${val === v ? "checked" : ""}>${v}</label>`).join("")}</div>
   <div class="ends"><span>${t("disagree")}</span><span>${t("agree")}</span></div></fieldset>`;
+}
+function ready() {
+  hush(); releaseAudio();
+  app.innerHTML = `${header("calls", "", null)}
+  <div class="panel"><h2>${t("readyT")}</h2>
+    <ol class="how">${t("readyB")(seq.length).map(x => `<li>${x}</li>`).join("")}</ol>
+    <div class="nav"><button class="btn ghost" id="rb">${t("back")}</button><button class="btn" id="rg">${t("readyGo")}</button></div>
+  </div>`;
+  save({s: "ready"}); scrollTo(0, 0);
+  $("#rb").onclick = () => call("p", -1);
+  $("#rg").onclick = () => call(seq[0], 0);
 }
 function survey(C, idx) {
   const last = idx + 1 >= seq.length;
@@ -796,6 +812,7 @@ const P = pos || {s: "welcome"};
 if (location.hash === "#reset") resetAll();
 else if (location.hash === "#warmup") warmup();
 else if (P.s === "how") how();
+else if (P.s === "ready") ready();
 else if (P.s === "call") call(P.i < 0 ? "p" : seq[P.i], P.i);
 else if (P.s === "survey" && R.calls[P.i]) survey(R.calls[P.i], P.i);
 else if (P.s === "final") finalQs();
