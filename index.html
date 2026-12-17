@@ -809,7 +809,7 @@ async function warmup() {
   const lines = [];
   ["zh", "en"].forEach(L => {
     const SC = S[L];
-    [SC.hello, SC.repeat, SC.sorry, SC.wrongOk, SC.transfer, SC.giveupR, SC.bye, SC.filler, SC.offscript].forEach(x => lines.push([L, x]));
+    [SC.hello, SC.repeat, SC.sorry, SC.wrongOk, SC.transfer, SC.giveupR, SC.bye, SC.filler, SC.offscript, SC.cardHint].forEach(x => lines.push([L, x]));
     Object.values(SC.T).forEach(T => [T.reply, T.err, T.und, T.win, T.hk ? SC.heard(T.hk) : null].forEach(x => x && lines.push([L, x])));
   });
   lines.push(["zh", "你好，這是聲音測試。如果你聽得到，請按「有聽到」。"], ["en", "Hello, this is a sound check. If you can hear me, tap Yes."]);
