@@ -246,14 +246,14 @@ const S = {
         subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
         und:"我理解您要處理晚上七點的直播課無法進入的問題，請問是這樣嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
         win:"好的，下午一點的直播課。請先重新整理課程頁面，再從「直播課程」點選下午一點的場次進入；若仍無法進入，請改用 Chrome 瀏覽器。還有其他問題嗎？"},
-   m1: {kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，我幫您新增一位學生到課程中。",
+   m1: {kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，您想讓同事幫忙管理課程。我已經幫您把他加為這門課的學生。",
         und:"我理解您要新增一位學生，請問是這樣嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
         win:"了解，您要新增一位助教。請到「成員管理」，選擇「新增助教」並輸入他的帳號。還有其他問題嗎？"},
-   m2: {kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來，之後再開。", err:"好的，我幫您刪除這門課程。",
+   m2: {kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來，之後再開。", err:"好的，您想先把還沒準備好的課程關起來。我已經幫您把這門課刪除了。",
         und:"我理解您要刪除這門課程，請問是這樣嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|之後|再開|下架)/.test(x),
         win:"了解，您要暫時隱藏課程，不是刪除。請到課程「設定」，把「課程可見性」改成「隱藏」，學生就看不到了，之後再改回「顯示」即可。還有其他問題嗎？"},
-   m3: {kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，這份作業已經過了截止時間，所以學生無法繳交。",
-        und:"我理解您是說作業已過截止時間、學生無法繳交，請問是這樣嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|還沒到|沒過)/i.test(x),
+   m3: {kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，學生的作業一直傳不上去。我已經幫您把這份作業的截止時間延後了。",
+        und:"我理解您要延後這份作業的截止時間，請問是這樣嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|不是延|不用延|不要延|不是截止|跟截止)/i.test(x),
         win:"了解，是檔案大小的問題。請到作業的「設定」，把「最大檔案大小」調高，再請學生重新上傳。還有其他問題嗎？"}
   }
  },
@@ -279,14 +279,14 @@ const S = {
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
         und:"I understand you can't join your 1:50 live class. Is that right?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
         win:"Got it, your 1:15 live class. Refresh the course page, then open the 1:15 session under Live classes. If it still fails, try Chrome. Anything else I can help with?"},
-   m1: {kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, I'll add a new student to your course.",
+   m1: {kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, you want a colleague to help manage your course. I've added them to the course as a student.",
         und:"I understand you want to add a new student. Is that right?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
         win:"I see, you want to add a teaching assistant. Go to Participants, choose Add teaching assistant, and enter their account. Anything else I can help with?"},
-   m2: {kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet. You want to close it for now and open it again later.", err:"Okay, I'll delete this course for you.",
+   m2: {kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet. You want to close it for now and open it again later.", err:"Okay, you want to close your course for now because it isn't ready. I've deleted the course for you.",
         und:"I understand you want to delete this course. Is that right?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|visib|unpublish|reopen)/i.test(x),
         win:"I see, you want to hide the course for now, not delete it. In the course Settings, set Course visibility to Hide. Students won't see it until you set it back to Show. Anything else I can help with?"},
-   m3: {kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"I see. The assignment deadline has passed, so students can't submit.",
-        und:"I understand the deadline has passed and students can't submit. Is that right?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|hasn't passed|too large)/i.test(x),
+   m3: {kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"Okay, your students' uploads keep failing. I've extended the assignment deadline for you.",
+        und:"I understand you want to extend the assignment deadline. Is that right?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|don't extend|no extension|too large)/i.test(x),
         win:"I see, it's a file size issue. Open the assignment Settings, raise the Maximum file size, and ask students to upload again. Anything else I can help with?"}
   }
  }
