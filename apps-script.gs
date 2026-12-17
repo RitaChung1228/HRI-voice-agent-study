@@ -55,7 +55,12 @@ function saveResult_(raw) {
     if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json', 'q3 建議', '版本']);
     if (rawSh.getRange(1, 11).getValue() === '') rawSh.getRange(1, 11).setValue('q3 建議');
     if (rawSh.getRange(1, 12).getValue() === '') rawSh.getRange(1, 12).setValue('版本');
-    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '', ver]);
+    // 排名（1 = 最好）：只請再說一次／唸出聽到的字／說出接下來要做的事，加理由
+    var rkHead = ['排名-只請再說一次', '排名-唸出聽到的字', '排名-說出接下來要做的事', '排名理由'];
+    for (var c = 0; c < rkHead.length; c++) if (rawSh.getRange(1, 13 + c).getValue() === '') rawSh.getRange(1, 13 + c).setValue(rkHead[c]);
+    var rk = d.rank || {};
+    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '', ver,
+                     rk.repeat || '', rk.heard || '', rk.understood || '', d.rankWhy || '']);
     var sh = ss.getSheetByName('逐通資料') || ss.insertSheet('逐通資料');
     var head = ['收到時間', 'pid', 'rot', 'lang', 'input', 'moodle', '第幾通', 'task', '錯誤類型', 'AI回應條件',
                 '第一句', '出錯後回應', '有否認錯誤', '所有說的話', '修正次數', '是否解決', '轉真人', '中途掛斷',
