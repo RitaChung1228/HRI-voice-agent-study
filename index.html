@@ -119,7 +119,7 @@ const L = {
   tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 3 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
-  consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
+  consent: "資料匿名，只用於課堂研究練習。你的聲音會即時轉成文字，<strong>只保存文字，不保存錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", reset: "重新開始", resetHint: "這台裝置已經做過部分測試，所以語言無法切換。要換語言或重做，請按", start: "開始練習",
   howT: "怎麼進行一通電話",
   how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後，請先按「按這裡說話」再開始說</strong>；說完停一下，系統會自動送出。每次輪到你說話都要先按一次。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決為止。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
@@ -129,7 +129,7 @@ const L = {
   mic: "測試麥克風", micSay: "按下後請說：「你好，我在測試」", micOk: "收到了：", micFail: "沒有收到聲音。請允許瀏覽器使用麥克風，再按一次「測試麥克風」；若還是不行，請改用 Chrome／Safari。",
   micNo: "這個瀏覽器不支援語音輸入，請改用 Chrome（電腦／Android）或 Safari（iPhone）開啟這個網頁。",
   typeOk: "已改用打字",
-  micErr: {"not-allowed": "瀏覽器不允許使用麥克風。請到瀏覽器設定允許這個網站使用麥克風，再按一次「測試麥克風」。", "service-not-allowed": "這個瀏覽器不能用語音輸入。請改用 Chrome（Android）或 Safari（iPhone）開啟。", "audio-capture": "找不到麥克風，或麥克風正被其他 App 使用。請關掉其他 App 再試。", "network": "語音辨識需要網路，請確認連線後再試。"},
+  micErr: {"not-allowed": "瀏覽器不允許使用麥克風。請到瀏覽器設定允許這個網站使用麥克風，再按一次「測試麥克風」。", "service-not-allowed": "這個瀏覽器不能用語音輸入。請改用 Chrome（Android）或 Safari（iPhone）開啟。", "audio-capture": "找不到麥克風，或麥克風正被其他 App 使用。請關掉其他 App 再試。", "network": "語音辨識需要網路，請確認連線後再試。", "stt": "轉文字失敗，請再按一次說話。", "rec": "這個瀏覽器不能錄音，請改用 Safari（iPhone）或 Chrome（Android）。"},
   micAgain: "沒有收到聲音。請靠近手機，按下按鈕後馬上說話，再試一次。",
   inApp: "你好像是在 LINE、Facebook 或 Instagram 裡開啟這個網頁，這裡常常不能用麥克風。請按右上角選單，選「用瀏覽器開啟」（Chrome 或 Safari）。",
   progT: (i, n) => `進度：第 ${i} 題／共 ${n} 題`,
@@ -142,7 +142,7 @@ const L = {
   quiet: "建議戴耳機，並在比較安靜的地方進行。",
   practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
   taskCard: "任務卡", qNo: (i, n) => `第 ${i} 題（共 ${n} 題）`, cardTip: "讀取任務後，<strong>用你自己的話</strong>跟客服說，不用照念任務卡上的文字。", agent: "教學平台 AI 語音客服", inCall: "通話中",
-  sAgent: "客服說話中…", sYou: "輪到你說話：請先按下方「按這裡說話」再開始說", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
+  sAgent: "客服說話中…", sYou: "輪到你說話：請先按下方「按這裡說話」再開始說", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話", sTrans: "轉成文字中…",
   talk: "按這裡說話", stop: "說完了", replay: "重聽", hang: "掛斷",
   typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
   surveyT: "剛剛這通電話",
@@ -172,7 +172,7 @@ const L = {
   tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["3 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
-  consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
+  consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text right away; <strong>only the text is saved, no audio is kept</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", reset: "Start over", resetHint: "This device already has saved progress, so the language is locked. To change language or redo the test, tap", start: "Start practice",
   howT: "How a call works",
   how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, tap \"Tap to speak\" before you start talking</strong>, then pause when done and it will be sent. Tap it each time it is your turn.","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
@@ -182,7 +182,7 @@ const L = {
   mic: "Test microphone", micSay: "Tap, then say: \"Hello, I'm testing\"", micOk: "Heard: ", micFail: "No sound received. Allow microphone access and tap \"Test microphone\" again. If it still fails, use Chrome / Safari.",
   micNo: "This browser doesn't support voice input. Please open this page in Chrome (computer/Android) or Safari (iPhone).",
   typeOk: "Typing instead",
-  micErr: {"not-allowed": "The browser blocked the microphone. Allow this site to use the microphone in your browser settings, then tap \"Test microphone\" again.", "service-not-allowed": "This browser can't do voice input. Please open the page in Chrome (Android) or Safari (iPhone).", "audio-capture": "No microphone found, or another app is using it. Close other apps and try again.", "network": "Voice input needs internet. Check your connection and try again."},
+  micErr: {"not-allowed": "The browser blocked the microphone. Allow this site to use the microphone in your browser settings, then tap \"Test microphone\" again.", "service-not-allowed": "This browser can't do voice input. Please open the page in Chrome (Android) or Safari (iPhone).", "audio-capture": "No microphone found, or another app is using it. Close other apps and try again.", "network": "Voice input needs internet. Check your connection and try again.", "stt": "Couldn't turn your speech into text. Tap to speak again.", "rec": "This browser can't record audio. Please use Safari (iPhone) or Chrome (Android)."},
   micAgain: "No sound received. Hold the phone closer, start speaking right after tapping, and try again.",
   inApp: "It looks like you opened this page inside LINE, Facebook or Instagram, where the microphone often doesn't work. Use the menu to open it in Chrome or Safari.",
   progT: (i, n) => `Progress: call ${i} of ${n}`,
@@ -195,7 +195,7 @@ const L = {
   quiet: "Earphones and a quiet spot are recommended.",
   practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
   taskCard: "Task card", qNo: (i, n) => `Task ${i} of ${n}`, cardTip: "After reading the task, tell the agent <strong>in your own words</strong>. You don't need to read the text on the card.", agent: "Learning Platform AI Voice Agent", inCall: "In call",
-  sAgent: "Agent is speaking…", sYou: "Your turn: tap \"Tap to speak\" below, then answer in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
+  sAgent: "Agent is speaking…", sYou: "Your turn: tap \"Tap to speak\" below, then answer in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.", sTrans: "Transcribing…",
   talk: "Tap to speak", stop: "Done", replay: "Replay", hang: "Hang up",
   typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
   surveyT: "About that call",
@@ -226,32 +226,32 @@ const S = {
  zh: {
   hello: "您好，這裡是教學平台客服，請問有什麼可以幫您？",
   repeat: "不好意思，可以請您再說一次嗎？", heard: h => `我聽到的是「${h}」，請問是這樣嗎？`, sorry: "不好意思，",
-  wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。", filler: "好的，我幫您確認一下。", offscript: "不好意思，這通電話只能協助處理剛剛的問題，其他問題請另外來電。感謝您的來電，再見。", done: s => /(沒有|沒了|不用|謝謝|感謝|好的|ok|掰|再見|就這樣)/i.test(s),
+  wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", cardHint: "不好意思，可以請您看一下任務卡，說明您遇到什麼問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。", filler: "好的，我幫您確認一下。", offscript: "不好意思，這通電話只能協助處理剛剛的問題，其他問題請另外來電。感謝您的來電，再見。", done: s => /(沒有|沒了|不用|謝謝|感謝|好的|ok|掰|再見|就這樣)/i.test(s),
   giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯)/.test(s) && !/(不|錯)/.test(s),
   T: {
-   p:  {type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
-   n1: {type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
-   n2: {type:"normal", card:"你想讓幾位請病假的學生，可以延後繳交這次作業。", reply:"好的，請到該作業的「設定」，在「使用者覆寫」加入這幾位學生，再設定新的截止時間即可。還有其他問題嗎？"},
-   n3: {type:"normal", card:"你想把期中考設定成限時 30 分鐘、只能作答一次。", reply:"好的，請到測驗的「設定」，在「時間」把作答時間設為 30 分鐘，再到「成績」把允許作答次數改成 1 次即可。還有其他問題嗎？"},
-   h1: {type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
+   p:  {kw:/(名單|學生|匯出|輸出|excel|下載|成員|資料)/i, type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
+   n1: {kw:/(複製|課程|內容|上學期|匯入|搬|轉|新課)/, type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
+   n2: {kw:/(延|作業|請假|病|截止|期限|晚交|補交|繳交)/, type:"normal", card:"你想讓幾位請病假的學生，可以延後繳交這次作業。", reply:"好的，請到該作業的「設定」，在「使用者覆寫」加入這幾位學生，再設定新的截止時間即可。還有其他問題嗎？"},
+   n3: {kw:/(考|測驗|時間|30|三十|限時|一次|次數|分鐘)/, type:"normal", card:"你想把期中考設定成限時 30 分鐘、只能作答一次。", reply:"好的，請到測驗的「設定」，在「時間」把作答時間設為 30 分鐘，再到「成績」把允許作答次數改成 1 次即可。還有其他問題嗎？"},
+   h1: {kw:/(成績|匯出|月|分數|下載|輸出)/, type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
         subs:[[/四月/g,"十月"],[/4\s*月/g,"10月"],[/四/g,"十"]], dflt:"十月成績匯不出來",
         und:"我理解您要處理十月的成績匯出，請問是這樣嗎？", ok:x => /(四|4|肆)/.test(x),
         win:"好的，四月的成績匯不出來。請您到「成績」頁面，先確認四月的成績都已送出，再按右上角的「匯出」。還有其他問題嗎？"},
-   h2: {type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
+   h2: {kw:/(課|老師|選課|找不到|搜尋|黃|王)/, type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
         subs:[[/黃/g,"王"]], dflt:"學生找不到王老師的課",
         und:"我理解您要查詢王老師的課程為什麼找不到，請問是這樣嗎？", ok:x => /(黃|草頭|huang|yellow|顏色|皇|不是王)/i.test(x), soft:4,
         win:"好的，黃老師的課程。這門課目前還沒有開放選課，請黃老師到課程「設定」把「開放選課」打開，學生就能找到了。還有其他問題嗎？"},
-   h3: {type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
+   h3: {kw:/(直播|上課|課|進不去|連線|點|視訊|會議)/, type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
         subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
         und:"我理解您要處理晚上七點的直播課無法進入的問題，請問是這樣嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
         win:"好的，下午一點的直播課。請先重新整理課程頁面，再從「直播課程」點選下午一點的場次進入；若仍無法進入，請改用 Chrome 瀏覽器。還有其他問題嗎？"},
-   m1: {type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，我幫您新增一位學生到課程中。",
+   m1: {kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，我幫您新增一位學生到課程中。",
         und:"我理解您要新增一位學生，請問是這樣嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
         win:"了解，您要新增一位助教。請到「成員管理」，選擇「新增助教」並輸入他的帳號。還有其他問題嗎？"},
-   m2: {type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來，之後再開。", err:"好的，我幫您刪除這門課程。",
+   m2: {kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來，之後再開。", err:"好的，我幫您刪除這門課程。",
         und:"我理解您要刪除這門課程，請問是這樣嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|之後|再開|下架)/.test(x),
         win:"了解，您要暫時隱藏課程，不是刪除。請到課程「設定」，把「課程可見性」改成「隱藏」，學生就看不到了，之後再改回「顯示」即可。還有其他問題嗎？"},
-   m3: {type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，這份作業已經過了截止時間，所以學生無法繳交。",
+   m3: {kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，這份作業已經過了截止時間，所以學生無法繳交。",
         und:"我理解您是說作業已過截止時間、學生無法繳交，請問是這樣嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|還沒到|沒過)/i.test(x),
         win:"了解，是檔案大小的問題。請到作業的「設定」，把「最大檔案大小」調高，再請學生重新上傳。還有其他問題嗎？"}
   }
@@ -259,32 +259,32 @@ const S = {
  en: {
   hello: "Hello, this is the learning platform support line. How can I help you?",
   repeat: "Sorry, could you say that again?", heard: h => `I heard: "${h}". Is that right?`, sorry: "Sorry. ",
-  wrongOk: "Okay, that's all done for you. Anything else I can help with?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.", filler: "Sure, let me check.", offscript: "Sorry, on this call I can only help with the issue we just handled. Please call again for anything else. Thank you for calling. Goodbye.", done: s => /(\bno\b|nope|that's all|that's it|thank|thanks|nothing|bye|i'm good|all good|ok|okay)/i.test(s),
+  wrongOk: "Okay, that's all done for you. Anything else I can help with?", cardHint: "Sorry, could you check your task card and tell me what problem you're having?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.", filler: "Sure, let me check.", offscript: "Sorry, on this call I can only help with the issue we just handled. Please call again for anything else. Thank you for calling. Goodbye.", done: s => /(\bno\b|nope|that's all|that's it|thank|thanks|nothing|bye|i'm good|all good|ok|okay)/i.test(s),
   giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure)/i.test(s) && !/\b(no|not)\b/i.test(s),
   T: {
-   p:  {type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
-   n1: {type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
-   n2: {type:"normal", card:"A few students were sick, and you want to give them a later deadline for this assignment.", reply:"Sure. Open the assignment Settings, add those students under User overrides, and set their new due date. Anything else I can help with?"},
-   n3: {type:"normal", card:"You want the midterm quiz to have a 30-minute time limit and only one attempt.", reply:"Sure. In the quiz Settings, set the time limit to 30 minutes under Timing, then set Attempts allowed to 1 under Grade. Anything else I can help with?"},
-   h1: {type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
+   p:  {kw:/(student|list|export|excel|download|participant|roster)/i, type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
+   n1: {kw:/(copy|course|content|last semester|import|move|transfer)/i, type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
+   n2: {kw:/(extend|extension|deadline|due|sick|late|assignment|homework|extra time)/i, type:"normal", card:"A few students were sick, and you want to give them a later deadline for this assignment.", reply:"Sure. Open the assignment Settings, add those students under User overrides, and set their new due date. Anything else I can help with?"},
+   n3: {kw:/(quiz|exam|midterm|test|time|30|thirty|minute|attempt|once)/i, type:"normal", card:"You want the midterm quiz to have a 30-minute time limit and only one attempt.", reply:"Sure. In the quiz Settings, set the time limit to 30 minutes under Timing, then set Attempts allowed to 1 under Grade. Anything else I can help with?"},
+   h1: {kw:/(grade|export|assignment|score|mark|13|thirteen)/i, type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
         subs:[[/thirteen/gi,"thirty"],[/\b13\b/g,"30"]], dflt:"Assignment 30 grades won't export",
         und:"I understand you want to export the grades for Assignment 30. Is that right?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
         win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
-   h2: {type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
+   h2: {kw:/(course|class|catalog|find|search|b12|d12|enrol)/i, type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
         subs:[[/\bb\s*-?\s*12\b/gi,"D12"],[/\bbee\b/gi,"dee"]], dflt:"Students can't find course D12",
         und:"I understand you want to know why course D12 can't be found. Is that right?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b|boy|bob)/i.test(x), soft:4,
         win:"Got it, course B12. It isn't open for enrolment yet. Turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
-   h3: {type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
+   h3: {kw:/(live|class|join|connect|get in|1:15|session|meeting|zoom)/i, type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
         und:"I understand you can't join your 1:50 live class. Is that right?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
         win:"Got it, your 1:15 live class. Refresh the course page, then open the 1:15 session under Live classes. If it still fails, try Chrome. Anything else I can help with?"},
-   m1: {type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, I'll add a new student to your course.",
+   m1: {kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, I'll add a new student to your course.",
         und:"I understand you want to add a new student. Is that right?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
         win:"I see, you want to add a teaching assistant. Go to Participants, choose Add teaching assistant, and enter their account. Anything else I can help with?"},
-   m2: {type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet. You want to close it for now and open it again later.", err:"Okay, I'll delete this course for you.",
+   m2: {kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet. You want to close it for now and open it again later.", err:"Okay, I'll delete this course for you.",
         und:"I understand you want to delete this course. Is that right?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|visib|unpublish|reopen)/i.test(x),
         win:"I see, you want to hide the course for now, not delete it. In the course Settings, set Course visibility to Hide. Students won't see it until you set it back to Show. Anything else I can help with?"},
-   m3: {type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"I see. The assignment deadline has passed, so students can't submit.",
+   m3: {kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"I see. The assignment deadline has passed, so students can't submit.",
         und:"I understand the deadline has passed and students can't submit. Is that right?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|hasn't passed|too large)/i.test(x),
         win:"I see, it's a file size issue. Open the assignment Settings, raise the Maximum file size, and ask students to upload again. Anything else I can help with?"}
   }
@@ -355,8 +355,11 @@ const AUD = new Audio(); AUD.preload = "auto";
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function unlockMic() {}
 // iPhone：用過麥克風後系統會切到「通話」模式，聲音變小。播放前切回 playback，收音時才用 play-and-record
+let ACTX = null;
+function actx() { try { if (!ACTX) ACTX = new (window.AudioContext || window.webkitAudioContext)(); if (ACTX.state === "suspended") ACTX.resume(); } catch (e) {} return ACTX; }
 function audioMode(m) { try { if (navigator.audioSession) navigator.audioSession.type = m; } catch (e) {} }
 function unlockAudio() {
+  actx();
   try { AUD.src = SILENT; const p = AUD.play(); if (p) p.catch(() => {}); } catch (e) {}
   try { if (TTS && !unlockAudio.tts) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } } catch (e) {}
 }
@@ -395,13 +398,18 @@ const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} try { AUD.pa
 
 /* ===== 語音辨識 ===== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-let useMic = !!SR;
+const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
+const CAN_REC = !!(SHEET_URL && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
+const CAN_MIC = !!SR || CAN_REC;
+// iPhone 的瀏覽器語音辨識（Safari、Chrome 都一樣）常常收不到聲音，改用「錄音→伺服器轉文字」；其他裝置辨識失敗時也會自動改用
+let serverSTT = CAN_REC && (R.stt === "server" || !SR || IOS);
+let useMic = CAN_MIC;
 const UA = navigator.userAgent || "";
 const MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
 const INAPP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(UA);
 let autoListen = false;  // 一律由使用者按「按這裡說話」才開始聽（手機需要點擊才拿得到麥克風）
 let stopListen = () => {};
-function listen(onPartial) {
+function listenSR(onPartial) {
   return new Promise(res => {
     let rec, txt = "", errCode = null;
     try { rec = new SR(); } catch (e) { return res({text: "", err: "init"}); }
@@ -416,10 +424,72 @@ function listen(onPartial) {
       silence = setTimeout(stop, 1600);                         // 說完停 1.6 秒就送出
     };
     rec.onerror = e => { if (e.error !== "aborted") errCode = e.error; };
-    rec.onend = () => { if (ended) return; ended = true; audioMode("playback"); clearTimeout(quiet); clearTimeout(silence); stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
+    rec.onend = () => { if (ended) return; ended = true; audioMode("auto"); clearTimeout(quiet); clearTimeout(silence); stopListen = () => {}; res({text: txt.trim(), err: errCode}); };
     stopListen = stop;
-    audioMode("play-and-record");
-    try { rec.start(); } catch (e) { audioMode("playback"); ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
+    audioMode("auto");
+    try { rec.start(); } catch (e) { audioMode("auto"); ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
+  });
+}
+
+let srFails = 0;
+function useServer() { serverSTT = true; R.stt = "server"; save(); }
+async function listen(onPartial) {
+  if (serverSTT) return record(onPartial);
+  const r = await listenSR(onPartial);
+  if (r.text || !CAN_REC) { if (r.text) srFails = 0; return r; }
+  if (/service-not-allowed|not-allowed|start|init|network/.test(r.err || "")) { useServer(); return record(onPartial); }
+  if (++srFails >= 2) useServer();
+  return r;
+}
+const blobB64 = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1] || ""); f.onerror = no; f.readAsDataURL(b); });
+function record(onPartial) {
+  return new Promise(async res => {
+    audioMode("auto");
+    const ctx = actx();
+    let stream;
+    try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}}); }
+    catch (e) { return res({text: "", err: /NotFound|NotReadable/.test(e.name) ? "audio-capture" : "not-allowed"}); }
+    const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"];
+    const mime = (MediaRecorder.isTypeSupported && types.find(m => MediaRecorder.isTypeSupported(m))) || "";
+    let mr;
+    try { mr = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream); }
+    catch (e) { stream.getTracks().forEach(x => x.stop()); return res({text: "", err: "rec"}); }
+    const chunks = [], t0 = Date.now();
+    let ended = false, heard = false, lastLoud = 0, floor = 0, timer = null, src = null, an = null, buf = null;
+    if (ctx && ctx.state === "running") {
+      try { src = ctx.createMediaStreamSource(stream); an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an); buf = new Float32Array(an.fftSize); } catch (e) { an = null; }
+    }
+    const stop = () => { if (mr.state !== "inactive") { try { mr.stop(); } catch (e) {} } };
+    stopListen = stop;
+    const loop = () => {
+      if (ended) return;
+      const now = Date.now();
+      if (an) {                                                  // 自動判斷說完：說話後安靜 1.5 秒就送出；8 秒都沒說話就結束
+        an.getFloatTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
+        const rms = Math.sqrt(sum / buf.length);
+        if (now - t0 < 400) floor = Math.max(floor, rms);          // 先量 0.4 秒環境噪音，門檻跟著調整
+        else if (rms > Math.max(0.012, floor * 2.5)) { heard = true; lastLoud = now; }
+        if (heard && now - lastLoud > 1500) return stop();
+        if (!heard && now - t0 > 8000) return stop();
+      }
+      if (now - t0 > 20000) return stop();
+      timer = setTimeout(loop, 100);
+    };
+    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
+    mr.onstop = async () => {
+      ended = true; clearTimeout(timer); stopListen = () => {};
+      stream.getTracks().forEach(x => x.stop()); try { if (src) src.disconnect(); } catch (e) {}
+      const blob = new Blob(chunks, {type: (mr.mimeType || mime || "audio/mp4").split(";")[0]});
+      if (blob.size < 1500) return res({text: "", err: "no-speech"});
+      onPartial && onPartial(t("sTrans"));
+      try {
+        const j = await api("stt", {audio: await blobB64(blob), mime: blob.type, lang}, 25000);
+        if (j && j.ok) return res({text: (j.text || "").trim(), err: j.text ? null : "no-speech"});
+        if (j && /unknown action/.test(j.error || "") && SR) { serverSTT = false; R.stt = ""; }   // Apps Script 還沒更新：先退回瀏覽器辨識
+        res({text: "", err: "stt"});
+      } catch (e) { res({text: "", err: "stt"}); }
+    };
+    mr.start(); loop();
   });
 }
 
@@ -476,12 +546,12 @@ function how() {
     <p class="mut">${t("quiet")}</p></div>
   <div class="panel"><h2>${t("devT")}</h2>
     <div class="check"><button class="btn ghost" id="spk">1. ${t("spk")}</button><span id="spkR">${spkOK ? `<span class="ok">✓</span>` : ""}</span></div>
-    <div class="check">${SR ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
+    <div class="check">${CAN_MIC ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
     ${INAPP ? `<p class="bad">${t("inApp")}</p>` : ""}<p class="mut" id="need">${t("needCheck")}</p>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="go" disabled>${t("start")}</button></div>
   </div>`;
   bindLang(how);
-  const upd = () => { const ready = spkOK && micOK && !!SR; $("#go").disabled = !ready; $("#need").style.display = ready ? "none" : ""; };
+  const upd = () => { const ready = spkOK && micOK && CAN_MIC; $("#go").disabled = !ready; $("#need").style.display = ready ? "none" : ""; };
   $("#spk").onclick = async () => {
     $("#spkR").textContent = "…";
     unlockAudio();
@@ -491,8 +561,8 @@ function how() {
     $("#sn").onclick = () => { $("#spkR").innerHTML = `<span class="bad">${t("spkHelp")}</span>`; };
   };
   let micFails = 0;
-  if (SR) $("#mic").onclick = async () => {
-    hush(); releaseAudio();   // 先放掉播放中的聲音，手機上才拿得到麥克風
+  if (CAN_MIC) $("#mic").onclick = async () => {
+    hush(); releaseAudio(); actx(); audioMode("auto");   // 先放掉播放中的聲音，手機上才拿得到麥克風
     $("#micR").innerHTML = `<span class="mut">${t("sHear")}</span>`;
     // 先用 getUserMedia 跳出麥克風權限，避免第一次辨識在權限視窗期間就結束
     if (!unlockMic.done && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -512,7 +582,7 @@ function how() {
     $("#micR").appendChild(document.createElement("br")); $("#micR").appendChild(b);
   }
   $("#bk").onclick = welcome;
-  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = useMic ? "voice" : "typed"; call("p", -1); };
+  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = useMic ? "voice" : "typed"; R.stt = useMic ? (serverSTT ? "server" : "browser") : ""; call("p", -1); };
   upd(); save({s: "how"}); scrollTo(0, 0);
 }
 
@@ -523,8 +593,8 @@ function call(key, idx) {
   unlockAudio();
   const SC = S[lang], T = SC.T[key];
   const HF = T.dflt || T.hf || "";
-  prefetch(T.reply ? [SC.hello, T.reply, SC.bye, SC.filler, SC.offscript]
-    : [SC.hello, T.err, C0line(SC, T, HF), SC.sorry, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
+  prefetch(T.reply ? [SC.hello, T.reply, SC.cardHint, SC.bye, SC.filler, SC.offscript]
+    : [SC.hello, SC.cardHint, T.err, C0line(SC, T, HF), SC.sorry, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
   const practice = T.type === "practice";
   const C = {i: idx + 1, task: key, type: T.type, cond: condOf[key] || null, first: "", reject: "", rejected: null, said: [], repairs: 0, resolved: null, gaveUp: false, ms: 0, log: [], follow: []};
   const t0 = Date.now();
@@ -574,9 +644,10 @@ function call(key, idx) {
       hush(); releaseAudio();
       if (auto !== true && TTS && !unlockAudio.tts) { try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } catch (e) {} }
       b.classList.add("on"); b.innerHTML = `${MIC_SVG} ${t("stop")}`; st(t("sHear")); av.className = "av hear";
+      actx();
       b.onclick = () => stopListen();
-      if (MOBILE) { await wait(450); if (!alive) return; }   // 手機要等播放聲音完全放掉，辨識才收得到聲音
-      const r = await listen();
+      if (MOBILE && !serverSTT) { await wait(450); if (!alive) return; }   // 手機要等播放聲音完全放掉，辨識才收得到聲音
+      const r = await listen(x => { if (x === t("sTrans")) { st(x); av.className = "av"; } });
       av.className = "av";
       if (!alive) return;
       if (auto === true && /not-allowed|service-not-allowed|start/.test(r.err || "")) { autoListen = false; st(t("sYou")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; return; }
@@ -636,7 +707,10 @@ function call(key, idx) {
 
   (async () => {
     await ai(SC.hello);
-    const first = await turn(); C.first = first; C.said.push(first);
+    let first = await turn();
+    // 第一句完全沒提到任務卡內容：請他看任務卡再說一次（最多一次，第二次不管說什麼都照原本流程）
+    if (T.kw && !T.kw.test(first)) { C.reprompt = first; C.said.push(first); await ai(SC.cardHint); if (!alive) return; first = await turn(); }
+    C.first = first; C.said.push(first);
     if (T.type === "practice" || T.type === "normal") {
       C.resolved = true;
       return endCall(T.reply, true);

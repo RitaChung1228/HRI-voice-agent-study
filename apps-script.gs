@@ -33,6 +33,7 @@ function doPost(e) {
     if (action === 'save') return saveResult_(p.data);
     if (action === 'tts') return json_(tts_(p.text, p.lang));
     if (action === 'chat') return json_(chat_(JSON.parse(p.payload)));
+    if (action === 'stt') return json_(stt_(p.audio, p.mime, p.lang));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -59,14 +60,14 @@ function saveResult_(raw) {
     var sh = ss.getSheetByName('逐通資料') || ss.insertSheet('逐通資料');
     var head = ['收到時間', 'pid', 'rot', 'lang', 'input', 'moodle', '第幾通', 'task', '錯誤類型', 'AI回應條件',
                 '第一句', '出錯後回應', '有否認錯誤', '所有說的話', '修正次數', '是否解決', '轉真人', '中途掛斷',
-                '重聽次數', '沒收到聲音次數', '通話毫秒', '判斷', '信任', '能力', '費力SMEQ', '追問內容', '版本', '寬鬆通過'];
+                '重聽次數', '沒收到聲音次數', '通話毫秒', '判斷', '信任', '能力', '費力SMEQ', '追問內容', '版本', '寬鬆通過', '提醒看任務卡（第一句）'];
     if (sh.getLastRow() === 0) sh.appendRow(head);
     else if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]);
     var rows = (d.calls || []).map(function (c) {
       return [now, d.pid, d.rot, d.lang, d.input, d.moodle, c.i, c.task, c.type, c.cond,
               c.first, c.reject, c.rejected, (c.said || []).join(' | '), c.repairs, c.resolved, c.gaveUp, c.early,
               c.replays, c.nospeech, c.ms, c.judge, c.trust, c.comp, c.effort,
-              (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || '), ver, c.soft ? 'Y' : ''];
+              (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || '), ver, c.soft ? 'Y' : '', c.reprompt || ''];
     });
     if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
     return ContentService.createTextOutput('ok');
@@ -165,6 +166,23 @@ function chat_(p) {
                   .replace(/[*#`_>\[\]]/g, '').replace(/\s+/g, ' ').trim();
   if (!text) return { ok: false, error: 'empty' };
   if (text.length > (zh ? 90 : 260)) text = text.slice(0, zh ? 90 : 260);
+  return { ok: true, text: text };
+}
+
+/* ---------- 語音轉文字（手機瀏覽器的語音辨識不能用時的備用方式；聲音只拿來轉文字，不存檔） ---------- */
+function stt_(audio, mime, lang) {
+  if (!audio) return { ok: false, error: 'no audio' };
+  var zh = lang !== 'en';
+  var prompt = zh ?
+    '把這段錄音逐字轉成文字，用繁體中文（台灣用語）。只輸出說話的內容，不要加標點以外的說明、不要修正或改寫說話者的用字；聽不清楚的地方照聲音寫。如果沒有人說話，輸出空白。'
+    : 'Transcribe this recording word for word in English. Output only what was said, with no notes, and do not correct or rephrase the speaker\'s words. If nobody speaks, output nothing.';
+  var res = gemini_(prop_('STT_MODEL', prop_('TEXT_MODEL', 'gemini-3.5-flash-lite')), {
+    contents: [{ role: 'user', parts: [{ inline_data: { mime_type: String(mime || 'audio/webm').split(';')[0], data: audio } }, { text: prompt }] }],
+    generationConfig: { temperature: 0, maxOutputTokens: 400 } });
+  if (res.getResponseCode() !== 200) { console.log('STT ' + res.getResponseCode() + ' ' + res.getContentText().slice(0, 300)); return { ok: false, error: 'stt ' + res.getResponseCode() }; }
+  var j = JSON.parse(res.getContentText());
+  var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
+  var text = parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('').replace(/\s+/g, ' ').trim();
   return { ok: true, text: text };
 }
 
