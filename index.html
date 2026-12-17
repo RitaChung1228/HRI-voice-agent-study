@@ -50,6 +50,7 @@ ol.how{padding-left:1.3em;margin:.4em 0}ol.how li{margin:.45em 0}
 .prog{display:flex;gap:4px;margin:6px 0 2px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}.prog i.d{background:var(--acc)}.prog i.c{background:var(--acc2);box-shadow:0 0 0 2px var(--soft)}.progt{font-size:13px;color:var(--mut)}
 .check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .role{font-weight:700;color:var(--acc2)}
+.pcnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
 .ok{color:#2e7d32;font-weight:700}.bad{color:#c62828;font-weight:700}
 .task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
 .task b{display:block;font-size:15px;color:var(--acc2);font-weight:700;margin-bottom:4px}
@@ -119,7 +120,7 @@ const L = {
   tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 3 題","選填的簡短問題","1 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
-  consent: "資料匿名，只用於課堂研究練習。你的聲音會即時轉成文字，<strong>只保存文字，不保存錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
+  consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
   next: "下一步", back: "上一步", reset: "重新開始", resetHint: "這台裝置已經做過部分測試，所以語言無法切換。要換語言或重做，請按", start: "開始練習",
   howT: "怎麼進行一通電話",
   how: ["畫面上方會出現<strong>任務卡</strong>，只寫你要辦的事。請記住目標，<strong>用你自己的話</strong>說，不用照念。","客服會先打招呼。<strong>客服說完後，請先按「按這裡說話」再開始說</strong>；說完停一下，系統會自動送出。每次輪到你說話都要先按一次。","客服<strong>只會用聲音</strong>回答，畫面不會顯示文字。請<strong>仔細聽客服說了什麼</strong>，再決定怎麼回應；沒聽清楚可以按「重聽」。","像平常打客服電話一樣跟它對話，直到問題解決為止。<strong>每通電話只處理任務卡上的這一件事</strong>，其他問題客服不會回答。","通話結束後按「掛斷」，回答 4 個小問題，再進入下一通。"],
@@ -129,7 +130,7 @@ const L = {
   mic: "測試麥克風", micSay: "按下後請說：「你好，我在測試」", micOk: "收到了：", micFail: "沒有收到聲音。請允許瀏覽器使用麥克風，再按一次「測試麥克風」；若還是不行，請改用 Chrome／Safari。",
   micNo: "這個瀏覽器不支援語音輸入，請改用 Chrome（電腦／Android）或 Safari（iPhone）開啟這個網頁。",
   typeOk: "已改用打字",
-  micErr: {"not-allowed": "瀏覽器不允許使用麥克風。請到瀏覽器設定允許這個網站使用麥克風，再按一次「測試麥克風」。", "service-not-allowed": "這個瀏覽器不能用語音輸入。請改用 Chrome（Android）或 Safari（iPhone）開啟。", "audio-capture": "找不到麥克風，或麥克風正被其他 App 使用。請關掉其他 App 再試。", "network": "語音辨識需要網路，請確認連線後再試。", "stt": "轉文字失敗，請再按一次說話。", "rec": "這個瀏覽器不能錄音，請改用 Safari（iPhone）或 Chrome（Android）。"},
+  micErr: {"not-allowed": "瀏覽器不允許使用麥克風。請到瀏覽器設定允許這個網站使用麥克風，再按一次「測試麥克風」。", "service-not-allowed": "這個瀏覽器不能用語音輸入。請改用 Chrome（Android）或 Safari（iPhone）開啟。", "audio-capture": "找不到麥克風，或麥克風正被其他 App 使用。請關掉其他 App 再試。", "network": "語音辨識需要網路，請確認連線後再試。"},
   micAgain: "沒有收到聲音。請靠近手機，按下按鈕後馬上說話，再試一次。",
   inApp: "你好像是在 LINE、Facebook 或 Instagram 裡開啟這個網頁，這裡常常不能用麥克風。請按右上角選單，選「用瀏覽器開啟」（Chrome 或 Safari）。",
   progT: (i, n) => `進度：第 ${i} 題／共 ${n} 題`,
@@ -139,10 +140,10 @@ const L = {
   debErr: (i, card, type, err, cond, rej) => `第 ${i} 通「${card}」：客服故意${type === "hear" ? "<strong>把你說的字聽錯</strong>" : "<strong>誤會你要做的事</strong>"}，說成「${err}」。` + (rej === false ? "你當時接受了這個回答，沒有發現錯誤，這很常見。" : `你說「不是」之後，客服用的是<strong>${cond}</strong>。`),
   condName: {repeat: "只請你再說一次", heard: "說出它聽到的字", understood: "說出它理解的意思"},
   needCheck: "完成喇叭與麥克風測試後才能開始。",
-  quiet: "建議戴耳機，並在比較安靜的地方進行。",
+  quiet: "建議戴耳機，並在比較安靜的地方進行。", pc: "<strong>請盡量用電腦</strong>（Chrome 或 Edge）進行，手機的語音辨識常常收不到聲音。",
   practice: "練習（不計分）", callN: (i, n) => `正式電話 第 ${i} / ${n} 通`,
   taskCard: "任務卡", qNo: (i, n) => `第 ${i} 題（共 ${n} 題）`, cardTip: "讀取任務後，<strong>用你自己的話</strong>跟客服說，不用照念任務卡上的文字。", agent: "教學平台 AI 語音客服", inCall: "通話中",
-  sAgent: "客服說話中…", sYou: "輪到你說話：請先按下方「按這裡說話」再開始說", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話", sTrans: "轉成文字中…",
+  sAgent: "客服說話中…", sYou: "輪到你說話：請先按下方「按這裡說話」再開始說", sHear: "正在聽…說完停一下", sGot: "收到", sTap: "輪到你說話：請按下方「按這裡說話」", sThink: "客服查詢中…", sEnd: "通話已結束，請按「掛斷」", sNone: "沒有收到聲音，請再按一次說話",
   talk: "按這裡說話", stop: "說完了", replay: "重聽", hang: "掛斷",
   typeInstead: "麥克風不能用？改用打字", send: "送出", typePh: "輸入你要說的話",
   surveyT: "剛剛這通電話",
@@ -172,7 +173,7 @@ const L = {
   tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["3 final questions","Short and optional","1 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
-  consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text right away; <strong>only the text is saved, no audio is kept</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
+  consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
   next: "Next", back: "Back", reset: "Start over", resetHint: "This device already has saved progress, so the language is locked. To change language or redo the test, tap", start: "Start practice",
   howT: "How a call works",
   how: ["A <strong>task card</strong> at the top shows what you need to get done. Remember the goal and say it <strong>in your own words</strong>; don't read it out.","The agent greets you first. <strong>When it finishes, tap \"Tap to speak\" before you start talking</strong>, then pause when done and it will be sent. Tap it each time it is your turn.","The agent answers <strong>by voice only</strong>; no text is shown. <strong>Listen carefully to what the agent says</strong> before you reply. Tap \"Replay\" if you missed it.","Talk to it as you would on a normal support call, until the problem is solved. <strong>Each call handles only the one task on the card</strong>; the agent won't answer other questions.","When the call ends, tap \"Hang up\", answer 4 short questions, then go to the next call."],
@@ -182,7 +183,7 @@ const L = {
   mic: "Test microphone", micSay: "Tap, then say: \"Hello, I'm testing\"", micOk: "Heard: ", micFail: "No sound received. Allow microphone access and tap \"Test microphone\" again. If it still fails, use Chrome / Safari.",
   micNo: "This browser doesn't support voice input. Please open this page in Chrome (computer/Android) or Safari (iPhone).",
   typeOk: "Typing instead",
-  micErr: {"not-allowed": "The browser blocked the microphone. Allow this site to use the microphone in your browser settings, then tap \"Test microphone\" again.", "service-not-allowed": "This browser can't do voice input. Please open the page in Chrome (Android) or Safari (iPhone).", "audio-capture": "No microphone found, or another app is using it. Close other apps and try again.", "network": "Voice input needs internet. Check your connection and try again.", "stt": "Couldn't turn your speech into text. Tap to speak again.", "rec": "This browser can't record audio. Please use Safari (iPhone) or Chrome (Android)."},
+  micErr: {"not-allowed": "The browser blocked the microphone. Allow this site to use the microphone in your browser settings, then tap \"Test microphone\" again.", "service-not-allowed": "This browser can't do voice input. Please open the page in Chrome (Android) or Safari (iPhone).", "audio-capture": "No microphone found, or another app is using it. Close other apps and try again.", "network": "Voice input needs internet. Check your connection and try again."},
   micAgain: "No sound received. Hold the phone closer, start speaking right after tapping, and try again.",
   inApp: "It looks like you opened this page inside LINE, Facebook or Instagram, where the microphone often doesn't work. Use the menu to open it in Chrome or Safari.",
   progT: (i, n) => `Progress: call ${i} of ${n}`,
@@ -192,10 +193,10 @@ const L = {
   debErr: (i, card, type, err, cond, rej) => `Call ${i} ("${card}"): the agent deliberately ${type === "hear" ? "<strong>misheard your words</strong>" : "<strong>misunderstood what you wanted</strong>"} and said "${err}". ` + (rej === false ? "You accepted that answer without noticing the mistake, which is very common." : `After you said "No", the agent <strong>${cond}</strong>.`),
   condName: {repeat: "just asked you to say it again", heard: "said back the words it heard", understood: "said back what it understood"},
   needCheck: "Finish the speaker and microphone check to start.",
-  quiet: "Earphones and a quiet spot are recommended.",
+  quiet: "Earphones and a quiet spot are recommended.", pc: "<strong>Please use a computer if you can</strong> (Chrome or Edge). Voice input on phones often fails to pick up sound.",
   practice: "Practice (not scored)", callN: (i, n) => `Main call ${i} of ${n}`,
   taskCard: "Task card", qNo: (i, n) => `Task ${i} of ${n}`, cardTip: "After reading the task, tell the agent <strong>in your own words</strong>. You don't need to read the text on the card.", agent: "Learning Platform AI Voice Agent", inCall: "In call",
-  sAgent: "Agent is speaking…", sYou: "Your turn: tap \"Tap to speak\" below, then answer in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.", sTrans: "Transcribing…",
+  sAgent: "Agent is speaking…", sYou: "Your turn: tap \"Tap to speak\" below, then answer in your own words", sHear: "Listening… pause when done", sGot: "Got it", sTap: "Your turn: tap \"Tap to speak\" below", sThink: "Agent is checking…", sEnd: "Call ended. Tap \"Hang up\".", sNone: "No speech detected. Tap to speak again.",
   talk: "Tap to speak", stop: "Done", replay: "Replay", hang: "Hang up",
   typeInstead: "Mic not working? Type instead", send: "Send", typePh: "Type what you would say",
   surveyT: "About that call",
@@ -355,11 +356,8 @@ const AUD = new Audio(); AUD.preload = "auto";
 const SILENT = "data:audio/wav;base64,UklGRiQAAABXQVZFZm10IBAAAAABAAEAQB8AAIA+AAACABAAZGF0YQAAAAA=";
 function unlockMic() {}
 // iPhone：用過麥克風後系統會切到「通話」模式，聲音變小。播放前切回 playback，收音時才用 play-and-record
-let ACTX = null;
-function actx() { try { if (!ACTX) ACTX = new (window.AudioContext || window.webkitAudioContext)(); if (ACTX.state === "suspended") ACTX.resume(); } catch (e) {} return ACTX; }
 function audioMode(m) { try { if (navigator.audioSession) navigator.audioSession.type = m; } catch (e) {} }
 function unlockAudio() {
-  actx();
   try { AUD.src = SILENT; const p = AUD.play(); if (p) p.catch(() => {}); } catch (e) {}
   try { if (TTS && !unlockAudio.tts) { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } } catch (e) {}
 }
@@ -398,18 +396,13 @@ const hush = () => { try { speechSynthesis.cancel(); } catch (e) {} try { AUD.pa
 
 /* ===== 語音辨識 ===== */
 const SR = window.SpeechRecognition || window.webkitSpeechRecognition;
-const IOS = /iPhone|iPad|iPod/i.test(navigator.userAgent || "") || (navigator.maxTouchPoints > 1 && /Macintosh/.test(navigator.userAgent || ""));
-const CAN_REC = !!(SHEET_URL && navigator.mediaDevices && navigator.mediaDevices.getUserMedia && window.MediaRecorder);
-const CAN_MIC = !!SR || CAN_REC;
-// iPhone 的瀏覽器語音辨識（Safari、Chrome 都一樣）常常收不到聲音，改用「錄音→伺服器轉文字」；其他裝置辨識失敗時也會自動改用
-let serverSTT = CAN_REC && (R.stt === "server" || !SR || IOS);
-let useMic = CAN_MIC;
+let useMic = !!SR;
 const UA = navigator.userAgent || "";
 const MOBILE = /Android|iPhone|iPad|iPod/i.test(UA) || (navigator.maxTouchPoints > 1 && /Macintosh/.test(UA));
 const INAPP = /\bLine\/|FBAN|FBAV|Instagram|MicroMessenger|; wv\)/i.test(UA);
 let autoListen = false;  // 一律由使用者按「按這裡說話」才開始聽（手機需要點擊才拿得到麥克風）
 let stopListen = () => {};
-function listenSR(onPartial) {
+function listen(onPartial) {
   return new Promise(res => {
     let rec, txt = "", errCode = null;
     try { rec = new SR(); } catch (e) { return res({text: "", err: "init"}); }
@@ -428,68 +421,6 @@ function listenSR(onPartial) {
     stopListen = stop;
     audioMode("auto");
     try { rec.start(); } catch (e) { audioMode("auto"); ended = true; clearTimeout(quiet); res({text: "", err: "start"}); }
-  });
-}
-
-let srFails = 0;
-function useServer() { serverSTT = true; R.stt = "server"; save(); }
-async function listen(onPartial) {
-  if (serverSTT) return record(onPartial);
-  const r = await listenSR(onPartial);
-  if (r.text || !CAN_REC) { if (r.text) srFails = 0; return r; }
-  if (/service-not-allowed|not-allowed|start|init|network/.test(r.err || "")) { useServer(); return record(onPartial); }
-  if (++srFails >= 2) useServer();
-  return r;
-}
-const blobB64 = b => new Promise((ok, no) => { const f = new FileReader(); f.onload = () => ok(String(f.result).split(",")[1] || ""); f.onerror = no; f.readAsDataURL(b); });
-function record(onPartial) {
-  return new Promise(async res => {
-    audioMode("auto");
-    const ctx = actx();
-    let stream;
-    try { stream = await navigator.mediaDevices.getUserMedia({audio: {echoCancellation: true, noiseSuppression: true, autoGainControl: true}}); }
-    catch (e) { return res({text: "", err: /NotFound|NotReadable/.test(e.name) ? "audio-capture" : "not-allowed"}); }
-    const types = ["audio/webm;codecs=opus", "audio/webm", "audio/mp4", "audio/aac"];
-    const mime = (MediaRecorder.isTypeSupported && types.find(m => MediaRecorder.isTypeSupported(m))) || "";
-    let mr;
-    try { mr = mime ? new MediaRecorder(stream, {mimeType: mime}) : new MediaRecorder(stream); }
-    catch (e) { stream.getTracks().forEach(x => x.stop()); return res({text: "", err: "rec"}); }
-    const chunks = [], t0 = Date.now();
-    let ended = false, heard = false, lastLoud = 0, floor = 0, timer = null, src = null, an = null, buf = null;
-    if (ctx && ctx.state === "running") {
-      try { src = ctx.createMediaStreamSource(stream); an = ctx.createAnalyser(); an.fftSize = 1024; src.connect(an); buf = new Float32Array(an.fftSize); } catch (e) { an = null; }
-    }
-    const stop = () => { if (mr.state !== "inactive") { try { mr.stop(); } catch (e) {} } };
-    stopListen = stop;
-    const loop = () => {
-      if (ended) return;
-      const now = Date.now();
-      if (an) {                                                  // 自動判斷說完：說話後安靜 1.5 秒就送出；8 秒都沒說話就結束
-        an.getFloatTimeDomainData(buf); let sum = 0; for (let i = 0; i < buf.length; i++) sum += buf[i] * buf[i];
-        const rms = Math.sqrt(sum / buf.length);
-        if (now - t0 < 400) floor = Math.max(floor, rms);          // 先量 0.4 秒環境噪音，門檻跟著調整
-        else if (rms > Math.max(0.012, floor * 2.5)) { heard = true; lastLoud = now; }
-        if (heard && now - lastLoud > 1500) return stop();
-        if (!heard && now - t0 > 8000) return stop();
-      }
-      if (now - t0 > 20000) return stop();
-      timer = setTimeout(loop, 100);
-    };
-    mr.ondataavailable = e => { if (e.data && e.data.size) chunks.push(e.data); };
-    mr.onstop = async () => {
-      ended = true; clearTimeout(timer); stopListen = () => {};
-      stream.getTracks().forEach(x => x.stop()); try { if (src) src.disconnect(); } catch (e) {}
-      const blob = new Blob(chunks, {type: (mr.mimeType || mime || "audio/mp4").split(";")[0]});
-      if (blob.size < 1500) return res({text: "", err: "no-speech"});
-      onPartial && onPartial(t("sTrans"));
-      try {
-        const j = await api("stt", {audio: await blobB64(blob), mime: blob.type, lang}, 25000);
-        if (j && j.ok) return res({text: (j.text || "").trim(), err: j.text ? null : "no-speech"});
-        if (j && /unknown action/.test(j.error || "") && SR) { serverSTT = false; R.stt = ""; }   // Apps Script 還沒更新：先退回瀏覽器辨識
-        res({text: "", err: "stt"});
-      } catch (e) { res({text: "", err: "stt"}); }
-    };
-    mr.start(); loop();
   });
 }
 
@@ -520,6 +451,7 @@ function welcome() {
   <div class="panel">
     <p>${t("intro")}</p>
     <div class="total">${t("totals").map(x => `<span>${x}</span>`).join("")}</div>
+      <p class="pcnote">${t("pc")}</p>
     <ol class="tl">${t("tl").map((x, i) => `<li><span class="n">${i + 1}</span><span><b>${x[0]}</b><small>${x[1]}</small></span><span class="m">${x[2]}</span></li>`).join("")}</ol>
   </div>
   <div class="panel">
@@ -546,12 +478,12 @@ function how() {
     <p class="mut">${t("quiet")}</p></div>
   <div class="panel"><h2>${t("devT")}</h2>
     <div class="check"><button class="btn ghost" id="spk">1. ${t("spk")}</button><span id="spkR">${spkOK ? `<span class="ok">✓</span>` : ""}</span></div>
-    <div class="check">${CAN_MIC ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
+    <div class="check">${SR ? `<button class="btn ghost" id="mic">2. ${t("mic")}</button><span id="micR">${micOK ? `<span class="ok">✓</span>` : `<span class="mut">${t("micSay")}</span>`}</span>` : `<span class="mut">${t("micNo")}</span>`}</div>
     ${INAPP ? `<p class="bad">${t("inApp")}</p>` : ""}<p class="mut" id="need">${t("needCheck")}</p>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="go" disabled>${t("start")}</button></div>
   </div>`;
   bindLang(how);
-  const upd = () => { const ready = spkOK && micOK && CAN_MIC; $("#go").disabled = !ready; $("#need").style.display = ready ? "none" : ""; };
+  const upd = () => { const ready = spkOK && micOK && !!SR; $("#go").disabled = !ready; $("#need").style.display = ready ? "none" : ""; };
   $("#spk").onclick = async () => {
     $("#spkR").textContent = "…";
     unlockAudio();
@@ -561,8 +493,8 @@ function how() {
     $("#sn").onclick = () => { $("#spkR").innerHTML = `<span class="bad">${t("spkHelp")}</span>`; };
   };
   let micFails = 0;
-  if (CAN_MIC) $("#mic").onclick = async () => {
-    hush(); releaseAudio(); actx(); audioMode("auto");   // 先放掉播放中的聲音，手機上才拿得到麥克風
+  if (SR) $("#mic").onclick = async () => {
+    hush(); releaseAudio(); audioMode("auto");   // 先放掉播放中的聲音，手機上才拿得到麥克風
     $("#micR").innerHTML = `<span class="mut">${t("sHear")}</span>`;
     // 先用 getUserMedia 跳出麥克風權限，避免第一次辨識在權限視窗期間就結束
     if (!unlockMic.done && navigator.mediaDevices && navigator.mediaDevices.getUserMedia) {
@@ -582,7 +514,7 @@ function how() {
     $("#micR").appendChild(document.createElement("br")); $("#micR").appendChild(b);
   }
   $("#bk").onclick = welcome;
-  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = useMic ? "voice" : "typed"; R.stt = useMic ? (serverSTT ? "server" : "browser") : ""; call("p", -1); };
+  $("#go").onclick = () => { started = true; R.lang = lang; R.moodle = moodle; if (!R.start) R.start = new Date().toISOString(); R.input = useMic ? "voice" : "typed"; call("p", -1); };
   upd(); save({s: "how"}); scrollTo(0, 0);
 }
 
@@ -644,10 +576,9 @@ function call(key, idx) {
       hush(); releaseAudio();
       if (auto !== true && TTS && !unlockAudio.tts) { try { const u = new SpeechSynthesisUtterance(" "); u.volume = 0; speechSynthesis.speak(u); unlockAudio.tts = true; } catch (e) {} }
       b.classList.add("on"); b.innerHTML = `${MIC_SVG} ${t("stop")}`; st(t("sHear")); av.className = "av hear";
-      actx();
       b.onclick = () => stopListen();
-      if (MOBILE && !serverSTT) { await wait(450); if (!alive) return; }   // 手機要等播放聲音完全放掉，辨識才收得到聲音
-      const r = await listen(x => { if (x === t("sTrans")) { st(x); av.className = "av"; } });
+      if (MOBILE) { await wait(450); if (!alive) return; }   // 手機要等播放聲音完全放掉，辨識才收得到聲音
+      const r = await listen();
       av.className = "av";
       if (!alive) return;
       if (auto === true && /not-allowed|service-not-allowed|start/.test(r.err || "")) { autoListen = false; st(t("sYou")); b.classList.remove("on"); b.innerHTML = `${MIC_SVG} ${t("talk")}`; b.onclick = onTalk; return; }

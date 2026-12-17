@@ -33,7 +33,6 @@ function doPost(e) {
     if (action === 'save') return saveResult_(p.data);
     if (action === 'tts') return json_(tts_(p.text, p.lang));
     if (action === 'chat') return json_(chat_(JSON.parse(p.payload)));
-    if (action === 'stt') return json_(stt_(p.audio, p.mime, p.lang));
     return json_({ ok: false, error: 'unknown action' });
   } catch (err) {
     return json_({ ok: false, error: String(err) });
@@ -166,23 +165,6 @@ function chat_(p) {
                   .replace(/[*#`_>\[\]]/g, '').replace(/\s+/g, ' ').trim();
   if (!text) return { ok: false, error: 'empty' };
   if (text.length > (zh ? 90 : 260)) text = text.slice(0, zh ? 90 : 260);
-  return { ok: true, text: text };
-}
-
-/* ---------- 語音轉文字（手機瀏覽器的語音辨識不能用時的備用方式；聲音只拿來轉文字，不存檔） ---------- */
-function stt_(audio, mime, lang) {
-  if (!audio) return { ok: false, error: 'no audio' };
-  var zh = lang !== 'en';
-  var prompt = zh ?
-    '把這段錄音逐字轉成文字，用繁體中文（台灣用語）。只輸出說話的內容，不要加標點以外的說明、不要修正或改寫說話者的用字；聽不清楚的地方照聲音寫。如果沒有人說話，輸出空白。'
-    : 'Transcribe this recording word for word in English. Output only what was said, with no notes, and do not correct or rephrase the speaker\'s words. If nobody speaks, output nothing.';
-  var res = gemini_(prop_('STT_MODEL', prop_('TEXT_MODEL', 'gemini-3.5-flash-lite')), {
-    contents: [{ role: 'user', parts: [{ inline_data: { mime_type: String(mime || 'audio/webm').split(';')[0], data: audio } }, { text: prompt }] }],
-    generationConfig: { temperature: 0, maxOutputTokens: 400 } });
-  if (res.getResponseCode() !== 200) { console.log('STT ' + res.getResponseCode() + ' ' + res.getContentText().slice(0, 300)); return { ok: false, error: 'stt ' + res.getResponseCode() }; }
-  var j = JSON.parse(res.getContentText());
-  var parts = (j.candidates && j.candidates[0] && j.candidates[0].content && j.candidates[0].content.parts) || [];
-  var text = parts.filter(function (x) { return x.text && !x.thought; }).map(function (x) { return x.text; }).join('').replace(/\s+/g, ' ').trim();
   return { ok: true, text: text };
 }
 
