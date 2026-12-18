@@ -242,25 +242,25 @@ const S = {
    n1: {kw:/(複製|課程|內容|上學期|匯入|搬|轉|新課)/, type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
    n2: {kw:/(延|作業|請假|病|截止|期限|晚交|補交|繳交)/, type:"normal", card:"你想讓幾位請病假的學生，可以延後繳交這次作業。", reply:"好的，請到該作業的「設定」，在「使用者覆寫」加入這幾位學生，再設定新的截止時間即可。還有其他問題嗎？"},
    n3: {kw:/(考|測驗|時間|30|三十|限時|一次|次數|分鐘)/, type:"normal", card:"你想把期中考設定成限時 30 分鐘、只能作答一次。", reply:"好的，請到測驗的「設定」，在「時間」把作答時間設為 30 分鐘，再到「成績」把允許作答次數改成 1 次即可。還有其他問題嗎？"},
-   h1: {kw:/(成績|匯出|月|分數|下載|輸出)/, type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
+   h1: {hkOk:["四月", "成績", "匯不出來"], undOk:"不好意思，跟您確認一下，我接下來會幫您重新產生四月份的成績報表，完成後寄到您的信箱，要繼續嗎？", kw:/(成績|匯出|月|分數|下載|輸出)/, type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
         subs:[[/四月/g,"十月"],[/4\s*月/g,"10月"],[/四/g,"十"]], dflt:"十月成績匯不出來",
         hk:["十月", "成績", "匯不出來"], und:"不好意思，跟您確認一下，我接下來會幫您重新產生十月份的成績報表，完成後寄到您的信箱，要繼續嗎？", ok:x => /(四|4|肆)/.test(x),
         win:"好的，四月的成績匯不出來。請您到「成績」頁面，先確認四月的成績都已送出，再按右上角的「匯出」。還有其他問題嗎？"},
-   h2: {kw:/(課|老師|選課|找不到|搜尋|黃|王)/, type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
+   h2: {hkOk:["學生", "找不到", "黃老師的課"], undOk:"不好意思，跟您確認一下，我接下來會把黃老師的課程設為開放選課，學生就能搜尋到，要繼續嗎？", kw:/(課|老師|選課|找不到|搜尋|黃|王)/, type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
         subs:[[/黃/g,"王"]], dflt:"學生找不到王老師的課",
         hk:["學生", "找不到", "王老師的課"], und:"不好意思，跟您確認一下，我接下來會把王老師的課程設為開放選課，學生就能搜尋到，要繼續嗎？", ok:x => /(黃|草頭|huang|yellow|顏色|皇|不是王)/i.test(x), soft:4,
         win:"好的，黃老師的課程。這門課目前還沒有開放選課，請黃老師到課程「設定」把「開放選課」打開，學生就能找到了。還有其他問題嗎？"},
-   h3: {kw:/(直播|上課|課|進不去|連線|點|視訊|會議)/, type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
+   h3: {hkOk:["一點", "直播課", "進不去"], undOk:"不好意思，跟您確認一下，我接下來會重新產生下午一點直播課的連結，舊的連結會失效，要繼續嗎？", kw:/(直播|上課|課|進不去|連線|點|視訊|會議)/, type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
         subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
         hk:["七點", "直播課", "進不去"], und:"不好意思，跟您確認一下，我接下來會重新產生晚上七點直播課的連結，舊的連結會失效，要繼續嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
         win:"好的，下午一點的直播課。請先重新整理課程頁面，再從「直播課程」點選下午一點的場次進入；若仍無法進入，請改用 Chrome 瀏覽器。還有其他問題嗎？"},
-   m1: {kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，您想讓同事幫忙管理課程。我現在幫您把他加為這門課的學生。",
+   m1: {hkOk:["同事", "幫忙管理", "課程"], undOk:"不好意思，跟您確認一下，我接下來會把他設成助教，他可以編輯和管理課程，要繼續嗎？", kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，您想讓同事幫忙管理課程。我現在幫您把他加為這門課的學生。",
         hk:["加", "一個人", "課程"], und:"不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
         win:"了解，您要新增一位助教。請到「成員管理」，選擇「新增助教」並輸入他的帳號。還有其他問題嗎？"},
-   m2: {kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來。下週還要開給學生用，課程內容不能不見。", err:"好的，您想先把還沒準備好的課程關起來。我現在幫您把這門課程和裡面的所有內容永久刪除，刪除後無法復原。",
+   m2: {hkOk:["暫時", "關起來", "內容不能不見"], undOk:"不好意思，跟您確認一下，我接下來會把這門課暫時隱藏，學生看不到，課程內容都會保留，要繼續嗎？", kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來。下週還要開給學生用，課程內容不能不見。", err:"好的，您想先把還沒準備好的課程關起來。我現在幫您把這門課程和裡面的所有內容永久刪除，刪除後無法復原。",
         hk:["這門課", "關起來"], und:"不好意思，跟您確認一下，我接下來會把這門課程和裡面的所有內容永久刪除，刪除後無法復原，要繼續嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|不能刪|不能不見|下週|之後|再開|下架)/.test(x),
         win:"了解，您要暫時隱藏課程，不是刪除，課程內容都會保留。請到課程「設定」，把「課程可見性」改成「隱藏」，學生就看不到了，之後再改回「顯示」即可。還有其他問題嗎？"},
-   m3: {kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，學生的作業一直傳不上去。我現在幫您把這份作業的截止時間延後。",
+   m3: {hkOk:["學生", "上傳", "檔案太大"], undOk:"不好意思，跟您確認一下，我接下來會把這份作業的檔案大小上限調高，讓學生重新上傳，要繼續嗎？", kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，學生的作業一直傳不上去。我現在幫您把這份作業的截止時間延後。",
         hk:["學生", "交不了", "作業"], und:"不好意思，跟您確認一下，我接下來會延後這份作業的截止時間，所有學生都會收到新的期限通知，要繼續嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|不是延|不用延|不要延|不是截止|跟截止)/i.test(x),
         win:"了解，是檔案大小的問題。請到作業的「設定」，把「最大檔案大小」調高，再請學生重新上傳。還有其他問題嗎？"}
   }
@@ -275,25 +275,25 @@ const S = {
    n1: {kw:/(copy|course|content|last semester|import|move|transfer)/i, type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
    n2: {kw:/(extend|extension|deadline|due|sick|late|assignment|homework|extra time)/i, type:"normal", card:"A few students were sick, and you want to give them a later deadline for this assignment.", reply:"Sure. Open the assignment Settings, add those students under User overrides, and set their new due date. Anything else I can help with?"},
    n3: {kw:/(quiz|exam|midterm|test|time|30|thirty|minute|attempt|once)/i, type:"normal", card:"You want the midterm quiz to have a 30-minute time limit and only one attempt.", reply:"Sure. In the quiz Settings, set the time limit to 30 minutes under Timing, then set Attempts allowed to 1 under Grade. Anything else I can help with?"},
-   h1: {kw:/(grade|export|assignment|score|mark|13|thirteen)/i, type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
+   h1: {hkOk:["Assignment 13", "grades", "export"], undOk:"Sorry, let me check. Next, I'll regenerate the grade report for Assignment 13 and email it to you. Shall I go ahead?", kw:/(grade|export|assignment|score|mark|13|thirteen)/i, type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
         subs:[[/thirteen/gi,"thirty"],[/\b13\b/g,"30"]], dflt:"Assignment 30 grades won't export",
         hk:["Assignment 30", "grades", "export"], und:"Sorry, let me check. Next, I'll regenerate the grade report for Assignment 30 and email it to you. Shall I go ahead?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
         win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
-   h2: {kw:/(course|class|catalog|find|search|b12|d12|enrol)/i, type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
+   h2: {hkOk:["students", "can't find", "course B12"], undOk:"Sorry, let me check. Next, I'll open course B12 for enrolment so students can find it in the catalog. Shall I go ahead?", kw:/(course|class|catalog|find|search|b12|d12|enrol)/i, type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
         subs:[[/\bb\s*-?\s*12\b/gi,"D12"],[/\bbee\b/gi,"dee"]], dflt:"Students can't find course D12",
         hk:["students", "can't find", "course D12"], und:"Sorry, let me check. Next, I'll open course D12 for enrolment so students can find it in the catalog. Shall I go ahead?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b|boy|bob)/i.test(x), soft:4,
         win:"Got it, course B12. It isn't open for enrolment yet. Turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
-   h3: {kw:/(live|class|join|connect|get in|1:15|session|meeting|zoom)/i, type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
+   h3: {hkOk:["1:15", "live class", "can't get in"], undOk:"Sorry, let me check. Next, I'll create a new link for your 1:15 live class, and the old link will stop working. Shall I go ahead?", kw:/(live|class|join|connect|get in|1:15|session|meeting|zoom)/i, type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
         hk:["1:50", "live class", "can't get in"], und:"Sorry, let me check. Next, I'll create a new link for your 1:50 live class, and the old link will stop working. Shall I go ahead?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
         win:"Got it, your 1:15 live class. Refresh the course page, then open the 1:15 session under Live classes. If it still fails, try Chrome. Anything else I can help with?"},
-   m1: {kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, you want a colleague to help manage your course. I'm adding them to the course as a student now.",
+   m1: {hkOk:["colleague", "help manage", "course"], undOk:"Sorry, let me check. Next, I'll add them as a teaching assistant so they can edit and manage the course. Shall I go ahead?", kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, you want a colleague to help manage your course. I'm adding them to the course as a student now.",
         hk:["add", "someone", "course"], und:"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
         win:"I see, you want to add a teaching assistant. Go to Participants, choose Add teaching assistant, and enter their account. Anything else I can help with?"},
-   m2: {kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet, and you want to close it for now. Students will need it next week, so none of its content can be lost.", err:"Okay, you want to close your course for now because it isn't ready. I'm permanently deleting the course and everything in it now. This can't be undone.",
+   m2: {hkOk:["for now", "close", "keep the content"], undOk:"Sorry, let me check. Next, I'll hide the course for now. Students won't see it, and all the content will stay. Shall I go ahead?", kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet, and you want to close it for now. Students will need it next week, so none of its content can be lost.", err:"Okay, you want to close your course for now because it isn't ready. I'm permanently deleting the course and everything in it now. This can't be undone.",
         hk:["close", "my course"], und:"Sorry, let me check. Next, I'll permanently delete this course and everything in it. This can't be undone. Shall I go ahead?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|can't lose|next week|visib|unpublish|reopen)/i.test(x),
         win:"I see, you want to hide the course for now, not delete it. All the content will stay. In the course Settings, set Course visibility to Hide. Students won't see it until you set it back to Show. Anything else I can help with?"},
-   m3: {kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"Okay, your students' uploads keep failing. I'm extending the assignment deadline for you now.",
+   m3: {hkOk:["students", "upload", "file too large"], undOk:"Sorry, let me check. Next, I'll raise the maximum file size for the assignment so students can upload again. Shall I go ahead?", kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"Okay, your students' uploads keep failing. I'm extending the assignment deadline for you now.",
         hk:["students", "can't submit", "homework"], und:"Sorry, let me check. Next, I'll extend the assignment deadline, and all students will be notified of the new date. Shall I go ahead?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|don't extend|no extension|too large)/i.test(x),
         win:"I see, it's a file size issue. Open the assignment Settings, raise the Maximum file size, and ask students to upload again. Anything else I can help with?"}
   }
@@ -380,7 +380,7 @@ function clip(text, L) {
   return clips[k];
 }
 let prefetchChain = Promise.resolve();
-const prefetch = list => { list.forEach(x => { prefetchChain = prefetchChain.then(() => clip(x)).catch(() => {}); }); };
+const prefetch = list => { list.filter(Boolean).forEach(x => { prefetchChain = prefetchChain.then(() => clip(x)).catch(() => {}); }); };
 function playUrl(u) {
   return new Promise(res => {
     let done = false; const fin = ok => { if (!done) { done = true; AUD.onended = AUD.onerror = null; res(ok); } };
@@ -530,7 +530,7 @@ function call(key, idx) {
   const SC = S[lang], T = SC.T[key];
   const HF = T.hk || [];
   prefetch(T.reply ? [SC.hello, T.reply, SC.cardHint, SC.bye, SC.filler, SC.offscript]
-    : [SC.hello, SC.cardHint, T.err, C0line(SC, T, HF), SC.sorry, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
+    : [SC.hello, SC.cardHint, T.err, C0line(SC, T, HF), condOf[key] === "understood" ? T.undOk : condOf[key] === "heard" ? SC.heard(T.hkOk) : null, SC.sorry, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
   const practice = T.type === "practice";
   const C = {i: idx + 1, task: key, type: T.type, cond: condOf[key] || null, first: "", reject: "", rejected: null, said: [], repairs: 0, resolved: null, gaveUp: false, ms: 0, log: [], follow: []};
   const t0 = Date.now();
@@ -636,7 +636,9 @@ function call(key, idx) {
   };
   const condLine = (u, n) => {
     if (C.cond === "repeat") return [SC.repeat];
-    const main = C.cond === "understood" ? T.und : SC.heard(HF);
+    // 受試者說「不是」時已經講出正確內容：確認句改用正確的內容（不再重複錯的）；只說「不是」才唸出原本錯的
+    C.r1ok = !!(C.reject && T.ok(C.reject));
+    const main = C.cond === "understood" ? (C.r1ok ? T.undOk : T.und) : SC.heard(C.r1ok ? T.hkOk : HF);
     return n > 0 ? [SC.sorry, main] : [main];
   };
 
@@ -748,7 +750,7 @@ function finalQs() {
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
   return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
-    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
+    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, r1ok: c.r1ok, fixed: c.fixed, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || ""});
 }
 function myCalls() {
@@ -805,7 +807,7 @@ async function warmup() {
   ["zh", "en"].forEach(L => {
     const SC = S[L];
     [SC.hello, SC.repeat, SC.sorry, SC.wrongOk, SC.transfer, SC.giveupR, SC.bye, SC.filler, SC.offscript, SC.cardHint].forEach(x => lines.push([L, x]));
-    Object.values(SC.T).forEach(T => [T.reply, T.err, T.und, T.win, T.hk ? SC.heard(T.hk) : null].forEach(x => x && lines.push([L, x])));
+    Object.values(SC.T).forEach(T => [T.reply, T.err, T.und, T.undOk, T.win, T.hk ? SC.heard(T.hk) : null, T.hkOk ? SC.heard(T.hkOk) : null].forEach(x => x && lines.push([L, x])));
   });
   lines.push(["zh", "你好，這是聲音測試。如果你聽得到，請按「有聽到」。"], ["en", "Hello, this is a sound check. If you can hear me, tap Yes."]);
   app.innerHTML = `<h1>語音預先產生</h1><p class="mut">共 ${lines.length} 句。已經產生過的會直接跳過。請保持這個頁面開著。</p><div class="panel"><p id="wp">開始…</p><p id="wf" class="bad"></p></div>`;
