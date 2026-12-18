@@ -55,7 +55,7 @@ function saveResult_(raw) {
     appendByHeader_(ss, '原始資料', [{
       '收到時間': now, 'pid': d.pid, 'lang': d.lang, 'moodle': d.moodle, 'start': d.start, 'end': d.end, 'restarts': d.restarts,
       'q1': d.q1, 'q2': d.q2, 'json': raw, 'q3 建議': d.q3 || '', '版本': ver,
-      '排名-只請再說一次': rk.repeat || '', '排名-唸出聽到的字': rk.heard || '', '排名-說出接下來要做的事': rk.understood || '', '排名理由': d.rankWhy || ''
+      '排名-只請再說一次': rk.repeat || '', '排名-唸出聽到的字': rk.heard || '', '排名-說出接下來要做的事': rk.understood || '', '排名理由': d.rankWhy || '', '偏好的確認方式與理由': d.pref || ''
     }]);
     appendByHeader_(ss, '逐通資料', (d.calls || []).map(function (c) {
       return {

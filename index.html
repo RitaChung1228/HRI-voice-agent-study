@@ -121,7 +121,7 @@ const L = {
   title: "語音客服使用體驗測試",
   intro: "這個研究想了解：<strong>AI 語音客服聽錯或誤會你的意思時，用什麼方式跟你確認、修正，能有效修正問題</strong>。通話中客服有時會出錯，請你像平常一樣告訴它哪裡不對，再看它怎麼修正。<br><br>你會<span class=\"role\">扮演一位使用線上教學平台（例如 Moodle）的老師</span>。你在使用平台時遇到一些問題，所以<strong>打電話給平台的 AI 語音客服，請它幫你處理使用教學平台遇到的問題</strong>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
   totals: ["共 5 通電話（1 通練習＋4 通正式）", "每通約 1 分鐘", "全程約 8–10 分鐘"],
-  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 4 通","每通結束後回答 4 個小問題","4–5 分"],["最後 4 題","選填的簡短問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
+  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 4 通","每通結束後回答 4 個小問題","4–5 分"],["最後 3 題","簡短的文字問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
@@ -158,11 +158,10 @@ const L = {
   qEff: "4. 完成這通電話有多費力？", drag: "請拖動", smeq: ["0 完全不費力","50 有點費力","100 很費力","150 極度費力"],
   nextCall: "下一通電話", finishCalls: "完成通話",
   readyT: "練習結束，準備開始正式電話", readyB: (n) => [`接下來是 <strong>${n} 通正式電話</strong>，每通處理任務卡上的一件事。`, "客服說完後，請先按「按這裡說話」再開始說。", "每通掛斷後回答 4 個小問題，再進入下一通。"], readyGo: "開始第 1 通",
-  finalT: "最後幾題（選填）",
-  q1: "1. 客服搞錯的時候，你怎麼決定下一句要怎麼說？",
-  q2: "2. 客服唸出它聽到的字（「我聽到：……」），或說出它接下來要做什麼（「我接下來會……」）時，對你有幫助嗎？為什麼？",
-  q3: "4. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
-  qRank: "3. 客服出錯後，有兩種確認方式。哪一種比較能幫你把問題修正好？（第 1 = 比較好）",
+  finalT: "最後三題",
+  q2: "1. 客服唸出它聽到的字（「我聽到：……」），或說出它接下來要做什麼（「我接下來會……」）時，對你有幫助嗎？為什麼？",
+  q3: "3. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
+  qRank: "2. 客服出錯後，有下面兩種確認方式。你比較喜歡哪一種？為什麼？",
   rankOpts: {repeat: ["只請你再說一次", "例：「不好意思，可以請您再說一次嗎？」"], heard: ["唸出它聽到的字", "例：「不好意思，跟您確認一下，我聽到：『十月』、『成績』、『匯不出來』，對嗎？」"], understood: ["說出它接下來要做的事", "例：「不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？」"]},
   rankN: ["第 1", "第 2"], rankWhy: "為什麼這樣排？",
   submit: "送出並看研究說明",
@@ -177,7 +176,7 @@ const L = {
   title: "Voice Customer Service Study",
   intro: "This study asks: <strong>when an AI voice agent mishears or misunderstands you, which way of checking and correcting fixes the problem effectively?</strong> The agent will sometimes get things wrong. Tell it what is wrong, as you normally would, and see how it corrects itself.<br><br>You will <span class=\"role\">play a teacher who uses an online learning platform (such as Moodle)</span>. You have run into some problems while using the platform, so you <strong>call the platform's AI voice agent to help you fix the problems you ran into</strong>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
   totals: ["5 calls (1 practice + 4 main)", "About 1 minute per call", "About 8–10 minutes in total"],
-  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["4 main calls","Answer 4 short questions after each","4–5 min"],["4 final questions","Short and optional","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
+  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["4 main calls","Answer 4 short questions after each","4–5 min"],["3 final questions","Short written answers","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
@@ -214,11 +213,10 @@ const L = {
   qEff: "4. How much effort did this call take?", drag: "Drag the slider", smeq: ["0 None","50 Some","100 A lot","150 Extreme"],
   nextCall: "Next call", finishCalls: "Finish calls",
   readyT: "Practice done. Get ready for the main calls", readyB: (n) => [`Next come <strong>${n} main calls</strong>. Each one handles the one thing on the task card.`, "When the agent finishes, tap \"Tap to speak\" before you start talking.", "After each call, hang up and answer 4 short questions before the next one."], readyGo: "Start call 1",
-  finalT: "Last few questions (optional)",
-  q1: "1. When the agent got it wrong, how did you decide what to say next?",
-  q2: "2. When the agent read back the words it heard (\"I heard: …\") or said what it would do next (\"Next, I'll…\"), did it help you? Why?",
-  q3: "4. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
-  qRank: "3. After a mistake, the agent used two ways to check with you. Which helped you fix the problem better? (1st = better)",
+  finalT: "Three last questions",
+  q2: "1. When the agent read back the words it heard (\"I heard: …\") or said what it would do next (\"Next, I'll…\"), did it help you? Why?",
+  q3: "3. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
+  qRank: "2. After a mistake, the agent used the two ways of checking below. Which one do you prefer, and why?",
   rankOpts: {repeat: ["Just asked you to say it again", "e.g. \"Sorry, could you say that again?\""], heard: ["Read back the words it heard", "e.g. \"Sorry, let me check. I heard: 'Assignment 30', 'grades', 'export'. Is that right?\""], understood: ["Said what it would do next", "e.g. \"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?\""]},
   rankN: ["1st", "2nd"], rankWhy: "Why this order?",
   submit: "Submit and see debrief",
@@ -726,28 +724,19 @@ function survey(C, idx) {
 
 /* ===== 5. 最後問題 ===== */
 function finalQs() {
-  if (!R.rank) R.rank = {};
-  if (!R.rankOrder || R.rankOrder.length !== 2) R.rankOrder = shuffle(["heard", "understood"]);   // 選項順序每人隨機，避免順序影響排名
+  if (!R.rankOrder || R.rankOrder.length !== 2) R.rankOrder = shuffle(["heard", "understood"]);   // 兩種方式的例句順序每人隨機
   app.innerHTML = `${header("final")}
   <div class="panel"><h2>${t("finalT")}</h2>
-    <fieldset><legend>${t("q1")}</legend><textarea id="q1">${esc(R.q1)}</textarea></fieldset>
     <fieldset><legend>${t("q2")}</legend><textarea id="q2">${esc(R.q2)}</textarea></fieldset>
     <fieldset><legend>${t("qRank")}</legend>
-      ${R.rankOrder.map(k => `<div class="rk"><div><b>${t("rankOpts")[k][0]}</b><small>${esc(t("rankOpts")[k][1])}</small></div>
-        <div class="lik rk3">${R.rankOrder.map((_, j) => j + 1).map(n => `<label><input type="radio" name="rk_${k}" value="${n}" ${R.rank[k] === n ? "checked" : ""}>${t("rankN")[n - 1]}</label>`).join("")}</div></div>`).join("")}
-      <textarea id="rkWhy" placeholder="${esc(t("rankWhy"))}" aria-label="${esc(t("rankWhy"))}">${esc(R.rankWhy || "")}</textarea></fieldset>
+      ${R.rankOrder.map(k => `<div class="rk"><div><b>${t("rankOpts")[k][0]}</b><small>${esc(t("rankOpts")[k][1])}</small></div></div>`).join("")}
+      <textarea id="pref" aria-label="${esc(t("qRank"))}">${esc(R.pref || "")}</textarea></fieldset>
     <fieldset><legend>${t("q3")}</legend><textarea id="q3">${esc(R.q3 || "")}</textarea></fieldset>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="fin">${t("submit")}</button></div>
   </div>`;
   save({s: "final"}); scrollTo(0, 0);
-  const keep = () => { R.q1 = $("#q1").value.trim(); R.q2 = $("#q2").value.trim(); R.q3 = $("#q3").value.trim(); R.rankWhy = $("#rkWhy").value.trim(); save(); };
-  $("#q1").oninput = keep; $("#q2").oninput = keep; $("#q3").oninput = keep; $("#rkWhy").oninput = keep;
-  // 排名不能重複：選了某個名次，其他方式若已經選同一個名次就清掉
-  R.rankOrder.forEach(k => app.querySelectorAll(`[name=rk_${k}]`).forEach(x => x.onchange = () => {
-    const n = +x.value;
-    R.rankOrder.forEach(o => { if (o !== k && R.rank[o] === n) { delete R.rank[o]; app.querySelectorAll(`[name=rk_${o}]`).forEach(y => y.checked = false); } });
-    R.rank[k] = n; save();
-  }));
+  const keep = () => { R.q2 = $("#q2").value.trim(); R.pref = $("#pref").value.trim(); R.q3 = $("#q3").value.trim(); save(); };
+  $("#q2").oninput = keep; $("#pref").oninput = keep; $("#q3").oninput = keep;
   $("#bk").onclick = () => { keep(); survey(R.calls[seq.length - 1], seq.length - 1); };
   $("#fin").onclick = () => { keep(); R.end = new Date().toISOString(); debrief(); };
 }
@@ -756,7 +745,7 @@ function finalQs() {
 function compact() {
   return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, assign: R.assign, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
     restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, r1ok: c.r1ok, fixed: c.fixed, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
-    q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || ""});
+    q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || "", pref: R.pref || ""});
 }
 function myCalls() {
   const SC = S[R.lang || lang], cs = R.calls.filter(Boolean);
