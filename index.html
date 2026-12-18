@@ -51,6 +51,14 @@ ol.how{padding-left:1.3em;margin:.4em 0}ol.how li{margin:.45em 0}
 .check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .role{font-weight:700;color:var(--acc2)}
 strong.hl{color:var(--acc2)}
+.dgrid{display:grid;gap:10px}
+.dcard{border:1px solid var(--line);border-radius:12px;padding:12px 14px;background:var(--bg)}
+.dhd{display:flex;justify-content:space-between;align-items:center;margin-bottom:4px}
+.tag{font-size:12px;font-weight:700;padding:2px 10px;border-radius:999px;background:var(--soft);color:var(--acc2)}
+.dtask{margin:0 0 8px;font-size:15px;color:var(--mut)}
+.dcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
+.dcard dt{color:var(--mut);white-space:nowrap}.dcard dd{margin:0}
+.pidbox{font-size:17px;padding:10px 14px;border-radius:10px;background:var(--soft);display:inline-block}
 ul.mycalls li{margin:0 0 1em}
 .pcnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
 .ok{color:#2e7d32;font-weight:700}.bad{color:#c62828;font-weight:700}
@@ -167,7 +175,9 @@ const L = {
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
-  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong class=\"hl\">說出它聽到的字</strong>，還是<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
+  deb: ["剛剛的「AI 客服」其實是事先寫好的腳本，電話裡的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，<strong class=\"hl\">說出它聽到的字</strong>和<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種比較能幫你把問題修正好。"],
+  delNote: "如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。",
+  callLbl: i => `第 ${i} 通`, typeLbl: {hear: "聽錯字", mis: "誤會意思"}, saidLbl: "客服說成", howLbl: "確認方式", acceptedLbl: "你接受了錯的回答（很常見）",
   sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗。請按「再送一次」；還是不行，請按「複製結果」交給研究者。",
   manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
   pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
@@ -222,7 +232,9 @@ const L = {
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong class=\"hl\">say what it heard</strong> or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  deb: ["The \"AI agent\" was a prepared script. The mistakes in the calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares two ways an agent can check with you after a mistake: <strong class=\"hl\">say what it heard</strong> or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem better?"],
+  delNote: "If you don't want your data used, tell the researcher your anonymous ID and it will be deleted.",
+  callLbl: i => `Call ${i}`, typeLbl: {hear: "Misheard", mis: "Misunderstood"}, saidLbl: "The agent said", howLbl: "How it checked", acceptedLbl: "You accepted the wrong answer (very common)",
   sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Tap \"Send again\"; if it still fails, tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
@@ -748,15 +760,15 @@ function compact() {
     q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || "", pref: R.pref || ""});
 }
 function myCalls() {
-  const SC = S[R.lang || lang], cs = R.calls.filter(Boolean);
-  const ns = cs.filter(c => c.type === "normal").map(c => c.i);
-  const items = cs.filter(c => c.type === "hear" || c.type === "mis").map(c => {
+  const SC = S[R.lang || lang];
+  const cs = R.calls.filter(Boolean).filter(c => c.type === "hear" || c.type === "mis").sort((a, b) => a.i - b.i);
+  return cs.map(c => {
     const T = SC.T[c.task] || {};
-    return `<li>${t("debErr")(c.i, esc(T.card || ""), c.type, esc((T.err || "").replace(/[。.]$/, "")), t("condName")[c.cond] || "", c.rejected)}</li>`;
-  });
-  if (ns.length) items.push(`<li>${t("debNormal")(ns)}</li>`);
-  items.sort((x, y) => (+(x.match(/\d+/) || [0])[0]) - (+(y.match(/\d+/) || [0])[0]));
-  return `<h2>${t("debMine")}</h2><ul class="how mycalls">${items.join("")}</ul>`;
+    const how = c.rejected === false ? `<span class="mut">${t("acceptedLbl")}</span>` : `<strong class="hl">${t("condName")[c.cond] || ""}</strong>`;
+    return `<div class="dcard"><div class="dhd"><b>${t("callLbl")(c.i)}</b><span class="tag">${t("typeLbl")[c.type]}</span></div>
+      <p class="dtask">${esc(T.card || "")}</p>
+      <dl><dt>${t("saidLbl")}</dt><dd>「${esc((T.err || "").replace(/[。.]$/, ""))}」</dd><dt>${t("howLbl")}</dt><dd>${how}</dd></dl></div>`;
+  }).join("");
 }
 async function sendResult(data) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
@@ -771,14 +783,16 @@ async function debrief() {
   const auto = !!SHEET_URL;
   app.innerHTML = `${header("done")}
   <h1>${t("thanks")}</h1>
-  <div class="panel"><h2>${t("debT")}</h2>${t("deb").map(x => `<p>${x}</p>`).join("")}${myCalls()}</div>
+  <div class="panel"><h2>${t("debT")}</h2>${t("deb").map(x => `<p>${x}</p>`).join("")}</div>
+  <div class="panel"><h2>${t("debMine")}</h2><div class="dgrid">${myCalls()}</div></div>
   <div class="panel">
     <p id="sendSt" class="${auto ? (R.sent ? "ok" : "") : "mut"}">${auto ? (R.sent ? t("sent") : t("sending")) : t("manual")}</p>
     <p><button class="btn ghost" id="retry" style="display:none">${t("retry")}</button></p>
     <details ${auto ? "" : "open"}><summary class="mut">${t("copy")}</summary>
       <textarea class="code" id="code" readonly></textarea>
       <div class="row" style="margin-top:8px"><button class="btn ghost" id="cp">${t("copy")}</button><span id="cpok" class="ok"></span></div></details>
-    <p class="mut">${t("pid")}<strong>${esc(R.pid)}</strong></p>
+    <p class="pidbox">${t("pid")}<strong>${esc(R.pid)}</strong></p>
+    <p class="mut">${t("delNote")}</p>
     <p><button class="btn link" id="nextU">${t("nextUser")}</button></p>
   </div>`;
   $("#code").value = data;
