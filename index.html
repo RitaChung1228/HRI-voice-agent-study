@@ -312,7 +312,8 @@ const condOf = {};
 ["h1","h2","h3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
 ["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot2) % 3]);
 // v5：6 通全是出錯題（3 聽錯＋3 理解錯），每種修正方式剛好配一題聽錯、一題理解錯，順序隨機
-function mixOrder() { return shuffle(["h1", "h2", "h3", "m1", "m2", "m3"]); }
+// 聽錯、理解錯打散：同一類最多連續 2 通（不會出現前三後三）
+function mixOrder() { let o; do { o = shuffle(["h1", "h2", "h3", "m1", "m2", "m3"]); } while (/hhh|mmm/.test(o.map(k => k[0]).join(""))); return o; }
 const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
 const VER = seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
