@@ -75,7 +75,7 @@ ul.mycalls li{margin:0 0 1em}
 .fallback{width:100%;display:flex;gap:8px}
 .fallback input{flex:1;font:inherit;font-size:16px;min-height:48px;border-radius:12px;border:0;padding:10px 14px}
 .aitext{background:#2b3037;border-radius:12px;padding:10px 14px;width:100%;text-align:left}
-.rk{padding:10px 0;border-top:1px solid var(--line)}.rk b{display:block}.rk small{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}.lik.rk3{grid-template-columns:repeat(3,minmax(0,1fr))}
+.rk{padding:10px 0;border-top:1px solid var(--line)}.rk b{display:block}.rk small{display:block;color:var(--mut);font-size:14px;margin-bottom:6px}.lik.rk3{grid-template-columns:repeat(2,minmax(0,1fr))}
 .rk + textarea{margin-top:10px}
 textarea{width:100%;min-height:84px;font:inherit;font-size:16px;border-radius:12px;border:1.5px solid var(--line);background:var(--card);color:var(--ink);padding:10px 14px}
 fieldset{border:0;padding:0;margin:0 0 18px}legend{font-weight:700;margin-bottom:8px;padding:0}
@@ -120,8 +120,8 @@ const L = {
  zh: {
   title: "語音客服使用體驗測試",
   intro: "這個研究想了解：<strong>AI 語音客服聽錯或誤會你的意思時，用什麼方式跟你確認、修正，能有效修正問題</strong>。通話中客服有時會出錯，請你像平常一樣告訴它哪裡不對，再看它怎麼修正。<br><br>你會<span class=\"role\">扮演一位使用線上教學平台（例如 Moodle）的老師</span>。你在使用平台時遇到一些問題，所以<strong>打電話給平台的 AI 語音客服，請它幫你處理使用教學平台遇到的問題</strong>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
-  totals: ["共 7 通電話（1 通練習＋6 通正式）", "每通約 1 分鐘", "全程約 10–12 分鐘"],
-  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 4 題","選填的簡短問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
+  totals: ["共 5 通電話（1 通練習＋4 通正式）", "每通約 1 分鐘", "全程約 8–10 分鐘"],
+  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 4 通","每通結束後回答 4 個小問題","4–5 分"],["最後 4 題","選填的簡短問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
@@ -162,13 +162,13 @@ const L = {
   q1: "1. 客服搞錯的時候，你怎麼決定下一句要怎麼說？",
   q2: "2. 客服唸出它聽到的字（「我聽到：……」），或說出它接下來要做什麼（「我接下來會……」）時，對你有幫助嗎？為什麼？",
   q3: "4. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
-  qRank: "3. 客服出錯後，有三種修正方式。請依照「哪一種最能幫你把問題修正好」排名（1 = 最好，3 = 最差）",
+  qRank: "3. 客服出錯後，有兩種確認方式。哪一種比較能幫你把問題修正好？（第 1 = 比較好）",
   rankOpts: {repeat: ["只請你再說一次", "例：「不好意思，可以請您再說一次嗎？」"], heard: ["唸出它聽到的字", "例：「不好意思，跟您確認一下，我聽到：『十月』、『成績』、『匯不出來』，對嗎？」"], understood: ["說出它接下來要做的事", "例：「不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？」"]},
-  rankN: ["第 1", "第 2", "第 3"], rankWhy: "為什麼這樣排？",
+  rankN: ["第 1", "第 2"], rankWhy: "為什麼這樣排？",
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
-  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong class=\"hl\">只請你重說</strong>、<strong class=\"hl\">說出它聽到的字</strong>，還是<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
+  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong class=\"hl\">說出它聽到的字</strong>，還是<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
   sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗。請按「再送一次」；還是不行，請按「複製結果」交給研究者。",
   manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
   pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
@@ -176,8 +176,8 @@ const L = {
  en: {
   title: "Voice Customer Service Study",
   intro: "This study asks: <strong>when an AI voice agent mishears or misunderstands you, which way of checking and correcting fixes the problem effectively?</strong> The agent will sometimes get things wrong. Tell it what is wrong, as you normally would, and see how it corrects itself.<br><br>You will <span class=\"role\">play a teacher who uses an online learning platform (such as Moodle)</span>. You have run into some problems while using the platform, so you <strong>call the platform's AI voice agent to help you fix the problems you ran into</strong>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
-  totals: ["7 calls (1 practice + 6 main)", "About 1 minute per call", "About 10–12 minutes in total"],
-  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["4 final questions","Short and optional","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
+  totals: ["5 calls (1 practice + 4 main)", "About 1 minute per call", "About 8–10 minutes in total"],
+  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["4 main calls","Answer 4 short questions after each","4–5 min"],["4 final questions","Short and optional","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
@@ -218,13 +218,13 @@ const L = {
   q1: "1. When the agent got it wrong, how did you decide what to say next?",
   q2: "2. When the agent read back the words it heard (\"I heard: …\") or said what it would do next (\"Next, I'll…\"), did it help you? Why?",
   q3: "4. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
-  qRank: "3. After a mistake, the agent used three ways to correct it. Rank them by which helped you fix the problem best (1 = best, 3 = worst)",
+  qRank: "3. After a mistake, the agent used two ways to check with you. Which helped you fix the problem better? (1st = better)",
   rankOpts: {repeat: ["Just asked you to say it again", "e.g. \"Sorry, could you say that again?\""], heard: ["Read back the words it heard", "e.g. \"Sorry, let me check. I heard: 'Assignment 30', 'grades', 'export'. Is that right?\""], understood: ["Said what it would do next", "e.g. \"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?\""]},
-  rankN: ["1st", "2nd", "3rd"], rankWhy: "Why this order?",
+  rankN: ["1st", "2nd"], rankWhy: "Why this order?",
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong class=\"hl\">just ask you to repeat</strong>, <strong class=\"hl\">say what it heard</strong>, or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong class=\"hl\">say what it heard</strong> or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
   sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Tap \"Send again\"; if it still fails, tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
@@ -303,26 +303,29 @@ const S = {
 };
 
 /* ===== 指派：題目×回應輪替（3 組）、出錯題順序隨機 ===== */
-const KEY = "hri-voice-study-v5";   // v5 改成 6 通出錯題；換 key 讓舊進度不會沿用舊題目
+const KEY = "hri-voice-study-v6";   // v6 改成 4 通（2 種確認方式×2 種錯誤）；換 key 讓舊進度不會沿用舊題目
 let SV = null;
 try { SV = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
 const pid = SV ? SV.pid : Math.random().toString(36).slice(2, 8).toUpperCase();
-const rot = SV ? SV.rot : rnd(3);
-const rot2 = SV && SV.rot2 != null ? SV.rot2 : rnd(3);   // 理解錯題用另一個獨立輪替，題目×修正方式共 9 種配法
-const CK = ["repeat", "heard", "understood"];
-const condOf = {};
-["h1","h2","h3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
-["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot2) % 3]);
+const rot = SV ? SV.rot : null, rot2 = SV ? SV.rot2 : null;   // 舊版用的輪替，v6 不用
+const CK = ["heard", "understood"];
+// v6：每人從 3 題聽錯、3 題理解錯各隨機抽 2 題；兩種確認方式各配 1 題聽錯、1 題理解錯（題目和方式的配對每人隨機）
+function makeAssign() {
+  const a = {};
+  [shuffle(["h1", "h2", "h3"]), shuffle(["m1", "m2", "m3"])].forEach(list => { const c = shuffle(CK.slice()); a[list[0]] = c[0]; a[list[1]] = c[1]; });
+  return a;
+}
+const condOf = SV && SV.assign ? SV.assign : makeAssign();
 // v5：6 通全是出錯題（3 聽錯＋3 理解錯），每種修正方式剛好配一題聽錯、一題理解錯，順序隨機
 // 聽錯、理解錯打散：同一類最多連續 2 通（不會出現前三後三）
-function mixOrder() { let o; do { o = shuffle(["h1", "h2", "h3", "m1", "m2", "m3"]); } while (/hhh|mmm/.test(o.map(k => k[0]).join(""))); return o; }
+function mixOrder() { let o; do { o = shuffle(Object.keys(condOf)); } while (/hh|mm/.test(o.map(k => k[0]).join(""))); return o; }   // 聽錯、理解錯交錯，同類不連續
 const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
-const VER = seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
-const R = SV ? SV.R : {pid, rot, rot2, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
+const VER = seq.length === 4 ? "v6-2x2" : seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
+const R = SV ? SV.R : {pid, assign: condOf, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
 if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
 let pos = SV ? SV.pos : {s: "welcome"};
-function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, rot2, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
+function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, rot2, assign: condOf, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
 
 /* ===== 語音合成 ===== */
 const TTS = "speechSynthesis" in window;
@@ -724,14 +727,14 @@ function survey(C, idx) {
 /* ===== 5. 最後問題 ===== */
 function finalQs() {
   if (!R.rank) R.rank = {};
-  if (!R.rankOrder) R.rankOrder = shuffle(CK.slice());   // 選項順序每人隨機，避免順序影響排名
+  if (!R.rankOrder || R.rankOrder.length !== 2) R.rankOrder = shuffle(["heard", "understood"]);   // 選項順序每人隨機，避免順序影響排名
   app.innerHTML = `${header("final")}
   <div class="panel"><h2>${t("finalT")}</h2>
     <fieldset><legend>${t("q1")}</legend><textarea id="q1">${esc(R.q1)}</textarea></fieldset>
     <fieldset><legend>${t("q2")}</legend><textarea id="q2">${esc(R.q2)}</textarea></fieldset>
     <fieldset><legend>${t("qRank")}</legend>
       ${R.rankOrder.map(k => `<div class="rk"><div><b>${t("rankOpts")[k][0]}</b><small>${esc(t("rankOpts")[k][1])}</small></div>
-        <div class="lik rk3">${[1, 2, 3].map(n => `<label><input type="radio" name="rk_${k}" value="${n}" ${R.rank[k] === n ? "checked" : ""}>${t("rankN")[n - 1]}</label>`).join("")}</div></div>`).join("")}
+        <div class="lik rk3">${R.rankOrder.map((_, j) => j + 1).map(n => `<label><input type="radio" name="rk_${k}" value="${n}" ${R.rank[k] === n ? "checked" : ""}>${t("rankN")[n - 1]}</label>`).join("")}</div></div>`).join("")}
       <textarea id="rkWhy" placeholder="${esc(t("rankWhy"))}" aria-label="${esc(t("rankWhy"))}">${esc(R.rankWhy || "")}</textarea></fieldset>
     <fieldset><legend>${t("q3")}</legend><textarea id="q3">${esc(R.q3 || "")}</textarea></fieldset>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="fin">${t("submit")}</button></div>
@@ -751,7 +754,7 @@ function finalQs() {
 
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
-  return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
+  return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, assign: R.assign, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
     restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, r1ok: c.r1ok, fixed: c.fixed, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || ""});
 }
