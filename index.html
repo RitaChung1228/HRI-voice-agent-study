@@ -58,6 +58,8 @@ strong.hl{color:var(--acc2)}
 .dtask{margin:0 0 8px;font-size:15px;color:var(--mut)}
 .dcard dl{margin:0;display:grid;grid-template-columns:auto 1fr;gap:4px 10px;font-size:15px}
 .dcard dt{color:var(--mut);white-space:nowrap}.dcard dd{margin:0}
+.sits{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;margin-bottom:10px}.sit{border:1.5px solid var(--line);border-radius:12px;padding:10px 12px;background:var(--bg)}.sit b{display:block;color:var(--acc2)}.sit small{display:block;color:var(--mut);font-size:14px;line-height:1.45;margin-top:2px}
+@media(max-width:480px){.sits{grid-template-columns:minmax(0,1fr)}}
 .pidbox{font-size:17px;padding:10px 14px;border-radius:10px;background:var(--soft);display:inline-block}
 ul.mycalls li{margin:0 0 1em}
 .pcnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
@@ -167,7 +169,8 @@ const L = {
   nextCall: "下一通電話", finishCalls: "完成通話",
   readyT: "練習結束，準備開始正式電話", readyB: (n) => [`接下來是 <strong>${n} 通正式電話</strong>，每通處理任務卡上的一件事。`, "客服說完後，請先按「按這裡說話」再開始說。", "每通掛斷後回答 4 個小問題，再進入下一通。"], readyGo: "開始第 1 通",
   finalT: "最後三題",
-  q2: "2. 客服聽錯字時，和誤會你的意思時，你希望它用的確認方式一樣嗎？為什麼？",
+  q2: "2. 下面是兩種不同的出錯情境。在這兩種情境下，你希望客服用的確認方式一樣嗎？為什麼？",
+  sits: [["情境 A：客服聽錯字", "例：你說「黃老師」，客服聽成「王老師」"], ["情境 B：客服誤會你的意思", "例：你想把課程「暫時隱藏」，客服以為你要「刪除」"]],
   q3: "3. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
   qRank: "1. 客服出錯後，有下面兩種確認方式。你比較喜歡哪一種？為什麼？",
   rankOpts: {repeat: ["只請你再說一次", "例：「不好意思，可以請您再說一次嗎？」"], heard: ["唸出它聽到的字", "例：「不好意思，跟您確認一下，我聽到：『十月』、『成績』、『匯不出來』，對嗎？」"], understood: ["說出它接下來要做的事", "例：「不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？」"]},
@@ -224,7 +227,8 @@ const L = {
   nextCall: "Next call", finishCalls: "Finish calls",
   readyT: "Practice done. Get ready for the main calls", readyB: (n) => [`Next come <strong>${n} main calls</strong>. Each one handles the one thing on the task card.`, "When the agent finishes, tap \"Tap to speak\" before you start talking.", "After each call, hang up and answer 4 short questions before the next one."], readyGo: "Start call 1",
   finalT: "Three last questions",
-  q2: "2. When the agent misheard a word versus misunderstood what you meant, would you want it to confirm in the same way? Why?",
+  q2: "2. Below are two different kinds of mistakes. Would you want the agent to check with you in the same way in both? Why?",
+  sits: [["Situation A: the agent mishears a word", "e.g. you say \"B12\" and it hears \"D12\""], ["Situation B: the agent misunderstands what you mean", "e.g. you want to hide a course for now, and it thinks you want to delete it"]],
   q3: "3. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
   qRank: "1. After a mistake, the agent used the two ways of checking below. Which one do you prefer, and why?",
   rankOpts: {repeat: ["Just asked you to say it again", "e.g. \"Sorry, could you say that again?\""], heard: ["Read back the words it heard", "e.g. \"Sorry, let me check. I heard: 'Assignment 30', 'grades', 'export'. Is that right?\""], understood: ["Said what it would do next", "e.g. \"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?\""]},
@@ -742,7 +746,9 @@ function finalQs() {
     <fieldset><legend>${t("qRank")}</legend>
       ${R.rankOrder.map(k => `<div class="rk"><div><b>${t("rankOpts")[k][0]}</b><small>${esc(t("rankOpts")[k][1])}</small></div></div>`).join("")}
       <textarea id="pref" aria-label="${esc(t("qRank"))}">${esc(R.pref || "")}</textarea></fieldset>
-    <fieldset><legend>${t("q2")}</legend><textarea id="q2">${esc(R.q2)}</textarea></fieldset>
+    <fieldset><legend>${t("q2")}</legend>
+      <div class="sits">${t("sits").map(([a, b]) => `<div class="sit"><b>${a}</b><small>${esc(b)}</small></div>`).join("")}</div>
+      <textarea id="q2">${esc(R.q2)}</textarea></fieldset>
     <fieldset><legend>${t("q3")}</legend><textarea id="q3">${esc(R.q3 || "")}</textarea></fieldset>
     <div class="nav"><button class="btn ghost" id="bk">${t("back")}</button><button class="btn" id="fin">${t("submit")}</button></div>
   </div>`;
