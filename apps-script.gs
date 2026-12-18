@@ -49,31 +49,26 @@ function saveResult_(raw) {
     var ss = SpreadsheetApp.getActiveSpreadsheet();
     var d = JSON.parse(raw);
     var now = new Date();
-    var rawSh = ss.getSheetByName('原始資料') || ss.insertSheet('原始資料');
-    // 舊資料沒有「版本」欄：空白＝v1（9 通版）。新欄一律加在最右邊，舊欄位不移動
     var ver = d.ver || (d.calls && d.calls.length > 6 ? 'v1-9calls' : '');
-    if (rawSh.getLastRow() === 0) rawSh.appendRow(['收到時間', 'pid', 'lang', 'moodle', 'start', 'end', 'restarts', 'q1', 'q2', 'json', 'q3 建議', '版本']);
-    if (rawSh.getRange(1, 11).getValue() === '') rawSh.getRange(1, 11).setValue('q3 建議');
-    if (rawSh.getRange(1, 12).getValue() === '') rawSh.getRange(1, 12).setValue('版本');
-    // 排名（1 = 最好）：只請再說一次／唸出聽到的字／說出接下來要做的事，加理由
-    var rkHead = ['排名-只請再說一次', '排名-唸出聽到的字', '排名-說出接下來要做的事', '排名理由'];
-    for (var c = 0; c < rkHead.length; c++) if (rawSh.getRange(1, 13 + c).getValue() === '') rawSh.getRange(1, 13 + c).setValue(rkHead[c]);
     var rk = d.rank || {};
-    rawSh.appendRow([now, d.pid, d.lang, d.moodle, d.start, d.end, d.restarts, d.q1, d.q2, raw, d.q3 || '', ver,
-                     rk.repeat || '', rk.heard || '', rk.understood || '', d.rankWhy || '']);
-    var sh = ss.getSheetByName('逐通資料') || ss.insertSheet('逐通資料');
-    var head = ['收到時間', 'pid', 'rot', 'lang', 'input', 'moodle', '第幾通', 'task', '錯誤類型', 'AI回應條件',
-                '第一句', '出錯後回應', '有否認錯誤', '所有說的話', '修正次數', '是否解決', '轉真人', '中途掛斷',
-                '重聽次數', '沒收到聲音次數', '通話毫秒', '判斷', '信任', '能力', '費力SMEQ', '追問內容', '版本', '寬鬆通過', '提醒看任務卡（第一句）'];
-    if (sh.getLastRow() === 0) sh.appendRow(head);
-    else if (sh.getLastColumn() < head.length) sh.getRange(1, 1, 1, head.length).setValues([head]);
-    var rows = (d.calls || []).map(function (c) {
-      return [now, d.pid, d.rot, d.lang, d.input, d.moodle, c.i, c.task, c.type, c.cond,
-              c.first, c.reject, c.rejected, (c.said || []).join(' | '), c.repairs, c.resolved, c.gaveUp, c.early,
-              c.replays, c.nospeech, c.ms, c.judge, c.trust, c.comp, c.effort,
-              (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || '), ver, c.soft ? 'Y' : '', c.reprompt || ''];
-    });
-    if (rows.length) sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
+    // 依「第一列的欄位名稱」寫入，不依欄位位置：表頭被移動、刪掉或少了某欄，資料也不會錯位。缺的欄位自動加在最右邊
+    appendByHeader_(ss, '原始資料', [{
+      '收到時間': now, 'pid': d.pid, 'lang': d.lang, 'moodle': d.moodle, 'start': d.start, 'end': d.end, 'restarts': d.restarts,
+      'q1': d.q1, 'q2': d.q2, 'json': raw, 'q3 建議': d.q3 || '', '版本': ver,
+      '排名-只請再說一次': rk.repeat || '', '排名-唸出聽到的字': rk.heard || '', '排名-說出接下來要做的事': rk.understood || '', '排名理由': d.rankWhy || ''
+    }]);
+    appendByHeader_(ss, '逐通資料', (d.calls || []).map(function (c) {
+      return {
+        '收到時間': now, 'pid': d.pid, 'rot': d.rot, 'rot2': d.rot2 == null ? '' : d.rot2, 'lang': d.lang, 'input': d.input, 'moodle': d.moodle,
+        '第幾通': c.i, 'task': c.task, '錯誤類型': c.type, 'AI回應條件': c.cond,
+        '第一句': c.first, '出錯後回應': c.reject, '有否認錯誤': c.rejected, '所有說的話': (c.said || []).join(' | '), '修正次數': c.repairs,
+        '是否解決': c.resolved, '轉真人': c.gaveUp, '中途掛斷': c.early, '重聽次數': c.replays, '沒收到聲音次數': c.nospeech, '通話毫秒': c.ms,
+        '判斷': c.judge, '信任': c.trust, '能力': c.comp, '費力SMEQ': c.effort,
+        '追問內容': (c.follow || []).map(function (f) { return 'Q: ' + f[0] + ' / A: ' + f[1]; }).join(' || '),
+        '版本': ver, '寬鬆通過': c.soft ? 'Y' : '', '提醒看任務卡（第一句）': c.reprompt || '',
+        '否認時已說出正確答案': c.r1ok == null ? '' : c.r1ok, '修正後說對': c.fixed == null ? '' : c.fixed
+      };
+    }));
     return ContentService.createTextOutput('ok');
   } finally {
     lock.releaseLock();
@@ -171,6 +166,20 @@ function chat_(p) {
   if (!text) return { ok: false, error: 'empty' };
   if (text.length > (zh ? 90 : 260)) text = text.slice(0, zh ? 90 : 260);
   return { ok: true, text: text };
+}
+
+// 把每筆資料（欄位名稱→值）照該分頁第一列的表頭順序寫入；表頭沒有的欄位會加在最右邊
+function appendByHeader_(ss, name, objs) {
+  if (!objs.length) return;
+  var sh = ss.getSheetByName(name) || ss.insertSheet(name);
+  var keys = Object.keys(objs[0]);
+  if (sh.getLastRow() === 0) sh.appendRow(keys);
+  var lastCol = Math.max(sh.getLastColumn(), 1);
+  var head = sh.getRange(1, 1, 1, lastCol).getValues()[0].map(function (h) { return String(h).trim(); });
+  while (head.length && head[head.length - 1] === '') head.pop();
+  keys.forEach(function (k) { if (head.indexOf(k) < 0) { head.push(k); sh.getRange(1, head.length).setValue(k); } });
+  var rows = objs.map(function (o) { return head.map(function (h) { return Object.prototype.hasOwnProperty.call(o, h) && o[h] != null ? o[h] : ''; }); });
+  sh.getRange(sh.getLastRow() + 1, 1, rows.length, head.length).setValues(rows);
 }
 
 /* ---------- 測試用：在編輯器上方選「testSetup」按「執行」，看 key 和模型是否正常 ---------- */
