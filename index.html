@@ -118,8 +118,8 @@ const L = {
  zh: {
   title: "語音客服使用體驗測試",
   intro: "這個研究想了解：<strong>AI 語音客服聽錯或誤會你的意思時，用什麼方式跟你確認、修正，能有效修正問題</strong>。通話中客服有時會出錯，請你像平常一樣告訴它哪裡不對，再看它怎麼修正。<br><br>你會<span class=\"role\">扮演一位使用線上教學平台（例如 Moodle）的老師</span>。你在使用平台時遇到一些問題，所以<strong>打電話給平台的 AI 語音客服，請它幫你處理使用教學平台遇到的問題</strong>。全程用<strong>說話</strong>進行，客服只會用聲音回答。",
-  totals: ["共 4 通電話（1 通練習＋3 通正式）", "每通約 1 分鐘", "全程約 6–8 分鐘"],
-  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 3 通","每通結束後回答 4 個小問題","3–4 分"],["最後 4 題","選填的簡短問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
+  totals: ["共 7 通電話（1 通練習＋6 通正式）", "每通約 1 分鐘", "全程約 10–12 分鐘"],
+  tl: [["說明與設備測試","閱讀步驟、測試喇叭與麥克風","2 分"],["練習 1 通","熟悉怎麼打電話，不計分","1 分"],["正式電話 6 通","每通結束後回答 4 個小問題","6–7 分"],["最後 4 題","選填的簡短問題","1–2 分"],["研究說明與送出","了解研究內容，結果自動送出","1 分"]],
   steps: ["說明","練習","正式電話","最後問題","完成"],
   moodleQ: "你用過 Moodle 或類似的線上教學平台嗎？", yes: "用過", no: "沒用過",
   consent: "資料匿名，只用於課堂研究練習。你的聲音會由瀏覽器轉成文字，<strong>只保存文字、不錄音</strong>。你可以隨時關閉頁面停止。按「下一步」即表示同意參加。",
@@ -174,8 +174,8 @@ const L = {
  en: {
   title: "Voice Customer Service Study",
   intro: "This study asks: <strong>when an AI voice agent mishears or misunderstands you, which way of checking and correcting fixes the problem effectively?</strong> The agent will sometimes get things wrong. Tell it what is wrong, as you normally would, and see how it corrects itself.<br><br>You will <span class=\"role\">play a teacher who uses an online learning platform (such as Moodle)</span>. You have run into some problems while using the platform, so you <strong>call the platform's AI voice agent to help you fix the problems you ran into</strong>. You <strong>speak</strong> the whole time, and the agent answers by voice only.",
-  totals: ["4 calls (1 practice + 3 main)", "About 1 minute per call", "About 6–8 minutes in total"],
-  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["3 main calls","Answer 4 short questions after each","3–4 min"],["4 final questions","Short and optional","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
+  totals: ["7 calls (1 practice + 6 main)", "About 1 minute per call", "About 10–12 minutes in total"],
+  tl: [["Instructions & device check","Read the steps, test speaker and mic","2 min"],["1 practice call","Get used to calling, not scored","1 min"],["6 main calls","Answer 4 short questions after each","6–7 min"],["4 final questions","Short and optional","1–2 min"],["Debrief & submit","Learn about the study; results are sent automatically","1 min"]],
   steps: ["Intro","Practice","Calls","Final Qs","Done"],
   moodleQ: "Have you used Moodle or a similar online learning platform?", yes: "Yes", no: "No",
   consent: "Your data is anonymous and only used for this class research exercise. Your speech is turned into text by the browser; <strong>only the text is saved, no audio is recorded</strong>. You can close the page at any time to stop. Pressing \"Next\" means you agree to take part.",
@@ -301,31 +301,25 @@ const S = {
 };
 
 /* ===== 指派：題目×回應輪替（3 組）、出錯題順序隨機 ===== */
-const KEY = "hri-voice-study-v4";   // v4 改成 3 通出錯題；換 key 讓舊進度不會沿用舊題目
+const KEY = "hri-voice-study-v5";   // v5 改成 6 通出錯題；換 key 讓舊進度不會沿用舊題目
 let SV = null;
 try { SV = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
 const pid = SV ? SV.pid : Math.random().toString(36).slice(2, 8).toUpperCase();
 const rot = SV ? SV.rot : rnd(3);
+const rot2 = SV && SV.rot2 != null ? SV.rot2 : rnd(3);   // 理解錯題用另一個獨立輪替，題目×修正方式共 9 種配法
 const CK = ["repeat", "heard", "understood"];
 const condOf = {};
 ["h1","h2","h3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
-["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot) % 3]);
-const errs = shuffle(["h1","h2","h3","m1","m2","m3"]);
-// 每種回應方式各 1 通，隨機配聽錯或理解錯（排除三通同類型）
-function pickErrs() {
-  let t;
-  do { t = [0, 1, 2].map(() => rnd(2)); } while (t[0] === t[1] && t[1] === t[2]);
-  return CK.map((c, j) => Object.keys(condOf).filter(k => condOf[k] === c)[t[j]]);
-}
-// v4：只做 3 通出錯題，三種修正方式各 1 通（聽錯／理解錯隨機配，不會三通同類型），順序隨機
-function mixOrder() { return shuffle(pickErrs()); }
+["m1","m2","m3"].forEach((k,i) => condOf[k] = CK[(i + rot2) % 3]);
+// v5：6 通全是出錯題（3 聽錯＋3 理解錯），每種修正方式剛好配一題聽錯、一題理解錯，順序隨機
+function mixOrder() { return shuffle(["h1", "h2", "h3", "m1", "m2", "m3"]); }
 const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
-const VER = seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
-const R = SV ? SV.R : {pid, rot, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
+const VER = seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
+const R = SV ? SV.R : {pid, rot, rot2, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
 if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
 let pos = SV ? SV.pos : {s: "welcome"};
-function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
+function save(p) { if (p) pos = p; try { localStorage.setItem(KEY, JSON.stringify({pid, rot, rot2, seq, lang, started, moodle, spkOK, micOK, R, pos})); } catch (e) {} }
 
 /* ===== 語音合成 ===== */
 const TTS = "speechSynthesis" in window;
@@ -752,7 +746,7 @@ function finalQs() {
 
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
-  return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
+  return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
     restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || ""});
 }
