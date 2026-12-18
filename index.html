@@ -50,6 +50,8 @@ ol.how{padding-left:1.3em;margin:.4em 0}ol.how li{margin:.45em 0}
 .prog{display:flex;gap:4px;margin:6px 0 2px}.prog i{flex:1;height:8px;border-radius:4px;background:var(--line)}.prog i.d{background:var(--acc)}.prog i.c{background:var(--acc2);box-shadow:0 0 0 2px var(--soft)}.progt{font-size:13px;color:var(--mut)}
 .check{display:flex;align-items:center;gap:10px;flex-wrap:wrap;padding:10px 0;border-top:1px solid var(--line)}
 .role{font-weight:700;color:var(--acc2)}
+strong.hl{color:var(--acc2)}
+ul.mycalls li{margin:0 0 1em}
 .pcnote{margin:12px 0 0;padding:10px 14px;border-radius:10px;background:var(--soft);font-size:15px}
 .ok{color:#2e7d32;font-weight:700}.bad{color:#c62828;font-weight:700}
 .task{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 18px;margin-bottom:12px}
@@ -139,7 +141,7 @@ const L = {
   nextUser: "給下一位使用", nextUserSure: "結果還沒送出，確定要清除嗎？再按一次", retry: "再送一次",
   debMine: "你剛剛遇到的電話",
   debNormal: ns => `第 ${ns.join("、")} 通：客服沒有出錯，一次就正確處理。`,
-  debErr: (i, card, type, err, cond, rej) => `第 ${i} 通「${card}」：客服故意${type === "hear" ? "<strong>把你說的字聽錯</strong>" : "<strong>誤會你要做的事</strong>"}，說成「${err}」。` + (rej === false ? "你當時接受了這個回答，沒有發現錯誤，這很常見。" : `你說「不是」之後，客服用的是<strong>${cond}</strong>。`),
+  debErr: (i, card, type, err, cond, rej) => `第 ${i} 通「${card}」：客服故意${type === "hear" ? "<strong>把你說的字聽錯</strong>" : "<strong>誤會你要做的事</strong>"}，說成「${err}」。` + (rej === false ? "你當時接受了這個回答，沒有發現錯誤，這很常見。" : `你說「不是」之後，客服用的是<strong class="hl">${cond}</strong>。`),
   condName: {repeat: "只請你再說一次", heard: "說出它聽到的字", understood: "說出它接下來要做的事"},
   needCheck: "完成喇叭與麥克風測試後才能開始。",
   quiet: "建議戴耳機，並在比較安靜的地方進行。", pc: "<strong>請盡量用電腦</strong>（Chrome 或 Edge）進行，手機的語音辨識常常收不到聲音。",
@@ -166,7 +168,7 @@ const L = {
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
-  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong>只請你重說</strong>、<strong>說出它聽到的字</strong>，還是<strong>說出它接下來要做的事</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
+  deb: ["其實剛剛的「AI 客服」不是真的 AI，而是事先寫好的腳本。部分電話中的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，客服<strong class=\"hl\">只請你重說</strong>、<strong class=\"hl\">說出它聽到的字</strong>，還是<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種最能幫你修正，又會怎麼影響你對客服的信任。","如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。"],
   sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗。請按「再送一次」；還是不行，請按「複製結果」交給研究者。",
   manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
   pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
@@ -195,7 +197,7 @@ const L = {
   nextUser: "Reset for next person", nextUserSure: "Results not sent yet. Tap again to clear anyway", retry: "Send again",
   debMine: "The calls you just made",
   debNormal: ns => `Call${ns.length > 1 ? "s" : ""} ${ns.join(", ")}: the agent made no mistake and handled it right away.`,
-  debErr: (i, card, type, err, cond, rej) => `Call ${i} ("${card}"): the agent deliberately ${type === "hear" ? "<strong>misheard your words</strong>" : "<strong>misunderstood what you wanted</strong>"} and said "${err}". ` + (rej === false ? "You accepted that answer without noticing the mistake, which is very common." : `After you said "No", the agent <strong>${cond}</strong>.`),
+  debErr: (i, card, type, err, cond, rej) => `Call ${i} ("${card}"): the agent deliberately ${type === "hear" ? "<strong>misheard your words</strong>" : "<strong>misunderstood what you wanted</strong>"} and said "${err}". ` + (rej === false ? "You accepted that answer without noticing the mistake, which is very common." : `After you said "No", the agent <strong class="hl">${cond}</strong>.`),
   condName: {repeat: "just asked you to say it again", heard: "said back the words it heard", understood: "said what it would do next"},
   needCheck: "Finish the speaker and microphone check to start.",
   quiet: "Earphones and a quiet spot are recommended.", pc: "<strong>Please use a computer if you can</strong> (Chrome or Edge). Voice input on phones often fails to pick up sound.",
@@ -222,7 +224,7 @@ const L = {
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong>just ask you to repeat</strong>, <strong>say what it heard</strong>, or <strong>say what it will do next</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
+  deb: ["The \"AI agent\" was not a real AI. It followed a prepared script. The mistakes in some calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares what an agent should say after it makes a mistake and you say \"No\": <strong class=\"hl\">just ask you to repeat</strong>, <strong class=\"hl\">say what it heard</strong>, or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem best, and how does each affect trust?","If you don't want your data used, tell the researcher your anonymous ID and it will be deleted."],
   sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Tap \"Send again\"; if it still fails, tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
@@ -655,7 +657,7 @@ function call(key, idx) {
     await ai(T.err);
     hg.disabled = false;
     const r1 = await turn(); C.reject = r1;
-    if (SC.accept(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk, true); }
+    if (SC.accept(r1) && !T.ok(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk, true); }
     C.rejected = true;
     // 每通只錯一次：客服修正後，下一句不管說什麼都直接給正確答案（是否真的說對記在 fixed，分析用）
     await ai(condLine(C.first, 0));
@@ -762,7 +764,7 @@ function myCalls() {
   });
   if (ns.length) items.push(`<li>${t("debNormal")(ns)}</li>`);
   items.sort((x, y) => (+(x.match(/\d+/) || [0])[0]) - (+(y.match(/\d+/) || [0])[0]));
-  return `<h2>${t("debMine")}</h2><ul class="how">${items.join("")}</ul>`;
+  return `<h2>${t("debMine")}</h2><ul class="how mycalls">${items.join("")}</ul>`;
 }
 async function sendResult(data) {
   const ctl = new AbortController(), tm = setTimeout(() => ctl.abort(), 25000);
