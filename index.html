@@ -252,7 +252,7 @@ const S = {
   hello: "您好，這裡是教學平台客服，請問有什麼可以幫您？",
   repeat: "不好意思，可以請您再說一次嗎？", heard: h => `跟您確認一下，我聽到：${h.map(k => `「${k}」`).join("、")}，對嗎？`, sorry: "不好意思，",
   wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", cardHint: "不好意思，可以請您看一下任務卡，說明您遇到什麼問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。", filler: "好的，我幫您確認一下。", offscript: "不好意思，這通電話只能協助處理剛剛的問題，其他問題請另外來電。感謝您的來電，再見。", done: s => /(沒有|沒了|不用|謝謝|感謝|好的|ok|掰|再見|就這樣)/i.test(s),
-  giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯|可以|繼續|要|麻煩)/.test(s) && !/(不|錯)/.test(s),
+  giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯|可以|繼續|要|麻煩)/.test(s) && !/(不|錯|但|可是|不過|只是|等等|等一下|等下|欸|咦|嗎|？|\?)/.test(s.replace(/沒錯/g, "")),   // 有轉折、疑問就不算接受
   T: {
    p:  {kw:/(名單|學生|匯出|輸出|excel|下載|成員|資料)/i, type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
    n1: {kw:/(複製|課程|內容|上學期|匯入|搬|轉|新課)/, type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
@@ -285,7 +285,7 @@ const S = {
   hello: "Hello, this is the learning platform support line. How can I help you?",
   repeat: "Sorry, could you say that again?", heard: h => `Let me check. I heard: ${h.map(k => `"${k}"`).join(", ")}. Is that right?`, sorry: "Sorry. ",
   wrongOk: "Okay, that's all done for you. Anything else I can help with?", cardHint: "Sorry, could you check your task card and tell me what problem you're having?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.", filler: "Sure, let me check.", offscript: "Sorry, on this call I can only help with the issue we just handled. Please call again for anything else. Thank you for calling. Goodbye.", done: s => /(\bno\b|nope|that's all|that's it|thank|thanks|nothing|bye|i'm good|all good|ok|okay)/i.test(s),
-  giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure|go ahead|please)/i.test(s) && !/\b(no|not)\b/i.test(s),
+  giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure|go ahead|please)/i.test(s) && !/\b(no|not|but|however|wait|actually|although)\b|\?/i.test(s),
   T: {
    p:  {kw:/(student|list|export|excel|download|participant|roster)/i, type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
    n1: {kw:/(copy|course|content|last semester|import|move|transfer)/i, type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
