@@ -326,13 +326,17 @@ const CK = ["heard", "understood"];
 // v6：每人從 3 題聽錯、3 題理解錯各隨機抽 2 題；兩種確認方式各配 1 題聽錯、1 題理解錯（題目和方式的配對每人隨機）
 function makeAssign() {
   const a = {};
-  [shuffle(["h1", "h2", "h3"]), shuffle(["m1", "m2", "m3"])].forEach(list => { const c = shuffle(CK.slice()); a[list[0]] = c[0]; a[list[1]] = c[1]; });
+  // m2（隱藏→刪除）唸字確認時字都是對的，受試者不可能發現錯誤，所以 m2 只配「說出接下來要做的事」
+  do {
+    for (const k in a) delete a[k];
+    [shuffle(["h1", "h2", "h3"]), shuffle(["m1", "m2", "m3"])].forEach(list => { const c = shuffle(CK.slice()); a[list[0]] = c[0]; a[list[1]] = c[1]; });
+  } while (a.m2 === "heard");
   return a;
 }
 const condOf = SV && SV.assign ? SV.assign : makeAssign();
-// v5：6 通全是出錯題（3 聽錯＋3 理解錯），每種修正方式剛好配一題聽錯、一題理解錯，順序隨機
 // 聽錯、理解錯打散：同一類最多連續 2 通（不會出現前三後三）
-function mixOrder() { let o; do { o = shuffle(Object.keys(condOf)); } while (/hh|mm/.test(o.map(k => k[0]).join(""))); return o; }   // 聽錯、理解錯交錯，同類不連續
+// 兩種確認方式一定交錯（ABAB），不會相鄰；聽錯、理解錯不會前兩通同類、後兩通同類
+function mixOrder() { let o; do { o = shuffle(Object.keys(condOf)); } while (/hh|uu/.test(o.map(k => condOf[k][0]).join("")) || /^(hhmm|mmhh)$/.test(o.map(k => k[0]).join(""))); return o; }
 const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
 const VER = seq.length === 4 ? "v7-confirm-first" : seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
