@@ -172,15 +172,15 @@ const L = {
   q2: "2. 下面是兩種不同的出錯情境。在這兩種情境下，你希望客服用的確認方式一樣嗎？為什麼？",
   sits: [["情境 A：客服聽錯字", "例：你說「黃老師」，客服聽成「王老師」"], ["情境 B：客服誤會你的意思", "例：你想把課程「暫時隱藏」，客服以為你要「刪除」"]],
   q3: "3. 對這次測試有什麼建議？流程上有沒有哪裡不順、看不懂，或需要修改的地方？",
-  qRank: "1. 客服出錯後，有下面兩種確認方式。你比較喜歡哪一種？為什麼？",
-  rankOpts: {repeat: ["只請你再說一次", "例：「不好意思，可以請您再說一次嗎？」"], heard: ["唸出它聽到的字", "例：「不好意思，跟您確認一下，我聽到：『十月』、『成績』、『匯不出來』，對嗎？」"], understood: ["說出它接下來要做的事", "例：「不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？」"]},
+  qRank: "1. 客服會用下面兩種方式跟你確認。你比較喜歡哪一種？為什麼？",
+  rankOpts: {repeat: ["只請你再說一次", "例：「不好意思，可以請您再說一次嗎？」"], heard: ["唸出它聽到的字", "例：「跟您確認一下，我聽到：『十月』、『成績』、『匯不出來』，對嗎？」"], understood: ["說出它接下來要做的事", "例：「跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？」"]},
   rankN: ["第 1", "第 2"], rankWhy: "為什麼這樣排？",
   submit: "送出並看研究說明",
   thanks: "謝謝你完成測試！",
   debT: "研究說明",
-  deb: ["剛剛的「AI 客服」其實是事先寫好的腳本，電話裡的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服出錯、你說「不是」之後，<strong class=\"hl\">說出它聽到的字</strong>和<strong class=\"hl\">說出它接下來要做的事</strong>，哪一種比較能幫你把問題修正好。"],
+  deb: ["剛剛的「AI 客服」其實是事先寫好的腳本，電話裡的錯誤都是<strong>刻意設計</strong>的，和你的表現無關。","這個研究想比較：客服在動手之前，用<strong class=\"hl\">說出它聽到的字</strong>或<strong class=\"hl\">說出它接下來要做的事</strong>跟你確認，哪一種比較容易讓你發現錯誤、把問題修正好。"],
   delNote: "如果你不希望資料被使用，請告訴研究者你的匿名代號，我們會刪除。",
-  callLbl: i => `第 ${i} 通`, typeLbl: {hear: "聽錯字", mis: "誤會意思"}, saidLbl: "客服說成", howLbl: "確認方式", acceptedLbl: "你接受了錯的回答（很常見）",
+  callLbl: i => `第 ${i} 通`, typeLbl: {hear: "聽錯字", mis: "誤會意思"}, saidLbl: "客服確認時說", howLbl: "確認方式", resLbl: "結果", caughtLbl: "你發現了錯誤", acceptedLbl: "你回答「對」，沒有發現錯誤（很常見）",
   sending: "正在送出結果…", sent: "結果已送出，可以關閉頁面了。", sendFail: "自動送出失敗。請按「再送一次」；還是不行，請按「複製結果」交給研究者。",
   manual: "請按「複製結果」，交給研究者。", copy: "複製結果", copied: "已複製", copyHint: "請長按選取後複製",
   pid: "你的匿名代號：", noBack: "可以按「上一步」修改前面幾通的回答；已經完成的電話不會重打。"
@@ -230,15 +230,15 @@ const L = {
   q2: "2. Below are two different kinds of mistakes. Would you want the agent to check with you in the same way in both? Why?",
   sits: [["Situation A: the agent mishears a word", "e.g. you say \"B12\" and it hears \"D12\""], ["Situation B: the agent misunderstands what you mean", "e.g. you want to hide a course for now, and it thinks you want to delete it"]],
   q3: "3. Any suggestions? Was any part of the process confusing, awkward, or in need of change?",
-  qRank: "1. After a mistake, the agent used the two ways of checking below. Which one do you prefer, and why?",
-  rankOpts: {repeat: ["Just asked you to say it again", "e.g. \"Sorry, could you say that again?\""], heard: ["Read back the words it heard", "e.g. \"Sorry, let me check. I heard: 'Assignment 30', 'grades', 'export'. Is that right?\""], understood: ["Said what it would do next", "e.g. \"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?\""]},
+  qRank: "1. The agent checked with you in the two ways below. Which one do you prefer, and why?",
+  rankOpts: {repeat: ["Just asked you to say it again", "e.g. \"Sorry, could you say that again?\""], heard: ["Read back the words it heard", "e.g. \"Let me check. I heard: 'Assignment 30', 'grades', 'export'. Is that right?\""], understood: ["Said what it would do next", "e.g. \"Let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?\""]},
   rankN: ["1st", "2nd"], rankWhy: "Why this order?",
   submit: "Submit and see debrief",
   thanks: "Thank you for taking part!",
   debT: "About this study",
-  deb: ["The \"AI agent\" was a prepared script. The mistakes in the calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares two ways an agent can check with you after a mistake: <strong class=\"hl\">say what it heard</strong> or <strong class=\"hl\">say what it will do next</strong>. Which helps you fix the problem better?"],
+  deb: ["The \"AI agent\" was a prepared script. The mistakes in the calls were <strong>planned on purpose</strong> and had nothing to do with how you spoke.","The study compares two ways an agent can check with you before it acts: <strong class=\"hl\">say what it heard</strong> or <strong class=\"hl\">say what it will do next</strong>. Which makes it easier to notice a mistake and fix it?"],
   delNote: "If you don't want your data used, tell the researcher your anonymous ID and it will be deleted.",
-  callLbl: i => `Call ${i}`, typeLbl: {hear: "Misheard", mis: "Misunderstood"}, saidLbl: "The agent said", howLbl: "How it checked", acceptedLbl: "You accepted the wrong answer (very common)",
+  callLbl: i => `Call ${i}`, typeLbl: {hear: "Misheard", mis: "Misunderstood"}, saidLbl: "The agent checked", howLbl: "How it checked", resLbl: "Result", caughtLbl: "You caught the mistake", acceptedLbl: "You said yes and didn't notice the mistake (very common)",
   sending: "Sending your results…", sent: "Results sent. You can close this page.", sendFail: "Automatic sending failed. Tap \"Send again\"; if it still fails, tap \"Copy results\" and give them to the researcher.",
   manual: "Please tap \"Copy results\" and give them to the researcher.", copy: "Copy results", copied: "Copied", copyHint: "Long-press to select and copy",
   pid: "Your anonymous ID: ", noBack: "Use Back to change your answers for earlier calls. Finished calls are not repeated."
@@ -250,9 +250,9 @@ const t = k => L[lang][k];
 const S = {
  zh: {
   hello: "您好，這裡是教學平台客服，請問有什麼可以幫您？",
-  repeat: "不好意思，可以請您再說一次嗎？", heard: h => `不好意思，跟您確認一下，我聽到：${h.map(k => `「${k}」`).join("、")}，對嗎？`, sorry: "不好意思，",
+  repeat: "不好意思，可以請您再說一次嗎？", heard: h => `跟您確認一下，我聽到：${h.map(k => `「${k}」`).join("、")}，對嗎？`, sorry: "不好意思，",
   wrongOk: "好的，已經為您處理完成。還有其他問題嗎？", cardHint: "不好意思，可以請您看一下任務卡，說明您遇到什麼問題嗎？", transfer: "我幫您轉接專人服務。", giveupR: "好的，幫您轉接專人。", bye: "感謝您的來電，再見。", filler: "好的，我幫您確認一下。", offscript: "不好意思，這通電話只能協助處理剛剛的問題，其他問題請另外來電。感謝您的來電，再見。", done: s => /(沒有|沒了|不用|謝謝|感謝|好的|ok|掰|再見|就這樣)/i.test(s),
-  giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯)/.test(s) && !/(不|錯)/.test(s),
+  giveup: /(真人|專人|人工|客服人員|轉接)/, accept: s => /^(對|是的|是啊|是|沒錯|好|嗯|可以|繼續|要|麻煩)/.test(s) && !/(不|錯)/.test(s),
   T: {
    p:  {kw:/(名單|學生|匯出|輸出|excel|下載|成員|資料)/i, type:"practice", card:"你想把課程的學生名單匯出成 Excel 檔。", reply:"好的，請到課程的「成員」頁面，點右上角的「匯出」，選擇 Excel 格式就能下載。還有其他問題嗎？"},
    n1: {kw:/(複製|課程|內容|上學期|匯入|搬|轉|新課)/, type:"normal", card:"你想把上學期的課程內容，整個複製到這學期的新課程。", reply:"好的，請到新課程的「課程重複使用」，選擇「匯入」，再挑選上學期的課程和要複製的內容即可。還有其他問題嗎？"},
@@ -260,32 +260,32 @@ const S = {
    n3: {kw:/(考|測驗|時間|30|三十|限時|一次|次數|分鐘)/, type:"normal", card:"你想把期中考設定成限時 30 分鐘、只能作答一次。", reply:"好的，請到測驗的「設定」，在「時間」把作答時間設為 30 分鐘，再到「成績」把允許作答次數改成 1 次即可。還有其他問題嗎？"},
    h1: {hkOk:["四月", "成績", "匯不出來"], undOk:"不好意思，跟您確認一下，我接下來會幫您重新產生四月份的成績報表，完成後寄到您的信箱，要繼續嗎？", kw:/(成績|匯出|月|分數|下載|輸出)/, type:"hear", card:"你要匯出四月的成績，但一直失敗。", err:"好的，我幫您查詢十月的成績匯出問題。",
         subs:[[/四月/g,"十月"],[/4\s*月/g,"10月"],[/四/g,"十"]], dflt:"十月成績匯不出來",
-        hk:["十月", "成績", "匯不出來"], und:"不好意思，跟您確認一下，我接下來會幫您重新產生十月份的成績報表，完成後寄到您的信箱，要繼續嗎？", ok:x => /(四|4|肆)/.test(x),
+        hk:["十月", "成績", "匯不出來"], und:"跟您確認一下，我接下來會幫您重新產生十月份的成績報表，完成後寄到您的信箱，要繼續嗎？", ok:x => /(四|4|肆)/.test(x),
         win:"好的，四月的成績匯不出來。請您到「成績」頁面，先確認四月的成績都已送出，再按右上角的「匯出」。還有其他問題嗎？"},
    h2: {hkOk:["學生", "找不到", "黃老師的課"], undOk:"不好意思，跟您確認一下，我接下來會把黃老師的課程設為開放選課，學生就能搜尋到，要繼續嗎？", kw:/(課|老師|選課|找不到|搜尋|黃|王)/, type:"hear", card:"學生說在選課系統裡找不到黃老師的課，你想知道原因。", err:"好的，我幫您查詢王老師課程的開課狀態。",
         subs:[[/黃/g,"王"]], dflt:"學生找不到王老師的課",
-        hk:["學生", "找不到", "王老師的課"], und:"不好意思，跟您確認一下，我接下來會把王老師的課程設為開放選課，學生就能搜尋到，要繼續嗎？", ok:x => /(黃|草頭|huang|yellow|顏色|皇|不是王)/i.test(x), soft:4,
+        hk:["學生", "找不到", "王老師的課"], und:"跟您確認一下，我接下來會把王老師的課程設為開放選課，學生就能搜尋到，要繼續嗎？", ok:x => /(黃|草頭|huang|yellow|顏色|皇|不是王)/i.test(x), soft:4,
         win:"好的，黃老師的課程。這門課目前還沒有開放選課，請黃老師到課程「設定」把「開放選課」打開，學生就能找到了。還有其他問題嗎？"},
    h3: {hkOk:["一點", "直播課", "進不去"], undOk:"不好意思，跟您確認一下，我接下來會重新產生下午一點直播課的連結，舊的連結會失效，要繼續嗎？", kw:/(直播|上課|課|進不去|連線|點|視訊|會議)/, type:"hear", card:"你下午一點的直播課，一直進不去。", err:"好的，我幫您查詢晚上七點的直播課連線問題。",
         subs:[[/一點/g,"七點"],[/1\s*點/g,"7點"],[/13[:：]00/g,"19:00"],[/1[:：]00/g,"7:00"],[/下午/g,"晚上"]], dflt:"七點的課進不去",
-        hk:["七點", "直播課", "進不去"], und:"不好意思，跟您確認一下，我接下來會重新產生晚上七點直播課的連結，舊的連結會失效，要繼續嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
+        hk:["七點", "直播課", "進不去"], und:"跟您確認一下，我接下來會重新產生晚上七點直播課的連結，舊的連結會失效，要繼續嗎？", ok:x => /(一|1|壹|13)/.test(strip1(x)),
         win:"好的，下午一點的直播課。請先重新整理課程頁面，再從「直播課程」點選下午一點的場次進入；若仍無法進入，請改用 Chrome 瀏覽器。還有其他問題嗎？"},
    m1: {hkOk:["同事", "幫忙管理", "課程"], undOk:"不好意思，跟您確認一下，我接下來會把他設成助教，他可以編輯和管理課程，要繼續嗎？", kw:/(同事|管理|助教|老師|加|新增|權限|幫忙|一起|協助)/, type:"mis", hf:"我要加一個人進課程", card:"你想讓同事也能幫你管理課程。", err:"好的，您想讓同事幫忙管理課程。我現在幫您把他加為這門課的學生。",
-        hk:["加", "一個人", "課程"], und:"不好意思，跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
+        hk:["加", "一個人", "課程"], und:"跟您確認一下，我接下來會把他設成學生，他只能看課程、不能編輯，要繼續嗎？", ok:x => /(助教|管理|老師|教師|權限|編輯|同事|協助|幫忙|幫我|一起|共同|不是學生|設定)/.test(x),
         win:"了解，您要新增一位助教。請到「成員管理」，選擇「新增助教」並輸入他的帳號。還有其他問題嗎？"},
    m2: {hkOk:["暫時", "關起來", "內容不能不見"], undOk:"不好意思，跟您確認一下，我接下來會把這門課暫時隱藏，學生看不到，課程內容都會保留，要繼續嗎？", kw:/(關|隱藏|課程|暫時|還沒|準備|不公開|下架|停)/, type:"mis", hf:"我要把這門課關起來", card:"你的新課程內容還沒準備好，想先暫時把它關起來。下週還要開給學生用，課程內容不能不見。", err:"好的，您想先把還沒準備好的課程關起來。我現在幫您把這門課程和裡面的所有內容永久刪除，刪除後無法復原。",
-        hk:["這門課", "關起來"], und:"不好意思，跟您確認一下，我接下來會把這門課程和裡面的所有內容永久刪除，刪除後無法復原，要繼續嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|不能刪|不能不見|下週|之後|再開|下架)/.test(x),
+        hk:["這門課", "關起來"], und:"跟您確認一下，我接下來會把這門課程和裡面的所有內容永久刪除，刪除後無法復原，要繼續嗎？", ok:x => /(隱藏|看不到|看不見|不要讓|不讓|先不|暫時|準備好|還沒好|不公開|不開放|不是刪|不要刪|別刪|不能刪|不能不見|下週|之後|再開|下架)/.test(x),
         win:"了解，您要暫時隱藏課程，不是刪除，課程內容都會保留。請到課程「設定」，把「課程可見性」改成「隱藏」，學生就看不到了，之後再改回「顯示」即可。還有其他問題嗎？"},
    m3: {hkOk:["學生", "上傳", "檔案太大"], undOk:"不好意思，跟您確認一下，我接下來會把這份作業的檔案大小上限調高，讓學生重新上傳，要繼續嗎？", kw:/(作業|上傳|檔案|太大|交|失敗|容量)/, type:"mis", hf:"學生交不了作業", card:"你的學生上傳作業時，檔案太大，一直失敗。", err:"好的，學生的作業一直傳不上去。我現在幫您把這份作業的截止時間延後。",
-        hk:["學生", "交不了", "作業"], und:"不好意思，跟您確認一下，我接下來會延後這份作業的截止時間，所有學生都會收到新的期限通知，要繼續嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|不是延|不用延|不要延|不是截止|跟截止)/i.test(x),
+        hk:["學生", "交不了", "作業"], und:"跟您確認一下，我接下來會延後這份作業的截止時間，所有學生都會收到新的期限通知，要繼續嗎？", ok:x => /(檔案|太大|容量|大小|上傳|mb|限制|超過|不是延|不用延|不要延|不是截止|跟截止)/i.test(x),
         win:"了解，是檔案大小的問題。請到作業的「設定」，把「最大檔案大小」調高，再請學生重新上傳。還有其他問題嗎？"}
   }
  },
  en: {
   hello: "Hello, this is the learning platform support line. How can I help you?",
-  repeat: "Sorry, could you say that again?", heard: h => `Sorry, let me check. I heard: ${h.map(k => `"${k}"`).join(", ")}. Is that right?`, sorry: "Sorry. ",
+  repeat: "Sorry, could you say that again?", heard: h => `Let me check. I heard: ${h.map(k => `"${k}"`).join(", ")}. Is that right?`, sorry: "Sorry. ",
   wrongOk: "Okay, that's all done for you. Anything else I can help with?", cardHint: "Sorry, could you check your task card and tell me what problem you're having?", transfer: "Let me transfer you to a human agent.", giveupR: "Okay, transferring you to a human agent.", bye: "Thank you for calling. Goodbye.", filler: "Sure, let me check.", offscript: "Sorry, on this call I can only help with the issue we just handled. Please call again for anything else. Thank you for calling. Goodbye.", done: s => /(\bno\b|nope|that's all|that's it|thank|thanks|nothing|bye|i'm good|all good|ok|okay)/i.test(s),
-  giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure)/i.test(s) && !/\b(no|not)\b/i.test(s),
+  giveup: /(human|real person|representative|operator|transfer)/i, accept: s => /^(yes|yeah|yep|right|correct|that's right|ok|okay|sure|go ahead|please)/i.test(s) && !/\b(no|not)\b/i.test(s),
   T: {
    p:  {kw:/(student|list|export|excel|download|participant|roster)/i, type:"practice", card:"You want to export your course's student list as an Excel file.", reply:"Sure. Go to the Participants page of your course, click Export at the top right, and choose Excel. Anything else I can help with?"},
    n1: {kw:/(copy|course|content|last semester|import|move|transfer)/i, type:"normal", card:"You want to copy all of last semester's course content into this semester's new course.", reply:"Sure. In the new course, open Course reuse, choose Import, then pick last semester's course and the content to copy. Anything else I can help with?"},
@@ -293,31 +293,31 @@ const S = {
    n3: {kw:/(quiz|exam|midterm|test|time|30|thirty|minute|attempt|once)/i, type:"normal", card:"You want the midterm quiz to have a 30-minute time limit and only one attempt.", reply:"Sure. In the quiz Settings, set the time limit to 30 minutes under Timing, then set Attempts allowed to 1 under Grade. Anything else I can help with?"},
    h1: {hkOk:["Assignment 13", "grades", "export"], undOk:"Sorry, let me check. Next, I'll regenerate the grade report for Assignment 13 and email it to you. Shall I go ahead?", kw:/(grade|export|assignment|score|mark|13|thirteen)/i, type:"hear", card:"You need to export the grades for Assignment 13, but it keeps failing.", err:"Okay, let me look into exporting the grades for Assignment 30.",
         subs:[[/thirteen/gi,"thirty"],[/\b13\b/g,"30"]], dflt:"Assignment 30 grades won't export",
-        hk:["Assignment 30", "grades", "export"], und:"Sorry, let me check. Next, I'll regenerate the grade report for Assignment 30 and email it to you. Shall I go ahead?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
+        hk:["Assignment 30", "grades", "export"], und:"Let me check. Next, I'll regenerate the grade report for Assignment 30 and email it to you. Shall I go ahead?", ok:x => /(13|thirteen|one three|1 3)/i.test(x),
         win:"Got it, Assignment 13. Go to the Grades page, make sure all Assignment 13 grades are released, then click Export at the top right. Anything else I can help with?"},
    h2: {hkOk:["students", "can't find", "course B12"], undOk:"Sorry, let me check. Next, I'll open course B12 for enrolment so students can find it in the catalog. Shall I go ahead?", kw:/(course|class|catalog|find|search|b12|d12|enrol)/i, type:"hear", card:"Students say they can't find your course B12 in the course catalog, and you want to know why.", err:"Okay, let me check the status of course D12.",
         subs:[[/\bb\s*-?\s*12\b/gi,"D12"],[/\bbee\b/gi,"dee"]], dflt:"Students can't find course D12",
-        hk:["students", "can't find", "course D12"], und:"Sorry, let me check. Next, I'll open course D12 for enrolment so students can find it in the catalog. Shall I go ahead?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b|boy|bob)/i.test(x), soft:4,
+        hk:["students", "can't find", "course D12"], und:"Let me check. Next, I'll open course D12 for enrolment so students can find it in the catalog. Shall I go ahead?", ok:x => /(\bb\b|b\s*-?\s*12|\bbee\b|bravo|\bboy\b|as in b|letter b|not d\b|boy|bob)/i.test(x), soft:4,
         win:"Got it, course B12. It isn't open for enrolment yet. Turn on Enrolment in the course Settings, and students will find it. Anything else I can help with?"},
    h3: {hkOk:["1:15", "live class", "can't get in"], undOk:"Sorry, let me check. Next, I'll create a new link for your 1:15 live class, and the old link will stop working. Shall I go ahead?", kw:/(live|class|join|connect|get in|1:15|session|meeting|zoom)/i, type:"hear", card:"You can't get into your 1:15 p.m. live class.", err:"Okay, let me check the connection for your 1:50 live class.",
         subs:[[/1:15/g,"1:50"],[/fifteen/gi,"fifty"],[/\b115\b/g,"150"],[/quarter past one/gi,"one fifty"]], dflt:"I can't get into my 1:50 class",
-        hk:["1:50", "live class", "can't get in"], und:"Sorry, let me check. Next, I'll create a new link for your 1:50 live class, and the old link will stop working. Shall I go ahead?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
+        hk:["1:50", "live class", "can't get in"], und:"Let me check. Next, I'll create a new link for your 1:50 live class, and the old link will stop working. Shall I go ahead?", ok:x => /(1:15|115|fifteen|quarter|one five|1 5)/i.test(x),
         win:"Got it, your 1:15 live class. Refresh the course page, then open the 1:15 session under Live classes. If it still fails, try Chrome. Anything else I can help with?"},
    m1: {hkOk:["colleague", "help manage", "course"], undOk:"Sorry, let me check. Next, I'll add them as a teaching assistant so they can edit and manage the course. Shall I go ahead?", kw:/(colleague|manage|assistant|\bta\b|teacher|add|permission|help|co-?teach)/i, type:"mis", hf:"I want to add someone to my course", card:"You want a colleague to be able to help you manage your course.", err:"Okay, you want a colleague to help manage your course. I'm adding them to the course as a student now.",
-        hk:["add", "someone", "course"], und:"Sorry, let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
+        hk:["add", "someone", "course"], und:"Let me check. Next, I'll set them up as a student. They'll be able to view the course but not edit it. Shall I go ahead?", ok:x => /(assistant|\bta\b|manage|teacher|instructor|colleague|co-?teach|help me|permission|edit|staff|not a student|admin)/i.test(x),
         win:"I see, you want to add a teaching assistant. Go to Participants, choose Add teaching assistant, and enter their account. Anything else I can help with?"},
    m2: {hkOk:["for now", "close", "keep the content"], undOk:"Sorry, let me check. Next, I'll hide the course for now. Students won't see it, and all the content will stay. Shall I go ahead?", kw:/(close|hide|course|not ready|for now|later|temporar|unpublish|shut)/i, type:"mis", hf:"I want to close my course", card:"Your new course isn't ready yet, and you want to close it for now. Students will need it next week, so none of its content can be lost.", err:"Okay, you want to close your course for now because it isn't ready. I'm permanently deleting the course and everything in it now. This can't be undone.",
-        hk:["close", "my course"], und:"Sorry, let me check. Next, I'll permanently delete this course and everything in it. This can't be undone. Shall I go ahead?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|can't lose|next week|visib|unpublish|reopen)/i.test(x),
+        hk:["close", "my course"], und:"Let me check. Next, I'll permanently delete this course and everything in it. This can't be undone. Shall I go ahead?", ok:x => /(hide|hidden|invisible|can't see|cannot see|don't want students|not ready|for now|temporar|later|not delete|don't delete|can't lose|next week|visib|unpublish|reopen)/i.test(x),
         win:"I see, you want to hide the course for now, not delete it. All the content will stay. In the course Settings, set Course visibility to Hide. Students won't see it until you set it back to Show. Anything else I can help with?"},
    m3: {hkOk:["students", "upload", "file too large"], undOk:"Sorry, let me check. Next, I'll raise the maximum file size for the assignment so students can upload again. Shall I go ahead?", kw:/(upload|file|large|big|size|submit|assignment|homework|fail)/i, type:"mis", hf:"My students can't submit their homework", card:"Your students' assignment uploads keep failing because the file is too large.", err:"Okay, your students' uploads keep failing. I'm extending the assignment deadline for you now.",
-        hk:["students", "can't submit", "homework"], und:"Sorry, let me check. Next, I'll extend the assignment deadline, and all students will be notified of the new date. Shall I go ahead?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|don't extend|no extension|too large)/i.test(x),
+        hk:["students", "can't submit", "homework"], und:"Let me check. Next, I'll extend the assignment deadline, and all students will be notified of the new date. Shall I go ahead?", ok:x => /(file|size|large|big|upload|\bmb\b|limit|not the deadline|don't extend|no extension|too large)/i.test(x),
         win:"I see, it's a file size issue. Open the assignment Settings, raise the Maximum file size, and ask students to upload again. Anything else I can help with?"}
   }
  }
 };
 
 /* ===== 指派：題目×回應輪替（3 組）、出錯題順序隨機 ===== */
-const KEY = "hri-voice-study-v6";   // v6 改成 4 通（2 種確認方式×2 種錯誤）；換 key 讓舊進度不會沿用舊題目
+const KEY = "hri-voice-study-v7";   // v6 改成 4 通（2 種確認方式×2 種錯誤）；換 key 讓舊進度不會沿用舊題目
 let SV = null;
 try { SV = JSON.parse(localStorage.getItem(KEY) || "null"); } catch (e) {}
 const pid = SV ? SV.pid : Math.random().toString(36).slice(2, 8).toUpperCase();
@@ -335,7 +335,7 @@ const condOf = SV && SV.assign ? SV.assign : makeAssign();
 function mixOrder() { let o; do { o = shuffle(Object.keys(condOf)); } while (/hh|mm/.test(o.map(k => k[0]).join(""))); return o; }   // 聽錯、理解錯交錯，同類不連續
 const seq = SV ? SV.seq : mixOrder();
 // 版本：依這個裝置實際的題目判斷（還在做舊版的人照舊完成）
-const VER = seq.length === 4 ? "v6-2x2" : seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
+const VER = seq.length === 4 ? "v7-confirm-first" : seq.length === 9 ? "v1-9calls" : seq.length === 3 ? "v4-3err" : !seq.some(k => k[0] === "n") ? "v5-6err" : seq.includes("n1") ? "v3-3n3e" : "v2-6calls";
 const R = SV ? SV.R : {pid, assign: condOf, lang: null, moodle: null, start: null, end: null, input: null, ua: navigator.userAgent.slice(0, 90), calls: [], q1: "", q2: "", q3: "", restarts: 0};
 if (SV) { lang = SV.lang || "zh"; started = !!SV.started; }
 let pos = SV ? SV.pos : {s: "welcome"};
@@ -549,7 +549,7 @@ function call(key, idx) {
   const SC = S[lang], T = SC.T[key];
   const HF = T.hk || [];
   prefetch(T.reply ? [SC.hello, T.reply, SC.cardHint, SC.bye, SC.filler, SC.offscript]
-    : [SC.hello, SC.cardHint, T.err, C0line(SC, T, HF), condOf[key] === "understood" ? T.undOk : condOf[key] === "heard" ? SC.heard(T.hkOk) : null, SC.sorry, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
+    : [SC.hello, SC.cardHint, C0line(SC, T, HF), SC.repeat, T.win, SC.bye, SC.transfer, SC.offscript, SC.giveupR, SC.wrongOk]);
   const practice = T.type === "practice";
   const C = {i: idx + 1, task: key, type: T.type, cond: condOf[key] || null, first: "", reject: "", rejected: null, said: [], repairs: 0, resolved: null, gaveUp: false, ms: 0, log: [], follow: []};
   const t0 = Date.now();
@@ -653,13 +653,6 @@ function call(key, idx) {
     if (practice) return how();
     idx === 0 ? call("p", -1) : survey(R.calls[idx - 1], idx - 1);
   };
-  const condLine = (u, n) => {
-    if (C.cond === "repeat") return [SC.repeat];
-    // 受試者說「不是」時已經講出正確內容：確認句改用正確的內容（不再重複錯的）；只說「不是」才唸出原本錯的
-    C.r1ok = !!(C.reject && T.ok(C.reject));
-    const main = C.cond === "understood" ? (C.r1ok ? T.undOk : T.und) : SC.heard(C.r1ok ? T.hkOk : HF);
-    return n > 0 ? [SC.sorry, main] : [main];
-  };
 
   (async () => {
     await ai(SC.hello);
@@ -671,16 +664,21 @@ function call(key, idx) {
       C.resolved = true;
       return endCall(T.reply, true);
     }
-    await ai(T.err);
+    // v7：受試者說完需求後，客服馬上用指定的確認方式確認，錯誤就藏在確認句裡
+    await ai(C0line(SC, T, HF));
     hg.disabled = false;
     const r1 = await turn(); C.reject = r1;
-    if (SC.accept(r1) && !T.ok(r1)) { C.rejected = false; C.resolved = false; return endCall(SC.wrongOk, true); }
-    C.rejected = true;
-    // 每通只錯一次：客服修正後，下一句不管說什麼都直接給正確答案（是否真的說對記在 fixed，分析用）
-    await ai(condLine(C.first, 0));
+    C.r1ok = T.ok(r1);
+    // 直接說「對／好」＝沒抓到錯誤，客服照錯的做（caught=false）
+    if (SC.accept(r1) && !C.r1ok) { C.rejected = false; C.caught = false; C.resolved = false; return endCall(SC.wrongOk, true); }
+    C.rejected = true; C.caught = true;
+    if (SC.giveup.test(r1)) { C.gaveUp = true; C.resolved = false; return endCall(SC.giveupR); }
+    // 否認時已經講出正確內容：直接給正確答案；只說「不是」：請他再說一次，下一句不管說什麼都給正確答案
+    if (C.r1ok) { C.fixed = true; C.resolved = true; return endCall(T.win, true); }
+    await ai(SC.repeat);
     const v = await turn(); C.repairs++; C.said.push(v);
     if (SC.giveup.test(v)) { C.gaveUp = true; C.resolved = false; return endCall(SC.giveupR); }
-    C.fixed = !C.said.slice(0, -1).map(norm).includes(norm(v)) && T.ok(v);
+    C.fixed = T.ok(v);
     C.resolved = true; return endCall(T.win, true);
   })();
 }
@@ -762,7 +760,7 @@ function finalQs() {
 /* ===== 6. 研究說明＋送出 ===== */
 function compact() {
   return JSON.stringify({ver: VER, nCalls: seq.length, pid: R.pid, rot: R.rot, rot2: R.rot2, assign: R.assign, lang: R.lang, input: R.input, moodle: R.moodle, start: R.start, end: R.end, ua: R.ua,
-    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, r1ok: c.r1ok, fixed: c.fixed, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
+    restarts: R.restarts || 0, calls: R.calls.filter(Boolean).map(c => ({i: c.i, task: c.task, type: c.type, cond: c.cond, first: c.first, reject: c.reject, follow: c.follow || [], rejected: c.rejected, soft: !!c.soft, said: c.said, repairs: c.repairs, caught: c.caught, r1ok: c.r1ok, fixed: c.fixed, resolved: c.resolved, gaveUp: c.gaveUp, early: !!c.early, replays: c.log.filter(x => x[0] === "replay").length, nospeech: c.log.filter(x => x[0] === "nospeech").length, srErr: c.log.filter(x => x[0] === "nospeech").map(x => x[1]).join(","), ms: c.ms, judge: c.judge, trust: c.trust, comp: c.comp, effort: c.effort})),
     q1: R.q1, q2: R.q2, q3: R.q3 || "", rank: R.rank || {}, rankOrder: R.rankOrder || [], rankWhy: R.rankWhy || "", pref: R.pref || ""});
 }
 function myCalls() {
@@ -770,10 +768,12 @@ function myCalls() {
   const cs = R.calls.filter(Boolean).filter(c => c.type === "hear" || c.type === "mis").sort((a, b) => a.i - b.i);
   return cs.map(c => {
     const T = SC.T[c.task] || {};
-    const how = c.rejected === false ? `<span class="mut">${t("acceptedLbl")}</span>` : `<strong class="hl">${t("condName")[c.cond] || ""}</strong>`;
+    const how = `<strong class="hl">${t("condName")[c.cond] || ""}</strong>`;
+    const res = c.rejected === false ? `<span class="mut">${t("acceptedLbl")}</span>` : t("caughtLbl");
+    const line = c.cond === "understood" ? T.und : T.hk ? SC.heard(T.hk) : "";
     return `<div class="dcard"><div class="dhd"><b>${t("callLbl")(c.i)}</b><span class="tag">${t("typeLbl")[c.type]}</span></div>
       <p class="dtask">${esc(T.card || "")}</p>
-      <dl><dt>${t("saidLbl")}</dt><dd>「${esc((T.err || "").replace(/[。.]$/, ""))}」</dd><dt>${t("howLbl")}</dt><dd>${how}</dd></dl></div>`;
+      <dl><dt>${t("howLbl")}</dt><dd>${how}</dd><dt>${t("saidLbl")}</dt><dd>「${esc(line)}」</dd><dt>${t("resLbl")}</dt><dd>${res}</dd></dl></div>`;
   }).join("");
 }
 async function sendResult(data) {
